@@ -3,108 +3,550 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#edf5fb">
+<meta name="theme-color" content="#081220">
 <meta name="description" content="LEE WON’S ARCHIVE — a little collection of prompts and people">
 <title>LEE WON’S ARCHIVE</title>
 <style>
 :root{
-  --ink:#24384d;--muted:#8295a8;--line:#dce8f1;--paper:#fbfdff;
-  --blue:#7298b8;--blue-deep:#496d8d;--ice:#edf6fc;--pale:#e4f0f8;
-  --lav:#e9eafb;--white:#fff;--shadow:0 18px 55px rgba(57,91,120,.09);
+  --ink:#e4eef8;
+  --muted:#8fa9c4;
+  --line:rgba(130,175,215,.22);
+  --paper:rgba(12,24,42,.72);
+  --blue:#7cb7e8;
+  --blue-deep:#2d5a88;
+  --ice:rgba(116,178,232,.14);
+  --pale:rgba(116,178,232,.09);
+  --lav:rgba(138,132,232,.16);
+  --white:#ffffff;
+  --shadow:0 24px 70px rgba(2,8,20,.65);
+  --aurora-cyan:rgba(64,214,196,.18);
+  --aurora-blue:rgba(76,144,242,.22);
+  --aurora-purple:rgba(148,108,238,.18);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:linear-gradient(145deg,#f3f8fc 0%,#edf4fa 48%,#f6f8fc 100%);color:var(--ink);font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}button{cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a9c9e2;outline-offset:2px}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 50% 0%,#0f223d 0%,#081220 55%,#040912 100%);
+  color:var(--ink);
+  font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* 밤하늘 별 & 오로라 배경 */
+.night-sky{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.aurora{
+  position:absolute;
+  inset:-25%;
+  background:
+    radial-gradient(ellipse 65% 40% at 22% 18%, var(--aurora-cyan), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 78% 24%, var(--aurora-blue), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 50% 82%, var(--aurora-purple), transparent 65%);
+  filter:blur(36px);
+  animation:auroraDrift 18s ease-in-out infinite alternate;
+}
+.aurora-ribbon{
+  position:absolute;
+  top:-10%;
+  left:-15%;
+  width:130%;
+  height:55%;
+  background:linear-gradient(115deg, transparent 15%, rgba(69,224,192,.13) 34%, rgba(92,162,248,.16) 52%, rgba(164,118,245,.12) 70%, transparent 86%);
+  filter:blur(28px);
+  transform:rotate(-6deg);
+  animation:ribbonWave 14s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate3d(-2%, -1%, 0) scale(1)}
+  50%{transform:translate3d(2%, 2%, 0) scale(1.04)}
+  100%{transform:translate3d(-1%, 3%, 0) scale(1.02)}
+}
+@keyframes ribbonWave{
+  0%{transform:rotate(-7deg) translateY(0) scaleX(1)}
+  100%{transform:rotate(-3deg) translateY(18px) scaleX(1.05)}
+}
+#starfield{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #7cb7e8;outline-offset:2px}
 a{color:inherit}
-.wrap{width:min(1040px,calc(100% - 36px));margin:34px auto;background:rgba(255,255,255,.88);border:1px solid rgba(211,227,239,.9);border-radius:27px;overflow:hidden;box-shadow:var(--shadow);min-height:calc(100vh - 68px);display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:21px 34px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.75)}
-.brand{font-size:10px;letter-spacing:2.4px;font-weight:bold;color:#7892aa}.brand b{font-size:17px;color:var(--blue);margin-right:9px}
-.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:11px;color:var(--ink);transition:.2s}
-.btn:hover{border-color:#a9c4d9;background:#f5faff;transform:translateY(-1px)}
-.btn.dark{background:var(--blue-deep);border-color:var(--blue-deep);color:white}.btn.dark:hover{background:#385c7c}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  width:min(1040px,calc(100% - 36px));
+  margin:34px auto;
+  background:rgba(11,22,38,.74);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(145,192,235,.22);
+  border-radius:27px;
+  overflow:hidden;
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+  min-height:calc(100vh - 68px);
+  display:flex;
+  flex-direction:column;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:20px 34px;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,17,31,.55);
+  flex-wrap:wrap;
+}
+.brand{font-size:10px;letter-spacing:2.4px;font-weight:bold;color:#a5c2de;cursor:pointer;display:flex;align-items:center}
+.brand b{font-size:17px;color:#82d4f5;margin-right:9px;text-shadow:0 0 12px rgba(130,212,245,.6)}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.btn{
+  border:1px solid rgba(145,192,235,.28);
+  background:rgba(20,37,62,.72);
+  border-radius:999px;
+  padding:9px 15px;
+  font-size:11px;
+  color:var(--ink);
+  transition:.2s;
+}
+.btn:hover{border-color:rgba(145,205,255,.55);background:rgba(32,57,92,.88);transform:translateY(-1px);box-shadow:0 4px 16px rgba(64,160,235,.18)}
+.btn.dark{
+  background:linear-gradient(135deg,#2b5e92,#3a74ad);
+  border-color:rgba(145,205,255,.45);
+  color:#f5faff;
+}
+.btn.dark:hover{background:linear-gradient(135deg,#346da6,#4584c2)}
+.btn.aurora-btn{
+  background:linear-gradient(135deg,rgba(46,138,148,.42),rgba(66,108,188,.48));
+  border-color:rgba(110,224,210,.45);
+  color:#dffaf7;
+}
+.btn.aurora-btn:hover{background:linear-gradient(135deg,rgba(56,162,172,.56),rgba(78,126,214,.62))}
+.btn.danger{border-color:rgba(235,115,130,.35);color:#f4a8b2}
+.btn.danger:hover{background:rgba(140,42,58,.45);border-color:rgba(245,135,150,.6)}
+.btn.sm{padding:6px 11px;font-size:10px}
+
 main{flex:1}
-.home{padding:70px 7.5% 76px;text-align:center;background:radial-gradient(ellipse at 15% 5%,rgba(224,239,249,.8),transparent 43%),radial-gradient(ellipse at 90% 85%,rgba(232,234,250,.65),transparent 38%)}
-.kicker{font-size:9px;letter-spacing:4px;color:#8ba7bf}
-h1{font-size:clamp(34px,7vw,61px);line-height:1.13;letter-spacing:-2px;font-weight:400;margin:18px 0 13px;color:#304c66}
+.home{
+  padding:72px 7.5% 78px;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(68,214,196,.12),transparent 45%),
+    radial-gradient(ellipse at 85% 85%,rgba(136,112,240,.14),transparent 42%);
+}
+.kicker{font-size:9px;letter-spacing:4px;color:#8bb4d8}
+h1{
+  font-size:clamp(34px,7vw,61px);
+  line-height:1.13;
+  letter-spacing:-2px;
+  font-weight:400;
+  margin:18px 0 13px;
+  color:#eef6ff;
+  text-shadow:0 0 28px rgba(122,194,255,.28);
+}
 .home-sub{font-size:12px;line-height:1.9;color:var(--muted);margin:0 auto 38px}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:660px;margin:0 auto}
-.menu-card{border:1px solid #dce9f2;background:rgba(255,255,255,.8);border-radius:18px;padding:24px 20px;text-align:left;min-height:112px;color:var(--ink);transition:transform .22s,border-color .22s,box-shadow .22s}
-.menu-card:hover{transform:translateY(-3px);border-color:#a9c6dc;box-shadow:0 12px 28px rgba(71,111,145,.1)}
-.menu-num{display:block;font-size:9px;letter-spacing:2px;color:#9bb2c6;margin-bottom:14px}
-.menu-name{font-size:13px;letter-spacing:1.3px;font-weight:bold}
-.menu-arrow{float:right;color:#8ba8c0;font-size:16px}
+.menu-card{
+  border:1px solid rgba(145,192,235,.22);
+  background:rgba(16,31,54,.68);
+  border-radius:18px;
+  padding:24px 20px;
+  text-align:left;
+  min-height:112px;
+  color:var(--ink);
+  transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
+}
+.menu-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(120,218,212,.52);
+  background:rgba(22,42,72,.86);
+  box-shadow:0 14px 34px rgba(18,74,120,.32), 0 0 22px rgba(72,210,196,.12);
+}
+.menu-num{display:block;font-size:9px;letter-spacing:2px;color:#7fa4c7;margin-bottom:14px}
+.menu-name{font-size:13px;letter-spacing:1.3px;font-weight:bold;color:#eaf4ff}
+.menu-arrow{float:right;color:#82d4f5;font-size:16px}
+
 .page{padding:36px 5.5% 48px;animation:fadeIn .28s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:27px}
-.page-kicker{font-size:9px;letter-spacing:3px;color:#8ba7bf;margin-bottom:10px}
-h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;color:#304c66}
+.page-kicker{font-size:9px;letter-spacing:3px;color:#8bb4d8;margin-bottom:10px}
+h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;color:#eef6ff}
 .page-desc{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}
 .back{white-space:nowrap}
-.profile-hero{border:1px solid var(--line);border-radius:20px;padding:27px;background:linear-gradient(120deg,#edf6fc,#f7f9ff 72%,#f0f1fb);margin-bottom:15px}
-.profile-label{font-size:9px;letter-spacing:2.5px;color:#819eb7;margin-bottom:15px}
-.profile-hello{font-size:clamp(19px,3vw,25px);font-weight:400;line-height:1.5;margin:0 0 12px;color:#385873}
-.profile-copy{font-size:13px;line-height:2;color:#687f94;margin:0;overflow-wrap:anywhere}
+
+.profile-hero{
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:27px;
+  background:linear-gradient(125deg,rgba(24,52,84,.72),rgba(18,34,60,.78) 65%,rgba(34,36,78,.72));
+  margin-bottom:15px;
+}
+.profile-label{font-size:9px;letter-spacing:2.5px;color:#84d2d8;margin-bottom:15px}
+.profile-hello{font-size:clamp(19px,3vw,25px);font-weight:400;line-height:1.5;margin:0 0 12px;color:#f0f7ff}
+.profile-copy{font-size:13px;line-height:2;color:#b4c9de;margin:0;overflow-wrap:anywhere}
+
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.info-card{border:1px solid var(--line);border-radius:18px;padding:23px;background:#fff;min-width:0}
-.info-card h3{font-size:10px;letter-spacing:2px;color:#7898b3;margin:0 0 15px}
-.info-card p{font-size:12px;line-height:2.05;color:#71869a;margin:0;overflow-wrap:anywhere}
-.social-list{display:flex;flex-wrap:wrap;gap:9px}
-.social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--line);border-radius:13px;text-decoration:none;font-size:11px;color:#56738e;background:#f8fbfe;transition:.2s}
-.social-link:hover{background:var(--ice);border-color:#adc8dd}
-.social-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#e5f0f8;color:#5f83a2;font-size:10px;font-weight:bold}
+.info-card{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:23px;
+  background:rgba(15,29,50,.68);
+  min-width:0;
+}
+.info-card h3{font-size:10px;letter-spacing:2px;color:#84c6e8;margin:0 0 15px}
+.info-card p{font-size:12px;line-height:2.05;color:#adc2d8;margin:0;overflow-wrap:anywhere}
+.social-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.social-link{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 15px;
+  border:1px solid rgba(135,195,240,.32);
+  border-radius:999px;
+  text-decoration:none;
+  font-size:11px;
+  color:#e2f0ff;
+  background:rgba(24,47,78,.78);
+  transition:.2s;
+}
+.social-link:hover{
+  background:rgba(42,84,128,.88);
+  border-color:rgba(116,226,212,.6);
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(56,178,196,.22);
+}
+.social-icon{
+  width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(116,214,224,.18);
+  color:#8be4e0;
+  font-size:10px;
+  font-weight:bold;
+}
+
 .toolbar{display:flex;gap:10px;margin:20px 0}
-.toolbar input{flex:1;min-width:0;border:1px solid var(--line);background:#f8fbfe;border-radius:12px;padding:12px 15px;font-size:12px;color:var(--ink);outline:none}
-.toolbar input:focus{border-color:#a9c6dc;background:#fff}
+.toolbar input{
+  flex:1;
+  min-width:0;
+  border:1px solid var(--line);
+  background:rgba(14,27,46,.82);
+  border-radius:12px;
+  padding:12px 15px;
+  font-size:12px;
+  color:var(--ink);
+  outline:none;
+}
+.toolbar input::placeholder{color:#6f8aa6}
+.toolbar input:focus{border-color:#7cb7e8;background:rgba(18,35,60,.95)}
+
 .prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{border:1px solid var(--line);border-radius:17px;padding:17px;background:#fff;min-width:0;box-shadow:0 5px 18px rgba(55,91,120,.035)}
+.card{
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:17px;
+  background:rgba(15,29,50,.74);
+  min-width:0;
+  box-shadow:0 8px 24px rgba(3,10,24,.35);
+}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
-.tag{font-size:9px;letter-spacing:1.4px;color:#6f91ad;background:#edf5fb;padding:6px 9px;border-radius:999px}
-.pin-label{font-size:9px;color:#879db1}
-.preview{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:11px;margin:0 0 14px;background:#f0f6fa;display:block;cursor:zoom-in}
-.card h3{font-size:15px;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere;color:#344f68}
-.content{font-family:Arial,"Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.9;color:#73879a;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
-.card-actions{display:flex;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid #edf2f6;align-items:center}
-.copy{flex:1;border:0;background:#edf5fb;border-radius:10px;padding:10px;color:#587b99;font-size:11px}
-.copy:hover{background:#e1eef8}
+.tag{font-size:9px;letter-spacing:1.4px;color:#8ad8e6;background:rgba(76,168,214,.16);border:1px solid rgba(116,196,232,.22);padding:5px 10px;border-radius:999px}
+.pin-label{font-size:9px;color:#98e6d8;letter-spacing:1px}
+.preview{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:11px;margin:0 0 14px;background:#0c182a;display:block;cursor:zoom-in;border:1px solid rgba(145,192,235,.16)}
+.card h3{font-size:15px;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere;color:#eef6ff}
+.content{font-family:Arial,"Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.9;color:#adc2d8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
+.card-actions{display:flex;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(145,192,235,.15);align-items:center}
+.copy{flex:1;border:1px solid rgba(130,192,240,.25);background:rgba(28,54,88,.72);border-radius:10px;padding:10px;color:#cbe4fa;font-size:11px;transition:.2s}
+.copy:hover{background:rgba(42,78,124,.88);border-color:rgba(126,220,214,.45)}
 .admin-actions{display:flex;gap:5px;flex-wrap:wrap}
-.admin-actions button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 9px;font-size:10px;color:#71869a}
-.empty{text-align:center;padding:48px 15px;color:#91a2b2;font-size:12px;line-height:2;border:1px dashed var(--line);border-radius:17px}
+.admin-actions button{border:1px solid var(--line);background:rgba(18,35,60,.8);border-radius:9px;padding:8px 9px;font-size:10px;color:#adc5de}
+.admin-actions button:hover{border-color:#7cb7e8;color:#fff}
+
+.empty{
+  text-align:center;
+  padding:48px 15px;
+  color:#89a4bf;
+  font-size:12px;
+  line-height:2;
+  border:1px dashed rgba(145,192,235,.26);
+  border-radius:17px;
+  background:rgba(12,24,42,.45);
+}
+
+/* MY PEOPLE */
 .people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.person-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:white;text-align:center;min-width:0}
-.person-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:#edf5fb;margin:3px auto 14px;display:block}
-.person-placeholder{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e5f1f9,#ededfa);color:#89a6bf;margin:3px auto 14px;font-size:23px}
-.person-card h3{font-size:14px;margin:0 0 8px;color:#3d5b76;overflow-wrap:anywhere}
-.person-card p{font-size:11px;line-height:1.8;color:#8294a5;margin:0 0 14px;overflow-wrap:anywhere;white-space:pre-wrap}
-.person-link{display:inline-block;text-decoration:none;font-size:10px;color:#6488a7;border:1px solid var(--line);padding:8px 12px;border-radius:999px;background:#f8fbfe}
-footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 30px;color:#9aabba;font-size:9px;letter-spacing:2px}
-.modal-back{position:fixed;inset:0;background:rgba(28,48,67,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.person-card{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px 16px;
+  background:rgba(15,29,50,.74);
+  text-align:center;
+  min-width:0;
+  transition:.22s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.person-card:hover{
+  border-color:rgba(120,218,212,.42);
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(4,12,28,.45);
+}
+.avatar-wrap{
+  position:relative;
+  width:80px;
+  height:80px;
+  margin:2px auto 14px;
+  border-radius:50%;
+}
+.avatar-link{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  cursor:pointer;
+  position:relative;
+  transition:transform .22s, box-shadow .22s;
+}
+.avatar-link:hover{
+  transform:scale(1.06);
+  box-shadow:0 0 0 3px rgba(114,224,210,.45), 0 0 20px rgba(114,224,210,.35);
+}
+.avatar-link::after{
+  content:"↗";
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  background:#2d6a96;
+  border:1px solid rgba(165,230,245,.65);
+  color:#fff;
+  font-size:10px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.45);
+}
+.person-avatar{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  background:#0e1d33;
+  display:block;
+  border:2px solid rgba(145,198,242,.35);
+}
+.person-placeholder{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,rgba(44,92,138,.65),rgba(78,66,142,.65));
+  color:#a8dcf5;
+  font-size:24px;
+  border:2px solid rgba(145,198,242,.35);
+}
+.person-card h3{font-size:14px;margin:0 0 8px;color:#eef6ff;overflow-wrap:anywhere}
+.person-card p{font-size:11px;line-height:1.8;color:#9cb5ce;margin:0 0 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.person-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto}
+.person-link{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  text-decoration:none;
+  font-size:10px;
+  color:#cbe6ff;
+  border:1px solid rgba(135,195,240,.3);
+  padding:6px 11px;
+  border-radius:999px;
+  background:rgba(24,48,80,.75);
+  transition:.2s;
+}
+.person-link:hover{background:rgba(44,86,132,.9);border-color:rgba(116,226,212,.6)}
+
+footer{
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding:18px 30px;
+  color:#7e9ab8;
+  font-size:9px;
+  letter-spacing:2px;
+  background:rgba(8,17,31,.45);
+}
+
+/* 모달 */
+.modal-back{
+  position:fixed;
+  inset:0;
+  background:rgba(3,9,19,.74);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:20;
+}
 .modal-back.open{display:flex}
-.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 22px 70px #19334a30}
-.modal h2{font-size:19px;margin:0 0 14px}
-.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;margin:7px 0;font-size:12px;color:var(--ink);background:#fbfdff}
-.modal textarea{min-height:190px;resize:vertical;line-height:1.7}
-.modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.notice{font-size:11px;color:#8295a8;line-height:1.8;margin:10px 0}
+.modal{
+  width:min(540px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#0e1c31;
+  border:1px solid rgba(145,198,242,.32);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 24px 80px rgba(0,0,0,.75);
+  color:var(--ink);
+}
+.modal.wide{width:min(760px,100%)}
+.modal h2{font-size:19px;margin:0 0 14px;color:#eef6ff}
+.modal h3{font-size:13px;margin:0 0 10px;color:#9cd4f5;letter-spacing:.5px}
+.modal input,.modal textarea,.modal select{
+  width:100%;
+  border:1px solid rgba(145,198,242,.26);
+  border-radius:11px;
+  padding:11px 12px;
+  margin:6px 0;
+  font-size:12px;
+  color:var(--ink);
+  background:rgba(9,19,34,.85);
+}
+.modal input:focus,.modal textarea:focus,.modal select:focus{border-color:#7cb7e8;outline:none}
+.modal textarea{min-height:170px;resize:vertical;line-height:1.7}
+.modal textarea.short{min-height:76px}
+.modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.notice{font-size:11px;color:#8da8c4;line-height:1.7;margin:8px 0}
 .hidden{display:none!important}
-.lightbox-img{max-width:min(92vw,1000px);max-height:88vh;object-fit:contain;border-radius:12px}
-.lightbox{background:rgba(14,29,43,.88)}
-@media(max-width:700px){.wrap{width:min(100% - 20px,620px);margin:10px auto;border-radius:21px;min-height:calc(100vh - 20px)}header{padding:18px 20px}.home{padding:56px 6% 60px}.page{padding:28px 5% 38px}.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:500px){.wrap{width:100%;margin:0;border-radius:0;min-height:100vh;border-left:0;border-right:0}.menu-grid,.info-grid,.prompt-grid{grid-template-columns:1fr}.menu-card{min-height:94px;padding:20px}.home{padding:52px 22px}.page-head{align-items:flex-start}.page{padding:25px 17px 34px}.toolbar{margin:17px 0}.people-grid{grid-template-columns:1fr 1fr;gap:10px}.person-card{padding:14px 10px}.card{padding:15px}.card-actions{flex-wrap:wrap}.copy{min-width:100%}footer{padding:16px 20px}}
+
+/* 관리자 설정 탭 & 리스트 UI */
+.admin-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;flex-wrap:wrap}
+.tab-btn{
+  border:1px solid rgba(145,198,242,.25);
+  background:rgba(16,32,56,.7);
+  color:#9eb9d4;
+  border-radius:999px;
+  padding:8px 15px;
+  font-size:11px;
+  transition:.2s;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,rgba(48,136,154,.55),rgba(62,108,186,.6));
+  border-color:rgba(122,226,214,.6);
+  color:#fff;
+  font-weight:bold;
+}
+.admin-box{
+  border:1px solid rgba(145,198,242,.2);
+  background:rgba(11,22,40,.75);
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:14px;
+}
+.admin-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 12px;
+  border:1px solid rgba(145,198,242,.18);
+  background:rgba(17,33,58,.75);
+  border-radius:12px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+.admin-row-info{min-width:0;flex:1}
+.admin-row-title{font-size:12px;font-weight:bold;color:#eaf4ff;overflow-wrap:anywhere}
+.admin-row-sub{font-size:11px;color:#89a6c4;overflow-wrap:anywhere;margin-top:3px}
+.admin-row-btns{display:flex;gap:5px;flex-wrap:wrap}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sub-link-item{
+  display:grid;
+  grid-template-columns:1fr 1.5fr auto;
+  gap:6px;
+  align-items:center;
+  margin-bottom:6px;
+}
+.sub-link-item input{margin:0}
+.badge-primary{
+  display:inline-block;
+  font-size:9px;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(92,214,196,.2);
+  color:#8ef0df;
+  border:1px solid rgba(92,214,196,.4);
+  margin-left:6px;
+}
+
+.lightbox-img{max-width:min(92vw,1000px);max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.lightbox{background:rgba(3,8,18,.92)}
+
+@media(max-width:768px){
+  .wrap{width:min(100% - 20px,680px);margin:10px auto;border-radius:21px;min-height:calc(100vh - 20px)}
+  header{padding:16px 20px}
+  .home{padding:56px 6% 60px}
+  .page{padding:28px 5% 38px}
+  .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .wrap{width:100%;margin:0;border-radius:0;min-height:100vh;border-left:0;border-right:0}
+  .menu-grid,.info-grid,.prompt-grid,.form-grid-2{grid-template-columns:1fr}
+  .sub-link-item{grid-template-columns:1fr}
+  .menu-card{min-height:94px;padding:20px}
+  .home{padding:52px 22px}
+  .page-head{align-items:flex-start}
+  .page{padding:25px 17px 34px}
+  .toolbar{margin:17px 0}
+  .people-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .person-card{padding:14px 10px}
+  .card{padding:15px}
+  .card-actions{flex-wrap:wrap}
+  .copy{min-width:100%}
+  footer{padding:16px 20px}
+}
 </style>
 </head>
 <body>
+<div class="night-sky" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="aurora-ribbon"></div>
+  <canvas id="starfield"></canvas>
+</div>
+
 <div class="wrap">
   <header>
-    <div class="brand"><b>✧</b> LEE WON’S ARCHIVE</div>
-    <button id="authBtn" class="btn">관리자 로그인</button>
+    <div class="brand" data-home role="button" tabindex="0"><b>✧</b> LEE WON’S ARCHIVE</div>
+    <div class="header-actions">
+      <button id="settingsBtn" class="btn aurora-btn hidden">⚙ 관리자 설정</button>
+      <button id="authBtn" class="btn">관리자 로그인</button>
+    </div>
   </header>
+
   <main>
     <section id="homeView" class="home">
       <div class="kicker">A QUIET PLACE TO KEEP MY LITTLE WORLD</div>
       <h1>LEE WON’S<br>ARCHIVE</h1>
-      <p class="home-sub">기록하고 싶은 프롬프트와 소중한 인연을 모아두는 공간.</p>
+      <p class="home-sub">기록하고 싶은 프롬프트와 소중한 인연을 모아두는 밤하늘의 공간.</p>
       <nav class="menu-grid" aria-label="메인 메뉴">
         <button class="menu-card" data-open="about"><span class="menu-num">01 / INTRODUCTION</span><span class="menu-name">ABOUT ME</span><span class="menu-arrow">↗</span></button>
         <button class="menu-card" data-open="persona"><span class="menu-num">02 / COLLECTION</span><span class="menu-name">PERSONA PROMPT</span><span class="menu-arrow">↗</span></button>
@@ -114,120 +556,407 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
     </section>
 
     <section id="aboutView" class="page hidden">
-      <div class="page-head"><div><div class="page-kicker">A LITTLE INTRODUCTION</div><h2>ABOUT ME</h2><p class="page-desc">저 리원에 대해 소개합니다.</p></div><button class="btn back" data-home>← MAIN</button></div>
+      <div class="page-head">
+        <div>
+          <div class="page-kicker">A LITTLE INTRODUCTION</div>
+          <h2>ABOUT ME</h2>
+          <p class="page-desc">저 리원에 대해 소개합니다.</p>
+        </div>
+        <button class="btn back" data-home>← MAIN</button>
+      </div>
       <div class="profile-hero">
         <div class="profile-label">HELLO, I’M LEE WON</div>
         <p class="profile-hello">안녕하세요, 리원입니다.</p>
-        <p class="profile-copy">앵챗, 짤뽑, 소비 위주로 활동하고 있으며 제작도 잘해보고 싶어 하는 초보 제작자입니다. 아직 배워가는 중인 초보입니다.</p>
+        <p class="profile-copy">앵챗, 짤뽑, 소비 위주로 활동하고 있으며 제작도 잘해보고 싶어 하는 초보 제작자입니다. 초보지만 노력하는 중이니까 귀엽게 봐주시길 바랍니다.</p>
       </div>
       <div class="info-grid">
-        <article class="info-card"><h3>ABOUT ME</h3><p>앵챗과 짤뽑을 즐기고, 소비하는 것을 좋아합니다. </p></article>
-        <article class="info-card"><h3>MY PERSONALITY</h3><p>맘찍도 교류라고 생각하며, 한 번 맺은 인연은 소중히 여기고 오래 이어가고 싶어 하는 사람입니다. 먼저 다가와 주시는 것도 좋아하고 반모도 좋아합니다. 맘찍, 멘션, 모든 교류 모두 반갑게 생각하며 솜넣해 드리는 것도 좋아합니다. 편하게 다가와 주세요!</p></article>
-        <article class="info-card"><h3>MY CONNECTION</h3><p>가볍게 스쳐 가는 인연보다 서로의 일상을 나누며 오래 볼 수 있는 관계를 좋아합니다. 작은 반응이나 먼저 건네주시는 말 한마디도 반갑게 생각합니다.</p></article>
-        <article class="info-card"><h3>FIND ME ELSEWHERE</h3><p>다른 플랫폼에서도 만나요. 아래 링크 주소는 파일 상단의 SOCIAL_LINKS 설정에서 직접 변경할 수 있습니다.</p><div id="socialLinks" class="social-list" style="margin-top:14px"></div></article>
+        <article class="info-card">
+          <h3>ABOUT ME</h3>
+          <p>앵챗과 짤뽑을 즐기고, 소비하는 것을 좋아합니다. </p>
+        </article>
+        <article class="info-card">
+          <h3>MY PERSONALITY</h3>
+          <p>맘찍도 교류라고 생각하며, 한 번 맺은 인연은 소중히 여기고 오래 이어가고 싶어 하는 사람입니다. 먼저 다가와 주시는 것도 좋아하고 반모도 좋아합니다. 맘찍, 멘션, 교류 모두 반갑게 생각하며 솜넣해 드리는 것도 좋아합니다. 편하게 다가와 주세요!</p>
+        </article>
+        <article class="info-card">
+          <h3>MY CONNECTION</h3>
+          <p>가볍게 스쳐 가는 인연보다 오래 볼 수 있는 관계를 좋아합니다. 작은 반응이나 먼저 건네주시는 말 한마디도 반갑게 생각합니다.</p>
+        </article>
+        <article class="info-card">
+          <h3>FIND ME ELSEWHERE</h3>
+          <p>다른 플랫폼에서도 만나요. 아래 버튼을 눌러 이동할 수 있습니다.</p>
+          <div id="socialLinks" class="social-list"></div>
+        </article>
       </div>
     </section>
 
     <section id="personaView" class="page hidden">
-      <div class="page-head"><div><div class="page-kicker">CHARACTERS & IDENTITIES</div><h2>PERSONA PROMPT</h2><p class="page-desc">저장해 둔 페르소나 프롬프트를 모아보는 공간입니다.</p></div><button class="btn back" data-home>← MAIN</button></div>
-      <div class="toolbar"><input id="personaSearch" placeholder="페르소나 프롬프트 검색하기..." aria-label="페르소나 프롬프트 검색"><button id="personaAdd" class="btn dark hidden">＋ 새 프롬프트</button></div>
-      <div id="personaGrid" class="prompt-grid"></div><div id="personaEmpty" class="empty hidden">아직 등록된 페르소나 프롬프트가 없습니다.</div>
+      <div class="page-head">
+        <div>
+          <div class="page-kicker">CHARACTERS & IDENTITIES</div>
+          <h2>PERSONA PROMPT</h2>
+          <p class="page-desc">저장해 둔 페르소나 프롬프트를 모아보는 공간입니다.</p>
+        </div>
+        <button class="btn back" data-home>← MAIN</button>
+      </div>
+      <div class="toolbar">
+        <input id="personaSearch" placeholder="페르소나 프롬프트 검색하기..." aria-label="페르소나 프롬프트 검색">
+        <button id="personaAdd" class="btn dark hidden">＋ 새 프롬프트</button>
+      </div>
+      <div id="personaGrid" class="prompt-grid"></div>
+      <div id="personaEmpty" class="empty hidden">아직 등록된 페르소나 프롬프트가 없습니다.</div>
     </section>
 
     <section id="actionView" class="page hidden">
-      <div class="page-head"><div><div class="page-kicker">MOMENTS & MOVEMENTS</div><h2>ACTION PROMPT</h2><p class="page-desc">장면과 행동을 담은 프롬프트를 모아보는 공간입니다.</p></div><button class="btn back" data-home>← MAIN</button></div>
-      <div class="toolbar"><input id="actionSearch" placeholder="행동 프롬프트 검색하기..." aria-label="행동 프롬프트 검색"><button id="actionAdd" class="btn dark hidden">＋ 새 프롬프트</button></div>
-      <div id="actionGrid" class="prompt-grid"></div><div id="actionEmpty" class="empty hidden">아직 등록된 행동 프롬프트가 없습니다.</div>
+      <div class="page-head">
+        <div>
+          <div class="page-kicker">MOMENTS & MOVEMENTS</div>
+          <h2>ACTION PROMPT</h2>
+          <p class="page-desc">장면과 행동을 담은 프롬프트를 모아보는 공간입니다.</p>
+        </div>
+        <button class="btn back" data-home>← MAIN</button>
+      </div>
+      <div class="toolbar">
+        <input id="actionSearch" placeholder="행동 프롬프트 검색하기..." aria-label="행동 프롬프트 검색">
+        <button id="actionAdd" class="btn dark hidden">＋ 새 프롬프트</button>
+      </div>
+      <div id="actionGrid" class="prompt-grid"></div>
+      <div id="actionEmpty" class="empty hidden">아직 등록된 행동 프롬프트가 없습니다.</div>
     </section>
 
     <section id="peopleView" class="page hidden">
-      <div class="page-head"><div><div class="page-kicker">PEOPLE I’D LIKE TO KEEP</div><h2>MY PEOPLE</h2><p class="page-desc">소중하게 생각하는 사람들의 공간입니다.</p></div><button class="btn back" data-home>← MAIN</button></div>
-      <div id="peopleGrid" class="people-grid"></div><div id="peopleEmpty" class="empty hidden">아직 소개할 사람이 없습니다.<br>HTML의 PEOPLE 설정에 정보를 추가해 주세요.</div>
+      <div class="page-head">
+        <div>
+          <div class="page-kicker">PEOPLE I’D LIKE TO KEEP</div>
+          <h2>MY PEOPLE</h2>
+          <p class="page-desc">소중하게 생각하는 사람들의 공간입니다. 프로필 사진을 누르면 대표 링크로 이동합니다.</p>
+        </div>
+        <button class="btn back" data-home>← MAIN</button>
+      </div>
+      <div id="peopleGrid" class="people-grid"></div>
+      <div id="peopleEmpty" class="empty hidden">아직 소개할 사람이 없습니다.</div>
     </section>
   </main>
+
   <footer><span>LEE WON’S ARCHIVE</span><span>MADE OF LITTLE MEMORIES ✧</span></footer>
 </div>
 
-<div id="modalBack" class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <h2 id="modalTitle">프롬프트 작성</h2>
-  <input id="promptTitle" placeholder="프롬프트 제목" maxlength="180">
-  <label class="notice" for="promptImage">미리보기 이미지 (선택 · 최대 8MB)</label><input id="promptImage" type="file" accept="image/*">
-  <div id="imageCurrent" class="notice">이미지를 올리면 카드에 미리보기로 표시됩니다.</div>
-  <textarea id="promptBody" placeholder="프롬프트 내용을 입력하세요"></textarea>
-  <div class="actions"><button id="cancel" class="btn">취소</button><button id="save" class="btn dark">저장하기</button></div>
-</div></div>
+<!-- 프롬프트 작성/수정 모달 -->
+<div id="modalBack" class="modal-back">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">프롬프트 작성</h2>
+    <input id="promptTitle" placeholder="프롬프트 제목" maxlength="180">
+    <label class="notice" for="promptImage">미리보기 이미지 (선택 · 최대 8MB)</label>
+    <input id="promptImage" type="file" accept="image/*">
+    <div id="imageCurrent" class="notice">이미지를 올리면 카드에 미리보기로 표시됩니다.</div>
+    <textarea id="promptBody" placeholder="프롬프트 내용을 입력하세요"></textarea>
+    <div class="actions">
+      <button id="cancel" class="btn">취소</button>
+      <button id="save" class="btn dark">저장하기</button>
+    </div>
+  </div>
+</div>
 
-<div id="authBack" class="modal-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <h2 id="authTitle">관리자 로그인</h2><p class="notice">기존 Supabase 관리자 계정으로 로그인하세요.</p>
-  <input id="email" type="email" autocomplete="username" placeholder="관리자 이메일"><input id="password" type="password" autocomplete="current-password" placeholder="비밀번호">
-  <div class="actions"><button id="authCancel" class="btn">취소</button><button id="login" class="btn dark">로그인</button></div><p id="authMsg" class="notice" role="status"></p>
-</div></div>
-<div id="lightbox" class="modal-back lightbox" aria-label="이미지 크게 보기"><img id="lightboxImg" class="lightbox-img" alt="확대 이미지"></div>
+<!-- 관리자 로그인 모달 -->
+<div id="authBack" class="modal-back">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <h2 id="authTitle">관리자 로그인</h2>
+    <p class="notice">기존 Supabase 관리자 계정으로 로그인하세요.</p>
+    <input id="email" type="email" autocomplete="username" placeholder="관리자 이메일">
+    <input id="password" type="password" autocomplete="current-password" placeholder="비밀번호">
+    <div class="actions">
+      <button id="authCancel" class="btn">취소</button>
+      <button id="login" class="btn dark">로그인</button>
+    </div>
+    <p id="authMsg" class="notice" role="status"></p>
+  </div>
+</div>
+
+<!-- 관리자 설정 모달 (ABOUT ME 링크 & MY PEOPLE 관리) -->
+<div id="settingsBack" class="modal-back">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+      <h2 id="settingsTitle" style="margin:0">⚙ 관리자 설정</h2>
+      <button id="settingsCloseTop" class="btn sm">닫기 ✕</button>
+    </div>
+    <p class="notice" style="margin-top:0">HTML 수정 없이 ABOUT ME 링크와 MY PEOPLE 프로필·링크를 관리하고 Supabase에 안전하게 저장합니다.</p>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="socialTab">01. ABOUT ME 링크 관리</button>
+      <button class="tab-btn" data-tab="peopleTab">02. MY PEOPLE 프로필 & 링크 관리</button>
+    </div>
+
+    <!-- 탭 1: ABOUT ME 내 SNS 링크 관리 -->
+    <div id="socialTab">
+      <div class="admin-box">
+        <h3 id="socialFormTitle">새 링크 추가</h3>
+        <div class="form-grid-2">
+          <input id="socialNameInput" placeholder="링크 이름 (예: X, 포스타입, 블로그)" maxlength="40">
+          <input id="socialIconInput" placeholder="아이콘 문자 (선택 · 예: 𝕏, P, ✧)" maxlength="4">
+        </div>
+        <input id="socialUrlInput" placeholder="URL (예: https://x.com/아이디)">
+        <div class="actions" style="margin-top:8px">
+          <button id="socialEditCancelBtn" class="btn sm hidden">수정 취소</button>
+          <button id="socialSaveBtn" class="btn dark sm">＋ 링크 추가</button>
+        </div>
+      </div>
+
+      <h3>등록된 ABOUT ME 링크 목록 (순서 변경 · 수정 · 삭제)</h3>
+      <div id="adminSocialList"></div>
+    </div>
+
+    <!-- 탭 2: MY PEOPLE 관리 -->
+    <div id="peopleTab" class="hidden">
+      <div class="admin-box">
+        <h3 id="personFormTitle">새 사람 추가</h3>
+        <div class="form-grid-2">
+          <input id="personNicknameInput" placeholder="닉네임 (필수)" maxlength="50">
+          <input id="personPrimaryUrlInput" placeholder="대표 링크 URL (사진 클릭 시 이동 · 선택)">
+        </div>
+        <textarea id="personIntroInput" class="short" placeholder="짧은 소개를 입력하세요"></textarea>
+
+        <div style="margin-top:6px">
+          <label class="notice" for="personImageFile">프로필 사진 업로드 (선택 · 최대 8MB) 또는 이미지 URL 직접 입력</label>
+          <div class="form-grid-2">
+            <input id="personImageFile" type="file" accept="image/*">
+            <input id="personImageUrlInput" placeholder="또는 프로필 사진 URL (https://...)">
+          </div>
+          <div id="personImageStatus" class="notice"></div>
+        </div>
+
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(145,198,242,.15)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span class="notice" style="margin:0;color:#b8d6f2">사람별 추가 SNS / 프로필 링크 (카드 하단 버튼 표시)</span>
+            <button id="addPersonSubLinkBtn" type="button" class="btn sm">＋ 링크 항목 추가</button>
+          </div>
+          <div id="personSubLinksContainer"></div>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <button id="personEditCancelBtn" class="btn sm hidden">수정 취소</button>
+          <button id="personSaveBtn" class="btn dark sm">＋ 사람 저장</button>
+        </div>
+      </div>
+
+      <h3>등록된 MY PEOPLE 목록 (순서 변경 · 수정 · 삭제)</h3>
+      <div id="adminPeopleList"></div>
+    </div>
+
+    <div class="actions">
+      <button id="settingsClose" class="btn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="modal-back lightbox" aria-label="이미지 크게 보기">
+  <img id="lightboxImg" class="lightbox-img" alt="확대 이미지">
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ==========================================================
-   직접 수정하는 영역
-   - SNS 주소는 실제 프로필 URL로 바꾸세요.
-   - MY PEOPLE은 항목을 복사해 추가하면 됩니다.
-   - 비워 둔 URL은 화면에 표시되지 않습니다.
+   밤하늘 별빛 & 유성 캔버스 애니메이션
 ========================================================== */
-const SOCIAL_LINKS = [
-  { name: "X (Twitter)", icon: "𝕏", url: "" },
-  { name: "기타 플랫폼", icon: "＋", url: "" }
-];
-const PEOPLE = [
-  // 예시 형식:
-  // { nickname: "닉네임", intro: "짧은 소개", image: "https://이미지주소", url: "https://프로필주소" }
-];
+(function initStarfield() {
+  const canvas = document.getElementById("starfield");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, stars = [], shootingStars = [];
 
-/* 기존 Supabase 연결 설정 — 기존 값과 테이블/버킷을 유지합니다. */
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const count = Math.min(260, Math.max(110, Math.floor((w * h) / 6800)));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.6 + 0.35,
+      alpha: Math.random() * 0.7 + 0.25,
+      speed: Math.random() * 0.018 + 0.005,
+      phase: Math.random() * Math.PI * 2,
+      tint: Math.random() > 0.78 ? "#9ef5ea" : (Math.random() > 0.55 ? "#b5d8ff" : "#ffffff")
+    }));
+  }
+
+  function spawnShootingStar() {
+    if (shootingStars.length < 2 && Math.random() < 0.012) {
+      shootingStars.push({
+        x: Math.random() * w * 0.85,
+        y: Math.random() * h * 0.35,
+        len: Math.random() * 90 + 60,
+        vx: Math.random() * 6 + 6,
+        vy: Math.random() * 3 + 3,
+        life: 1
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      s.phase += s.speed;
+      const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.tint;
+      ctx.globalAlpha = a;
+      ctx.fill();
+      if (s.r > 1.45) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(138, 224, 245, 0.14)";
+        ctx.fill();
+      }
+    }
+
+    spawnShootingStar();
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const st = shootingStars[i];
+      const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.5);
+      grad.addColorStop(0, `rgba(215, 248, 255, ${st.life})`);
+      grad.addColorStop(1, "rgba(120, 215, 235, 0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.4;
+      ctx.globalAlpha = st.life;
+      ctx.beginPath();
+      ctx.moveTo(st.x, st.y);
+      ctx.lineTo(st.x - st.len, st.y - st.len * 0.5);
+      ctx.stroke();
+
+      st.x += st.vx;
+      st.y += st.vy;
+      st.life -= 0.022;
+      if (st.life <= 0) shootingStars.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  draw();
+})();
+
+/* ==========================================================
+   기본값 (초기 데이터용)
+========================================================== */
+const DEFAULT_SOCIAL_LINKS = [
+  { id: "s1", name: "X (Twitter)", icon: "𝕏", url: "" },
+  { id: "s2", name: "포스타입", icon: "P", url: "" }
+];
+const DEFAULT_PEOPLE = [];
+
+/* 기존 Supabase 연결 설정 — 기존 값과 테이블/버킷을 엄격히 유지합니다. */
 const SUPABASE_URL = "https://gmvrfgmwjemapwcblweu.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_qU_4bWhl9ZeKrs5_p9DAhA_oYVObwee";
 const IMAGE_BUCKET = "prompt-images";
+const SITE_CONFIG_CATEGORY = "__site_config__";
+const SITE_CONFIG_TITLE = "__ARCHIVE_SETTINGS_V1__";
+
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-let items = [], user = null, editing = null, editingCategory = "persona", existingImage = null;
+let items = [];
+let configRecordId = null;
+let socialLinks = [...DEFAULT_SOCIAL_LINKS];
+let peopleList = [...DEFAULT_PEOPLE];
+
+let user = null;
+let editing = null;
+let editingCategory = "persona";
+let existingImage = null;
 let activeView = "home";
+
+/* 관리자 설정 편집 상태 */
+let editingSocialIndex = null;
+let editingPersonIndex = null;
+let editingPersonExistingImage = "";
+
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl = value => { try { const u = new URL(value); return ["http:","https:"].includes(u.protocol) ? u.href : ""; } catch { return ""; } };
+const safeUrl = value => {
+  const raw = String(value ?? "").trim();
+  if (!raw) return "";
+  try {
+    const withProto = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    const u = new URL(withProto);
+    return ["http:", "https:"].includes(u.protocol) ? u.href : "";
+  } catch {
+    return "";
+  }
+};
+const uid = () => "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
 
+/* 뷰 전환 */
 function showView(name) {
-  const views = {home:"homeView",about:"aboutView",persona:"personaView",action:"actionView",people:"peopleView"};
+  const views = { home: "homeView", about: "aboutView", persona: "personaView", action: "actionView", people: "peopleView" };
   if (!views[name]) name = "home";
   Object.values(views).forEach(id => $(id).classList.add("hidden"));
   $(views[name]).classList.remove("hidden");
   activeView = name;
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({ top: 0, behavior: "smooth" });
   if (name === "persona" || name === "action") renderPrompts(name);
 }
 document.querySelectorAll("[data-open]").forEach(button => button.addEventListener("click", () => showView(button.dataset.open)));
-document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => showView("home")));
+document.querySelectorAll("[data-home]").forEach(button => {
+  button.addEventListener("click", () => showView("home"));
+  button.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showView("home"); } });
+});
 
+/* ABOUT ME SNS 링크 렌더링 */
 function renderSocialLinks() {
   const target = $("socialLinks");
-  const valid = SOCIAL_LINKS.map(x => ({...x, href:safeUrl(x.url)})).filter(x => x.href);
-  target.innerHTML = valid.length ? valid.map(x => `<a class="social-link" href="${esc(x.href)}" target="_blank" rel="noopener noreferrer"><span class="social-icon">${esc(x.icon || "↗")}</span>${esc(x.name)}</a>`).join("") : '<span class="notice">프로필 링크를 추가하면 이곳에 표시됩니다.</span>';
+  const valid = (socialLinks || []).map(x => ({ ...x, href: safeUrl(x.url) })).filter(x => x.href && x.name);
+  target.innerHTML = valid.length
+    ? valid.map(x => `<a class="social-link" href="${esc(x.href)}" target="_blank" rel="noopener noreferrer"><span class="social-icon">${esc(x.icon || x.name.slice(0, 1).toUpperCase() || "↗")}</span><span>${esc(x.name)}</span></a>`).join("")
+    : '<span class="notice">등록된 링크가 아직 없습니다.</span>';
 }
+
+/* MY PEOPLE 렌더링 (사진 클릭 시 대표 링크 이동, 없으면 이동 안 함 + 개별 링크 버튼) */
 function renderPeople() {
   const target = $("peopleGrid");
-  target.innerHTML = PEOPLE.map(p => {
-    const url = safeUrl(p.url), image = safeUrl(p.image);
-    return `<article class="person-card">${image ? `<img class="person-avatar" src="${esc(image)}" alt="${esc(p.nickname)}" loading="lazy">` : `<div class="person-placeholder">✧</div>`}<h3>${esc(p.nickname || "이름 미정")}</h3><p>${esc(p.intro || "")}</p>${url ? `<a class="person-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">PROFILE ↗</a>` : ""}</article>`;
-  }).join("");
-  $("peopleEmpty").classList.toggle("hidden", PEOPLE.length > 0);
-}
-renderSocialLinks();
-renderPeople();
+  const list = peopleList || [];
+  target.innerHTML = list.map(p => {
+    const primaryUrl = safeUrl(p.url);
+    const image = safeUrl(p.image);
+    const extraLinks = Array.isArray(p.links)
+      ? p.links.map(l => ({ name: String(l.name || "").trim(), href: safeUrl(l.url) })).filter(l => l.name && l.href)
+      : [];
 
+    const avatarInner = image
+      ? `<img class="person-avatar" src="${esc(image)}" alt="${esc(p.nickname || "프로필")}" loading="lazy">`
+      : `<div class="person-placeholder">✧</div>`;
+
+    const avatarBlock = primaryUrl
+      ? `<div class="avatar-wrap"><a class="avatar-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(p.nickname || "프로필")} 대표 링크로 이동">${avatarInner}</a></div>`
+      : `<div class="avatar-wrap">${avatarInner}</div>`;
+
+    const buttons = [];
+    if (primaryUrl && extraLinks.length === 0) {
+      buttons.push(`<a class="person-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">PROFILE ↗</a>`);
+    }
+    extraLinks.forEach(l => {
+      buttons.push(`<a class="person-link" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.name)} ↗</a>`);
+    });
+
+    return `<article class="person-card">
+      ${avatarBlock}
+      <h3>${esc(p.nickname || "이름 미정")}</h3>
+      <p>${esc(p.intro || "")}</p>
+      ${buttons.length ? `<div class="person-links">${buttons.join("")}</div>` : ""}
+    </article>`;
+  }).join("");
+  $("peopleEmpty").classList.toggle("hidden", list.length > 0);
+}
+
+/* 프롬프트 렌더링 */
 function getBody(x) { return x.body ?? x.prompt ?? ""; }
 function renderPrompts(which) {
   const category = which;
   const query = $(category + "Search").value.trim().toLocaleLowerCase();
-  const shown = items.filter(x => x.category === category && (String(x.title ?? "") + " " + getBody(x)).toLocaleLowerCase().includes(query))
-    .sort((a,b) => Number(Boolean(b.is_pinned)) - Number(Boolean(a.is_pinned)));
+  const shown = items
+    .filter(x => x.category === category && (String(x.title ?? "") + " " + getBody(x)).toLocaleLowerCase().includes(query))
+    .sort((a, b) => Number(Boolean(b.is_pinned)) - Number(Boolean(a.is_pinned)));
   const grid = $(category + "Grid");
   grid.innerHTML = shown.map(x => `<article class="card">
     <div class="card-top"><span class="tag">${category === "persona" ? "PERSONA PROMPT" : "ACTION PROMPT"}</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
@@ -239,33 +968,118 @@ function renderPrompts(which) {
   $(category + "Empty").classList.toggle("hidden", shown.length > 0);
   $(category + "Add").classList.toggle("hidden", !user);
 }
+
 function renderAll() {
-  renderPrompts("persona"); renderPrompts("action");
+  renderSocialLinks();
+  renderPeople();
+  renderPrompts("persona");
+  renderPrompts("action");
   $("authBtn").textContent = user ? "로그아웃" : "관리자 로그인";
+  $("settingsBtn").classList.toggle("hidden", !user);
 }
+
 $("personaSearch").addEventListener("input", () => renderPrompts("persona"));
 $("actionSearch").addEventListener("input", () => renderPrompts("action"));
 $("personaAdd").addEventListener("click", () => openEditor(null, "persona"));
 $("actionAdd").addEventListener("click", () => openEditor(null, "action"));
 
+/* ==========================================================
+   데이터 로드 & 저장 (기존 prompts 테이블을 그대로 활용, 새 테이블 생성 없음)
+========================================================== */
+function applyLocalBackup() {
+  try {
+    const raw = localStorage.getItem("leewon_archive_config_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.socialLinks)) socialLinks = parsed.socialLinks;
+      if (Array.isArray(parsed.peopleList)) peopleList = parsed.peopleList;
+    }
+  } catch {}
+}
+
+function saveLocalBackup() {
+  try {
+    localStorage.setItem("leewon_archive_config_v1", JSON.stringify({ socialLinks, peopleList }));
+  } catch {}
+}
+
 async function loadPrompts() {
+  applyLocalBackup();
   if (!db) {
     $("personaEmpty").textContent = "Supabase 연결을 확인할 수 없습니다. 연결 설정을 확인해 주세요.";
     $("actionEmpty").textContent = "Supabase 연결을 확인할 수 없습니다. 연결 설정을 확인해 주세요.";
-    $("personaEmpty").classList.remove("hidden"); $("actionEmpty").classList.remove("hidden");
+    $("personaEmpty").classList.remove("hidden");
+    $("actionEmpty").classList.remove("hidden");
+    renderAll();
     return;
   }
-  const {data,error} = await db.from("prompts").select("*").order("created_at",{ascending:false});
+  const { data, error } = await db.from("prompts").select("*").order("created_at", { ascending: false });
   if (error) {
-    console.error("프롬프트 불러오기 실패:", error);
+    console.error("데이터 불러오기 실패:", error);
     $("personaEmpty").textContent = "프롬프트를 불러오지 못했습니다: " + error.message;
     $("actionEmpty").textContent = "프롬프트를 불러오지 못했습니다: " + error.message;
-    $("personaEmpty").classList.remove("hidden"); $("actionEmpty").classList.remove("hidden");
+    $("personaEmpty").classList.remove("hidden");
+    $("actionEmpty").classList.remove("hidden");
+    renderAll();
     return;
   }
-  items = data || [];
+  const allRows = data || [];
+  const configRow = allRows.find(r => r.category === SITE_CONFIG_CATEGORY || r.title === SITE_CONFIG_TITLE);
+  if (configRow) {
+    configRecordId = configRow.id;
+    try {
+      const parsed = JSON.parse(getBody(configRow));
+      if (Array.isArray(parsed.socialLinks)) socialLinks = parsed.socialLinks;
+      if (Array.isArray(parsed.peopleList)) peopleList = parsed.peopleList;
+      saveLocalBackup();
+    } catch (e) {
+      console.warn("설정 파싱 참고:", e);
+    }
+  }
+  items = allRows.filter(r => r.category !== SITE_CONFIG_CATEGORY && r.title !== SITE_CONFIG_TITLE);
   renderAll();
 }
+
+async function persistSiteConfig() {
+  saveLocalBackup();
+  if (!db || !user) return;
+  const serialized = JSON.stringify({ socialLinks, peopleList });
+  const payload = {
+    title: SITE_CONFIG_TITLE,
+    body: serialized,
+    prompt: serialized,
+    category: SITE_CONFIG_CATEGORY,
+    image_url: null,
+    is_pinned: false
+  };
+  if (configRecordId) {
+    const { error } = await db.from("prompts").update(payload).eq("id", configRecordId);
+    if (error) throw new Error("설정 저장 실패: " + error.message);
+  } else {
+    const { data, error } = await db.from("prompts").insert(payload).select("id").single();
+    if (error) throw new Error("설정 초기 저장 실패: " + error.message);
+    if (data?.id) configRecordId = data.id;
+  }
+}
+
+/* 이미지 업로드 공용 함수 (기존 prompt-images 버킷 사용) */
+async function uploadImageToStorage(file) {
+  if (!file.type.startsWith("image/")) throw new Error("이미지 파일만 올릴 수 있습니다.");
+  if (file.size > 8 * 1024 * 1024) throw new Error("이미지는 8MB 이하로 선택해 주세요.");
+  const { data: sessionData, error: sessionError } = await db.auth.getSession();
+  if (sessionError) throw new Error("로그인 세션 확인 실패: " + sessionError.message);
+  const session = sessionData.session;
+  if (!session) throw new Error("로그인 세션이 없습니다. 다시 로그인해 주세요.");
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+  const objectPath = `${session.user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const upload = await db.storage.from(IMAGE_BUCKET).upload(objectPath, file, { upsert: false, contentType: file.type });
+  if (upload.error) throw new Error("이미지 업로드 실패: " + upload.error.message);
+  return db.storage.from(IMAGE_BUCKET).getPublicUrl(objectPath).data.publicUrl;
+}
+
+/* ==========================================================
+   프롬프트 작성/수정/삭제/고정
+========================================================== */
 function openEditor(item, category) {
   editing = item?.id ?? null;
   editingCategory = item?.category || category || "persona";
@@ -290,21 +1104,9 @@ $("save").addEventListener("click", async () => {
   try {
     let image_url = existingImage;
     const file = $("promptImage").files[0];
-    if (file) {
-      if (!file.type.startsWith("image/")) { alert("이미지 파일만 올릴 수 있습니다."); return; }
-      if (file.size > 8 * 1024 * 1024) { alert("이미지는 8MB 이하로 선택해 주세요."); return; }
-      const {data:sessionData,error:sessionError} = await db.auth.getSession();
-      if (sessionError) throw new Error("로그인 세션 확인 실패: " + sessionError.message);
-      const session = sessionData.session;
-      if (!session) throw new Error("로그인 세션이 없습니다. 다시 로그인해 주세요.");
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g,"") || "jpg";
-      const objectPath = `${session.user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const upload = await db.storage.from(IMAGE_BUCKET).upload(objectPath,file,{upsert:false,contentType:file.type});
-      if (upload.error) throw new Error("이미지 업로드 실패: " + upload.error.message);
-      image_url = db.storage.from(IMAGE_BUCKET).getPublicUrl(objectPath).data.publicUrl;
-    }
-    const payload = {title,body,prompt:body,category:editingCategory,image_url};
-    const result = editing ? await db.from("prompts").update(payload).eq("id",editing) : await db.from("prompts").insert(payload);
+    if (file) image_url = await uploadImageToStorage(file);
+    const payload = { title, body, prompt: body, category: editingCategory, image_url };
+    const result = editing ? await db.from("prompts").update(payload).eq("id", editing) : await db.from("prompts").insert(payload);
     if (result.error) throw new Error("저장 실패: " + result.error.message);
     closeEditor(); await loadPrompts();
   } catch (error) {
@@ -314,6 +1116,332 @@ $("save").addEventListener("click", async () => {
   }
 });
 
+/* ==========================================================
+   관리자 설정 모달 (ABOUT ME 링크 관리 & MY PEOPLE 관리)
+========================================================== */
+function openSettings() {
+  if (!user) return;
+  resetSocialForm();
+  resetPersonForm();
+  renderAdminSocialList();
+  renderAdminPeopleList();
+  $("settingsBack").classList.add("open");
+}
+function closeSettings() {
+  $("settingsBack").classList.remove("open");
+  resetSocialForm();
+  resetPersonForm();
+}
+$("settingsBtn").addEventListener("click", openSettings);
+$("settingsClose").addEventListener("click", closeSettings);
+$("settingsCloseTop").addEventListener("click", closeSettings);
+$("settingsBack").addEventListener("click", e => { if (e.target === $("settingsBack")) closeSettings(); });
+
+/* 탭 전환 */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    $("socialTab").classList.toggle("hidden", target !== "socialTab");
+    $("peopleTab").classList.toggle("hidden", target !== "peopleTab");
+  });
+});
+
+/* --- 1) ABOUT ME 링크 관리 --- */
+function resetSocialForm() {
+  editingSocialIndex = null;
+  $("socialFormTitle").textContent = "새 링크 추가";
+  $("socialNameInput").value = "";
+  $("socialIconInput").value = "";
+  $("socialUrlInput").value = "";
+  $("socialSaveBtn").textContent = "＋ 링크 추가";
+  $("socialEditCancelBtn").classList.add("hidden");
+}
+$("socialEditCancelBtn").addEventListener("click", resetSocialForm);
+
+function renderAdminSocialList() {
+  const wrap = $("adminSocialList");
+  if (!socialLinks.length) {
+    wrap.innerHTML = '<div class="notice">등록된 ABOUT ME 링크가 없습니다. 위에서 새 링크를 추가해 주세요.</div>';
+    return;
+  }
+  wrap.innerHTML = socialLinks.map((item, idx) => `
+    <div class="admin-row">
+      <div class="admin-row-info">
+        <div class="admin-row-title">${esc(item.icon || "↗")} ${esc(item.name)}</div>
+        <div class="admin-row-sub">${esc(item.url || "(URL 미입력)")}</div>
+      </div>
+      <div class="admin-row-btns">
+        <button type="button" class="btn sm" data-s-up="${idx}" ${idx === 0 ? "disabled" : ""}>▲</button>
+        <button type="button" class="btn sm" data-s-down="${idx}" ${idx === socialLinks.length - 1 ? "disabled" : ""}>▼</button>
+        <button type="button" class="btn sm" data-s-edit="${idx}">수정</button>
+        <button type="button" class="btn sm danger" data-s-del="${idx}">삭제</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("socialSaveBtn").addEventListener("click", async () => {
+  const name = $("socialNameInput").value.trim();
+  const icon = $("socialIconInput").value.trim();
+  const rawUrl = $("socialUrlInput").value.trim();
+  const href = safeUrl(rawUrl);
+  if (!name) { alert("링크 이름을 입력해 주세요."); return; }
+  if (!href) { alert("올바른 URL을 입력해 주세요. (예: https://x.com/...)"); return; }
+
+  const btn = $("socialSaveBtn");
+  btn.disabled = true;
+  try {
+    const entry = {
+      id: editingSocialIndex !== null ? socialLinks[editingSocialIndex].id : uid(),
+      name,
+      icon: icon || name.slice(0, 1).toUpperCase(),
+      url: href
+    };
+    if (editingSocialIndex !== null) {
+      socialLinks[editingSocialIndex] = entry;
+    } else {
+      socialLinks.push(entry);
+    }
+    await persistSiteConfig();
+    resetSocialForm();
+    renderAdminSocialList();
+    renderSocialLinks();
+  } catch (err) {
+    alert(err.message || "링크 저장 중 오류가 발생했습니다.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("adminSocialList").addEventListener("click", async e => {
+  const up = e.target.closest("[data-s-up]");
+  const down = e.target.closest("[data-s-down]");
+  const edit = e.target.closest("[data-s-edit]");
+  const del = e.target.closest("[data-s-del]");
+
+  try {
+    if (up) {
+      const i = Number(up.dataset.sUp);
+      if (i > 0) {
+        [socialLinks[i - 1], socialLinks[i]] = [socialLinks[i], socialLinks[i - 1]];
+        await persistSiteConfig();
+        renderAdminSocialList();
+        renderSocialLinks();
+      }
+    } else if (down) {
+      const i = Number(down.dataset.sDown);
+      if (i < socialLinks.length - 1) {
+        [socialLinks[i], socialLinks[i + 1]] = [socialLinks[i + 1], socialLinks[i]];
+        await persistSiteConfig();
+        renderAdminSocialList();
+        renderSocialLinks();
+      }
+    } else if (edit) {
+      const i = Number(edit.dataset.sEdit);
+      const item = socialLinks[i];
+      if (!item) return;
+      editingSocialIndex = i;
+      $("socialFormTitle").textContent = "링크 수정 중";
+      $("socialNameInput").value = item.name || "";
+      $("socialIconInput").value = item.icon || "";
+      $("socialUrlInput").value = item.url || "";
+      $("socialSaveBtn").textContent = "✓ 수정 저장";
+      $("socialEditCancelBtn").classList.remove("hidden");
+    } else if (del) {
+      const i = Number(del.dataset.sDel);
+      if (!confirm("이 링크를 삭제할까요?")) return;
+      socialLinks.splice(i, 1);
+      if (editingSocialIndex === i) resetSocialForm();
+      await persistSiteConfig();
+      renderAdminSocialList();
+      renderSocialLinks();
+    }
+  } catch (err) {
+    alert(err.message || "처리 중 오류가 발생했습니다.");
+  }
+});
+
+/* --- 2) MY PEOPLE 프로필 & 개별 링크 관리 --- */
+function addSubLinkRow(name = "", url = "") {
+  const row = document.createElement("div");
+  row.className = "sub-link-item";
+  row.innerHTML = `
+    <input class="sub-link-name" placeholder="버튼 이름 (예: X, 포스타입)" value="${esc(name)}" maxlength="30">
+    <input class="sub-link-url" placeholder="URL (https://...)" value="${esc(url)}">
+    <button type="button" class="btn sm danger sub-link-remove">삭제</button>
+  `;
+  row.querySelector(".sub-link-remove").addEventListener("click", () => row.remove());
+  $("personSubLinksContainer").appendChild(row);
+}
+$("addPersonSubLinkBtn").addEventListener("click", () => addSubLinkRow());
+
+function resetPersonForm() {
+  editingPersonIndex = null;
+  editingPersonExistingImage = "";
+  $("personFormTitle").textContent = "새 사람 추가";
+  $("personNicknameInput").value = "";
+  $("personPrimaryUrlInput").value = "";
+  $("personIntroInput").value = "";
+  $("personImageFile").value = "";
+  $("personImageUrlInput").value = "";
+  $("personImageStatus").textContent = "";
+  $("personSubLinksContainer").innerHTML = "";
+  $("personSaveBtn").textContent = "＋ 사람 저장";
+  $("personEditCancelBtn").classList.add("hidden");
+}
+$("personEditCancelBtn").addEventListener("click", resetPersonForm);
+
+function renderAdminPeopleList() {
+  const wrap = $("adminPeopleList");
+  if (!peopleList.length) {
+    wrap.innerHTML = '<div class="notice">등록된 MY PEOPLE이 없습니다. 위에서 새 사람을 추가해 주세요.</div>';
+    return;
+  }
+  wrap.innerHTML = peopleList.map((p, idx) => {
+    const extraCount = Array.isArray(p.links) ? p.links.length : 0;
+    return `<div class="admin-row">
+      <div class="admin-row-info">
+        <div class="admin-row-title">
+          ${esc(p.nickname || "이름 미정")}
+          ${p.url ? '<span class="badge-primary">대표 링크 연결됨</span>' : ""}
+        </div>
+        <div class="admin-row-sub">
+          ${p.intro ? esc(p.intro.slice(0, 60)) + " · " : ""}
+          ${p.url ? "대표: " + esc(p.url) : "대표 링크 없음"}
+          ${extraCount ? ` · 추가 버튼 ${extraCount}개` : ""}
+        </div>
+      </div>
+      <div class="admin-row-btns">
+        <button type="button" class="btn sm" data-p-up="${idx}" ${idx === 0 ? "disabled" : ""}>▲</button>
+        <button type="button" class="btn sm" data-p-down="${idx}" ${idx === peopleList.length - 1 ? "disabled" : ""}>▼</button>
+        <button type="button" class="btn sm" data-p-edit="${idx}">수정</button>
+        <button type="button" class="btn sm danger" data-p-del="${idx}">삭제</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+$("personSaveBtn").addEventListener("click", async () => {
+  const nickname = $("personNicknameInput").value.trim();
+  const rawPrimaryUrl = $("personPrimaryUrlInput").value.trim();
+  const primaryUrl = rawPrimaryUrl ? safeUrl(rawPrimaryUrl) : "";
+  const intro = $("personIntroInput").value.trim();
+  const rawImgUrl = $("personImageUrlInput").value.trim();
+  const file = $("personImageFile").files[0];
+
+  if (!nickname) { alert("닉네임을 입력해 주세요."); return; }
+  if (rawPrimaryUrl && !primaryUrl) { alert("대표 링크 URL 형식이 올바르지 않습니다."); return; }
+
+  const subRows = Array.from($("personSubLinksContainer").querySelectorAll(".sub-link-item"));
+  const links = [];
+  for (const r of subRows) {
+    const lName = r.querySelector(".sub-link-name").value.trim();
+    const lRaw = r.querySelector(".sub-link-url").value.trim();
+    if (!lName && !lRaw) continue;
+    const lHref = safeUrl(lRaw);
+    if (!lName || !lHref) {
+      alert("추가 링크의 이름과 올바른 URL을 모두 입력해 주세요.");
+      return;
+    }
+    links.push({ name: lName, url: lHref });
+  }
+
+  const btn = $("personSaveBtn");
+  btn.disabled = true;
+  btn.textContent = "저장 중...";
+  try {
+    let finalImage = rawImgUrl ? safeUrl(rawImgUrl) : editingPersonExistingImage;
+    if (rawImgUrl && !finalImage) throw new Error("프로필 사진 URL 형식이 올바르지 않습니다.");
+    if (file) {
+      finalImage = await uploadImageToStorage(file);
+    }
+
+    const personData = {
+      id: editingPersonIndex !== null ? peopleList[editingPersonIndex].id : uid(),
+      nickname,
+      intro,
+      image: finalImage || "",
+      url: primaryUrl,
+      links
+    };
+
+    if (editingPersonIndex !== null) {
+      peopleList[editingPersonIndex] = personData;
+    } else {
+      peopleList.push(personData);
+    }
+
+    await persistSiteConfig();
+    resetPersonForm();
+    renderAdminPeopleList();
+    renderPeople();
+  } catch (err) {
+    alert(err.message || "저장 중 오류가 발생했습니다.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingPersonIndex !== null ? "✓ 수정 저장" : "＋ 사람 저장";
+  }
+});
+
+$("adminPeopleList").addEventListener("click", async e => {
+  const up = e.target.closest("[data-p-up]");
+  const down = e.target.closest("[data-p-down]");
+  const edit = e.target.closest("[data-p-edit]");
+  const del = e.target.closest("[data-p-del]");
+
+  try {
+    if (up) {
+      const i = Number(up.dataset.pUp);
+      if (i > 0) {
+        [peopleList[i - 1], peopleList[i]] = [peopleList[i], peopleList[i - 1]];
+        await persistSiteConfig();
+        renderAdminPeopleList();
+        renderPeople();
+      }
+    } else if (down) {
+      const i = Number(down.dataset.pDown);
+      if (i < peopleList.length - 1) {
+        [peopleList[i], peopleList[i + 1]] = [peopleList[i + 1], peopleList[i]];
+        await persistSiteConfig();
+        renderAdminPeopleList();
+        renderPeople();
+      }
+    } else if (edit) {
+      const i = Number(edit.dataset.pEdit);
+      const p = peopleList[i];
+      if (!p) return;
+      editingPersonIndex = i;
+      editingPersonExistingImage = p.image || "";
+      $("personFormTitle").textContent = `프로필 수정 중 — ${p.nickname}`;
+      $("personNicknameInput").value = p.nickname || "";
+      $("personPrimaryUrlInput").value = p.url || "";
+      $("personIntroInput").value = p.intro || "";
+      $("personImageFile").value = "";
+      $("personImageUrlInput").value = p.image || "";
+      $("personImageStatus").textContent = p.image ? "현재 프로필 사진이 등록되어 있습니다. 새 파일을 올리거나 URL을 비우면 변경됩니다." : "";
+      $("personSubLinksContainer").innerHTML = "";
+      (p.links || []).forEach(l => addSubLinkRow(l.name, l.url));
+      $("personSaveBtn").textContent = "✓ 수정 저장";
+      $("personEditCancelBtn").classList.remove("hidden");
+    } else if (del) {
+      const i = Number(del.dataset.pDel);
+      if (!confirm("이 사람을 MY PEOPLE에서 삭제할까요?")) return;
+      peopleList.splice(i, 1);
+      if (editingPersonIndex === i) resetPersonForm();
+      await persistSiteConfig();
+      renderAdminPeopleList();
+      renderPeople();
+    }
+  } catch (err) {
+    alert(err.message || "처리 중 오류가 발생했습니다.");
+  }
+});
+
+/* ==========================================================
+   전역 클릭 핸들러 (이미지 확대, 프롬프트 복사/수정/삭제/고정)
+========================================================== */
 document.addEventListener("click", async event => {
   const image = event.target.closest("[data-image]");
   if (image) { $("lightboxImg").src = image.dataset.image; $("lightbox").classList.add("open"); return; }
@@ -336,13 +1464,13 @@ document.addEventListener("click", async event => {
   }
   if (edit) {
     const item = items.find(x => String(x.id) === edit.dataset.edit);
-    if (item) openEditor(item,item.category);
+    if (item) openEditor(item, item.category);
     return;
   }
   if (del) {
     if (!user || !db) return;
     if (!confirm("이 프롬프트를 삭제할까요?")) return;
-    const {error} = await db.from("prompts").delete().eq("id",del.dataset.del);
+    const { error } = await db.from("prompts").delete().eq("id", del.dataset.del);
     if (error) alert("삭제 실패: " + error.message); else await loadPrompts();
     return;
   }
@@ -350,16 +1478,17 @@ document.addEventListener("click", async event => {
     if (!user || !db) return;
     const item = items.find(x => String(x.id) === pin.dataset.pin);
     if (!item) return;
-    const {error} = await db.from("prompts").update({is_pinned:!item.is_pinned}).eq("id",item.id);
+    const { error } = await db.from("prompts").update({ is_pinned: !item.is_pinned }).eq("id", item.id);
     if (error) { alert("고정 변경 실패: " + error.message); return; }
     item.is_pinned = !item.is_pinned; renderAll();
   }
 });
 $("lightbox").addEventListener("click", () => { $("lightbox").classList.remove("open"); $("lightboxImg").src = ""; });
 
+/* 관리자 인증 */
 $("authBtn").addEventListener("click", async () => {
   if (user && db) {
-    const {error} = await db.auth.signOut();
+    const { error } = await db.auth.signOut();
     if (error) alert("로그아웃 실패: " + error.message);
     return;
   }
@@ -373,18 +1502,19 @@ $("login").addEventListener("click", async () => {
   const email = $("email").value.trim(), password = $("password").value;
   if (!email || !password) { $("authMsg").textContent = "이메일과 비밀번호를 입력해 주세요."; return; }
   const button = $("login"); button.disabled = true; button.textContent = "로그인 중...";
-  const {data,error} = await db.auth.signInWithPassword({email,password});
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
   button.disabled = false; button.textContent = "로그인";
   if (error) { $("authMsg").textContent = "로그인 실패: " + error.message; return; }
   user = data.user; $("authBack").classList.remove("open"); $("password").value = ""; renderAll();
 });
 $("password").addEventListener("keydown", e => { if (e.key === "Enter") $("login").click(); });
+
 if (db) {
-  db.auth.onAuthStateChange((_event,session) => { user = session?.user || null; renderAll(); });
-  db.auth.getSession().then(({data,error}) => {
-    if (error) console.error("세션 확인 실패:",error);
+  db.auth.onAuthStateChange((_event, session) => { user = session?.user || null; renderAll(); });
+  db.auth.getSession().then(({ data, error }) => {
+    if (error) console.error("세션 확인 실패:", error);
     user = data?.session?.user || null; renderAll();
-  }).catch(error => console.error("세션 초기화 실패:",error));
+  }).catch(error => console.error("세션 초기화 실패:", error));
 } else {
   $("authBtn").disabled = true;
   $("authBtn").title = "Supabase 연결 설정을 확인해 주세요.";

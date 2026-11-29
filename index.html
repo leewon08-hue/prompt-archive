@@ -269,7 +269,7 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
 .tag{font-size:9px;letter-spacing:1.4px;color:#8ad8e6;background:rgba(76,168,214,.16);border:1px solid rgba(116,196,232,.22);padding:5px 10px;border-radius:999px}
 .pin-label{font-size:9px;color:#98e6d8;letter-spacing:1px}
-.preview{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:11px;margin:0 0 14px;background:#0c182a;display:block;cursor:zoom-in;border:1px solid rgba(145,192,235,.16)}
+.preview{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:11px;margin:0 0 14px;background:#081222;display:block;cursor:zoom-in;border:1px solid rgba(145,192,235,.16)}
 .card h3{font-size:15px;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere;color:#eef6ff}
 .content{font-family:Arial,"Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.9;color:#adc2d8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
 .card-actions{display:flex;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(145,192,235,.15);align-items:center}
@@ -290,12 +290,12 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   background:rgba(12,24,42,.45);
 }
 
-/* MY PEOPLE */
-.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+/* MY PEOPLE - 프로필 사진 크기 확대 */
+.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .person-card{
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:20px 16px;
+  border-radius:20px;
+  padding:24px 18px 20px;
   background:rgba(15,29,50,.74);
   text-align:center;
   min-width:0;
@@ -311,10 +311,11 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 }
 .avatar-wrap{
   position:relative;
-  width:80px;
-  height:80px;
-  margin:2px auto 14px;
+  width:136px;
+  height:136px;
+  margin:2px auto 16px;
   border-radius:50%;
+  flex-shrink:0;
 }
 .avatar-link{
   display:block;
@@ -326,24 +327,24 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   transition:transform .22s, box-shadow .22s;
 }
 .avatar-link:hover{
-  transform:scale(1.06);
-  box-shadow:0 0 0 3px rgba(114,224,210,.45), 0 0 20px rgba(114,224,210,.35);
+  transform:scale(1.05);
+  box-shadow:0 0 0 3px rgba(114,224,210,.45), 0 0 24px rgba(114,224,210,.35);
 }
 .avatar-link::after{
   content:"↗";
   position:absolute;
-  right:-2px;
-  bottom:-2px;
-  width:22px;
-  height:22px;
+  right:2px;
+  bottom:2px;
+  width:28px;
+  height:28px;
   border-radius:50%;
   background:#2d6a96;
-  border:1px solid rgba(165,230,245,.65);
+  border:1.5px solid rgba(165,230,245,.75);
   color:#fff;
-  font-size:10px;
+  font-size:12px;
   display:grid;
   place-items:center;
-  box-shadow:0 3px 10px rgba(0,0,0,.45);
+  box-shadow:0 4px 12px rgba(0,0,0,.5);
 }
 .person-avatar{
   width:100%;
@@ -352,7 +353,7 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   object-fit:cover;
   background:#0e1d33;
   display:block;
-  border:2px solid rgba(145,198,242,.35);
+  border:2.5px solid rgba(145,198,242,.38);
 }
 .person-placeholder{
   width:100%;
@@ -362,11 +363,11 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   place-items:center;
   background:linear-gradient(135deg,rgba(44,92,138,.65),rgba(78,66,142,.65));
   color:#a8dcf5;
-  font-size:24px;
-  border:2px solid rgba(145,198,242,.35);
+  font-size:34px;
+  border:2.5px solid rgba(145,198,242,.38);
 }
-.person-card h3{font-size:14px;margin:0 0 8px;color:#eef6ff;overflow-wrap:anywhere}
-.person-card p{font-size:11px;line-height:1.8;color:#9cb5ce;margin:0 0 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.person-card h3{font-size:15px;margin:0 0 8px;color:#eef6ff;overflow-wrap:anywhere}
+.person-card p{font-size:11.5px;line-height:1.8;color:#9cb5ce;margin:0 0 15px;overflow-wrap:anywhere;white-space:pre-wrap}
 .person-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto}
 .person-link{
   display:inline-flex;
@@ -376,7 +377,7 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   font-size:10px;
   color:#cbe6ff;
   border:1px solid rgba(135,195,240,.3);
-  padding:6px 11px;
+  padding:6px 12px;
   border-radius:999px;
   background:rgba(24,48,80,.75);
   transition:.2s;
@@ -507,6 +508,7 @@ footer{
   .home{padding:56px 6% 60px}
   .page{padding:28px 5% 38px}
   .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .avatar-wrap{width:124px;height:124px}
 }
 @media(max-width:520px){
   .wrap{width:100%;margin:0;border-radius:0;min-height:100vh;border-left:0;border-right:0}
@@ -517,8 +519,9 @@ footer{
   .page-head{align-items:flex-start}
   .page{padding:25px 17px 34px}
   .toolbar{margin:17px 0}
-  .people-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .person-card{padding:14px 10px}
+  .people-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .person-card{padding:18px 12px}
+  .avatar-wrap{width:104px;height:104px}
   .card{padding:15px}
   .card-actions{flex-wrap:wrap}
   .copy{min-width:100%}
@@ -549,7 +552,7 @@ footer{
       <p class="home-sub">기록하고 싶은 프롬프트와 소중한 인연을 모아두는 밤하늘의 공간.</p>
       <nav class="menu-grid" aria-label="메인 메뉴">
         <button class="menu-card" data-open="about"><span class="menu-num">01 / INTRODUCTION</span><span class="menu-name">ABOUT ME</span><span class="menu-arrow">↗</span></button>
-        <button class="menu-card" data-open="persona"><span class="menu-num">02 / COLLECTION</span><span class="menu-name">PERSONA PROMPT</span><span class="menu-arrow">↗</span></button>
+        <button class="menu-card" data-open="persona"><span class="menu-num">02 / COLLECTION</span><span class="menu-name">CHARACTER PROMPT</span><span class="menu-arrow">↗</span></button>
         <button class="menu-card" data-open="action"><span class="menu-num">03 / COLLECTION</span><span class="menu-name">ACTION PROMPT</span><span class="menu-arrow">↗</span></button>
         <button class="menu-card" data-open="people"><span class="menu-num">04 / CONNECTION</span><span class="menu-name">MY PEOPLE</span><span class="menu-arrow">↗</span></button>
       </nav>
@@ -566,13 +569,13 @@ footer{
       </div>
       <div class="profile-hero">
         <div class="profile-label">HELLO, I’M LEE WON</div>
-        <p class="profile-hello">안녕하세요, 리원입니다.</p>
-        <p class="profile-copy">앵챗, 짤뽑, 소비 위주로 활동하고 있으며 제작도 잘해보고 싶어 하는 초보 제작자입니다. 초보지만 노력하는 중이니까 귀엽게 봐주시길 바랍니다.</p>
+        <p class="profile-hello">안녕하세요, 08년생 리원입니다.</p>
+        <p class="profile-copy">앵챗, 짤뽑, 소비 위주로 활동하고 있으며 제작도 잘해보고 싶어 하는 초보 제작자입니다. 아직 배워가는 중인 초보지만 이런 모습도 귀엽게 봐주시길 바랍니다.</p>
       </div>
       <div class="info-grid">
         <article class="info-card">
           <h3>ABOUT ME</h3>
-          <p>앵챗과 짤뽑을 즐기고, 소비하는 것을 좋아합니다. </p>
+          <p>앵챗과 짤뽑을 즐기고, 소비, 제작하는 것을 좋아합니다.</p>
         </article>
         <article class="info-card">
           <h3>MY PERSONALITY</h3>
@@ -584,7 +587,7 @@ footer{
         </article>
         <article class="info-card">
           <h3>FIND ME ELSEWHERE</h3>
-          <p>다른 플랫폼에서도 만나요. 아래 버튼을 눌러 이동할 수 있습니다.</p>
+          <p>저를 보고 연락할수 있는 곳과 제작하는 플랫폼입니다.</p>
           <div id="socialLinks" class="social-list"></div>
         </article>
       </div>
@@ -594,17 +597,17 @@ footer{
       <div class="page-head">
         <div>
           <div class="page-kicker">CHARACTERS & IDENTITIES</div>
-          <h2>PERSONA PROMPT</h2>
-          <p class="page-desc">저장해 둔 페르소나 프롬프트를 모아보는 공간입니다.</p>
+          <h2>CHARACTER PROMPT</h2>
+          <p class="page-desc">저장해 둔 캐릭터 프롬프트를 모아보는 공간입니다.</p>
         </div>
         <button class="btn back" data-home>← MAIN</button>
       </div>
       <div class="toolbar">
-        <input id="personaSearch" placeholder="페르소나 프롬프트 검색하기..." aria-label="페르소나 프롬프트 검색">
+        <input id="personaSearch" placeholder="캐릭터 프롬프트 검색하기..." aria-label="캐릭터 프롬프트 검색">
         <button id="personaAdd" class="btn dark hidden">＋ 새 프롬프트</button>
       </div>
       <div id="personaGrid" class="prompt-grid"></div>
-      <div id="personaEmpty" class="empty hidden">아직 등록된 페르소나 프롬프트가 없습니다.</div>
+      <div id="personaEmpty" class="empty hidden">아직 등록된 캐릭터 프롬프트가 없습니다.</div>
     </section>
 
     <section id="actionView" class="page hidden">
@@ -612,16 +615,16 @@ footer{
         <div>
           <div class="page-kicker">MOMENTS & MOVEMENTS</div>
           <h2>ACTION PROMPT</h2>
-          <p class="page-desc">장면과 행동을 담은 프롬프트를 모아보는 공간입니다.</p>
+          <p class="page-desc">상황과 행동을 담은 프롬프트를 모아보는 공간입니다.</p>
         </div>
         <button class="btn back" data-home>← MAIN</button>
       </div>
       <div class="toolbar">
-        <input id="actionSearch" placeholder="행동 프롬프트 검색하기..." aria-label="행동 프롬프트 검색">
+        <input id="actionSearch" placeholder="상황 프롬프트 검색하기..." aria-label="상황 프롬프트 검색">
         <button id="actionAdd" class="btn dark hidden">＋ 새 프롬프트</button>
       </div>
       <div id="actionGrid" class="prompt-grid"></div>
-      <div id="actionEmpty" class="empty hidden">아직 등록된 행동 프롬프트가 없습니다.</div>
+      <div id="actionEmpty" class="empty hidden">아직 등록된 상황 프롬프트가 없습니다.</div>
     </section>
 
     <section id="peopleView" class="page hidden">
@@ -949,7 +952,7 @@ function renderPeople() {
   $("peopleEmpty").classList.toggle("hidden", list.length > 0);
 }
 
-/* 프롬프트 렌더링 */
+/* 프롬프트 렌더링 (기존 DB category="persona" 유지하면서 화면 표시는 CHARACTER PROMPT로 표시) */
 function getBody(x) { return x.body ?? x.prompt ?? ""; }
 function renderPrompts(which) {
   const category = which;
@@ -959,7 +962,7 @@ function renderPrompts(which) {
     .sort((a, b) => Number(Boolean(b.is_pinned)) - Number(Boolean(a.is_pinned)));
   const grid = $(category + "Grid");
   grid.innerHTML = shown.map(x => `<article class="card">
-    <div class="card-top"><span class="tag">${category === "persona" ? "PERSONA PROMPT" : "ACTION PROMPT"}</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
+    <div class="card-top"><span class="tag">${category === "persona" ? "CHARACTER PROMPT" : "ACTION PROMPT"}</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
     ${x.image_url ? `<img class="preview" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy" data-image="${esc(x.image_url)}">` : ""}
     <h3>${esc(x.title)}</h3><div class="content">${esc(getBody(x))}</div>
     <div class="card-actions"><button class="copy" data-copy="${esc(x.id)}">▣ 프롬프트 복사</button>
@@ -1084,7 +1087,7 @@ function openEditor(item, category) {
   editing = item?.id ?? null;
   editingCategory = item?.category || category || "persona";
   existingImage = item?.image_url || null;
-  $("modalTitle").textContent = item ? "프롬프트 수정" : (editingCategory === "persona" ? "새 페르소나 프롬프트" : "새 행동 프롬프트");
+  $("modalTitle").textContent = item ? "프롬프트 수정" : (editingCategory === "persona" ? "새 캐릭터 프롬프트" : "새 상황 프롬프트");
   $("promptTitle").value = item?.title || "";
   $("promptBody").value = getBody(item || {});
   $("promptImage").value = "";

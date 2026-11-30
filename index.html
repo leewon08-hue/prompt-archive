@@ -111,7 +111,64 @@ button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #7cb7e8;outline-offset:2px}
 a{color:inherit}
 
+/* 화면 자체(.wrap) 위에 얹히는 별 · 오로라 · 유성 레이어 */
 .wrap{
+  position:relative;
+}
+.screen-sky-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+  overflow:hidden;
+  border-radius:inherit;
+}
+.screen-aurora{
+  position:absolute;
+  inset:-18%;
+  background:
+    radial-gradient(ellipse 66% 38% at 24% 16%, rgba(82,240,214,.22), transparent 68%),
+    radial-gradient(ellipse 62% 40% at 78% 24%, rgba(108,184,255,.22), transparent 68%),
+    radial-gradient(ellipse 70% 42% at 54% 76%, rgba(172,126,255,.18), transparent 70%);
+  filter:blur(28px);
+  mix-blend-mode:screen;
+  animation:screenAuroraDrift 15s ease-in-out infinite alternate;
+}
+.screen-aurora-band{
+  position:absolute;
+  top:4%;
+  left:-12%;
+  width:124%;
+  height:48%;
+  background:linear-gradient(
+    114deg,
+    transparent 16%,
+    rgba(96,246,216,.18) 34%,
+    rgba(126,198,255,.2) 53%,
+    rgba(186,138,255,.15) 72%,
+    transparent 88%
+  );
+  filter:blur(18px);
+  mix-blend-mode:screen;
+  transform:rotate(-5deg);
+  animation:screenBandWave 11s ease-in-out infinite alternate;
+}
+@keyframes screenAuroraDrift{
+  0%{transform:translate3d(-2%, -1%, 0) scale(1);opacity:.78}
+  50%{transform:translate3d(2%, 2%, 0) scale(1.04);opacity:1}
+  100%{transform:translate3d(-1%, 2%, 0) scale(1.02);opacity:.86}
+}
+@keyframes screenBandWave{
+  0%{transform:rotate(-6deg) translateY(0px) scaleX(1)}
+  100%{transform:rotate(-2deg) translateY(14px) scaleX(1.04)}
+}
+#screenStarfield{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
   position:relative;
   z-index:1;
   width:min(1040px,calc(100% - 36px));
@@ -183,37 +240,7 @@ main{flex:1}
   pointer-events:none;
   z-index:0;
 }
-.night-moon{
-  position:absolute;
-  top:28px;
-  right:7.5%;
-  width:74px;
-  height:74px;
-  border-radius:50%;
-  pointer-events:none;
-  z-index:0;
-  background:radial-gradient(circle at 32% 28%, #fffdf2 0%, #fff1be 48%, #e8cf86 82%, rgba(220,192,112,.4) 100%);
-  box-shadow:
-    0 0 24px rgba(255,236,168,.55),
-    0 0 60px rgba(155,215,255,.24),
-    inset -8px -6px 16px rgba(176,142,68,.28);
-  animation:moonFloat 6.5s ease-in-out infinite alternate;
-}
-.night-moon::after{
-  content:"";
-  position:absolute;
-  inset:-12px;
-  border-radius:50%;
-  background:radial-gradient(circle, rgba(255,238,175,.16) 45%, transparent 72%);
-}
-@keyframes moonFloat{
-  0%{transform:translateY(0px) rotate(-2deg)}
-  100%{transform:translateY(-7px) rotate(3deg)}
-}
-@media(max-width:520px){
-  .night-moon{top:18px;right:18px;width:52px;height:52px}
-}
-.home > *:not(.home-stars):not(.night-moon){
+.home > *:not(.home-stars){
   position:relative;
   z-index:1;
 }
@@ -689,6 +716,11 @@ footer{
 </div>
 
 <div class="wrap">
+  <div class="screen-sky-layer" aria-hidden="true">
+    <div class="screen-aurora"></div>
+    <div class="screen-aurora-band"></div>
+    <canvas id="screenStarfield"></canvas>
+  </div>
   <header>
     <div class="brand" data-home role="button" tabindex="0"><b>✧</b> LEE WON’S ARCHIVE</div>
     <div class="header-actions">
@@ -699,7 +731,6 @@ footer{
 
   <main>
     <section id="homeView" class="home">
-      <div class="night-moon" aria-hidden="true" title="밤하늘 달"></div>
       <div class="home-stars" aria-hidden="true">
         <span class="twinkle-star gold" style="top:7%;left:9%;font-size:16px;--dur:2.4s;--delay:0s">✦</span>
         <span class="twinkle-star" style="top:13%;left:21%;font-size:10px;--dur:3.1s;--delay:.6s">✧</span>
@@ -1064,6 +1095,140 @@ footer{
   }
 
   window.addEventListener("resize", resize);
+  resize();
+  draw();
+})();
+
+
+/* ==========================================================
+   화면 자체(.wrap) 위에 나타나는 별빛 & 반짝임 & 유성
+========================================================== */
+(function initScreenSky() {
+  const canvas = document.getElementById("screenStarfield");
+  const wrap = document.querySelector(".wrap");
+  if (!canvas || !wrap) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0, stars = [], sparkles = [], shootingStars = [];
+
+  function resize() {
+    const rect = wrap.getBoundingClientRect();
+    w = canvas.width = Math.max(1, Math.floor(rect.width));
+    h = canvas.height = Math.max(1, Math.floor(rect.height));
+
+    const starCount = Math.min(220, Math.max(90, Math.floor((w * h) / 4500)));
+    stars = Array.from({ length: starCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.6 + 0.45,
+      alpha: Math.random() * 0.75 + 0.25,
+      speed: Math.random() * 0.038 + 0.014,
+      phase: Math.random() * Math.PI * 2,
+      tint: Math.random() > 0.65 ? "#a6f7ed" : (Math.random() > 0.35 ? "#d8ecff" : "#fff0b8")
+    }));
+
+    const sparkleCount = Math.min(28, Math.max(12, Math.floor((w * h) / 36000)));
+    sparkles = Array.from({ length: sparkleCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      size: Math.random() * 5.5 + 3.5,
+      speed: Math.random() * 0.035 + 0.016,
+      phase: Math.random() * Math.PI * 2,
+      tint: Math.random() > 0.5 ? "rgba(164, 248, 236, 0.92)" : "rgba(255, 242, 186, 0.95)"
+    }));
+  }
+
+  function drawFourPointStar(x, y, armLen, alpha, fillStyle) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = fillStyle;
+    ctx.beginPath();
+    const inner = armLen * 0.22;
+    ctx.moveTo(x, y - armLen);
+    ctx.quadraticCurveTo(x + inner, y - inner, x + armLen, y);
+    ctx.quadraticCurveTo(x + inner, y + inner, x, y + armLen);
+    ctx.quadraticCurveTo(x - inner, y + inner, x - armLen, y);
+    ctx.quadraticCurveTo(x - inner, y - inner, x, y - armLen);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnShootingStar() {
+    if (shootingStars.length < 4 && Math.random() < 0.032) {
+      shootingStars.push({
+        x: Math.random() * w * 0.85 + w * 0.1,
+        y: Math.random() * h * 0.55,
+        len: Math.random() * 110 + 70,
+        vx: Math.random() * 6.5 + 5.5,
+        vy: Math.random() * 3.2 + 2.6,
+        life: 1,
+        tint: Math.random() > 0.45 ? "185, 252, 244" : "255, 244, 198"
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const s of stars) {
+      s.phase += s.speed;
+      const wave = 0.5 + 0.5 * Math.sin(s.phase);
+      const a = s.alpha * (0.3 + 0.7 * Math.pow(wave, 1.3));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r * (0.85 + 0.25 * wave), 0, Math.PI * 2);
+      ctx.fillStyle = s.tint;
+      ctx.globalAlpha = a;
+      ctx.fill();
+    }
+
+    for (const sp of sparkles) {
+      sp.phase += sp.speed;
+      const pulse = Math.max(0, Math.sin(sp.phase));
+      const a = 0.15 + 0.85 * Math.pow(pulse, 1.5);
+      const len = sp.size * (0.65 + 0.55 * pulse);
+      drawFourPointStar(sp.x, sp.y, len, a, sp.tint);
+    }
+
+    spawnShootingStar();
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const st = shootingStars[i];
+      const tailX = st.x - st.len;
+      const tailY = st.y - st.len * 0.45;
+      const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(${st.tint}, ${st.life})`);
+      grad.addColorStop(0.4, `rgba(148, 226, 248, ${st.life * 0.5})`);
+      grad.addColorStop(1, "rgba(120, 215, 235, 0)");
+
+      ctx.save();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      ctx.globalAlpha = st.life;
+      ctx.beginPath();
+      ctx.moveTo(st.x, st.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${st.tint}, ${st.life})`;
+      ctx.fill();
+      ctx.restore();
+
+      st.x += st.vx;
+      st.y += st.vy;
+      st.life -= 0.02;
+      if (st.life <= 0) shootingStars.splice(i, 1);
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resize).observe(wrap);
+  }
   resize();
   draw();
 })();

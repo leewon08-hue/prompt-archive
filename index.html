@@ -47,22 +47,48 @@ body{
   position:absolute;
   inset:-25%;
   background:
-    radial-gradient(ellipse 65% 40% at 22% 18%, var(--aurora-cyan), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 78% 24%, var(--aurora-blue), transparent 65%),
-    radial-gradient(ellipse 70% 45% at 50% 82%, var(--aurora-purple), transparent 65%);
-  filter:blur(36px);
+    radial-gradient(ellipse 68% 42% at 20% 18%, rgba(68,232,208,.26), transparent 66%),
+    radial-gradient(ellipse 64% 46% at 76% 22%, rgba(88,162,252,.28), transparent 66%),
+    radial-gradient(ellipse 72% 48% at 52% 78%, rgba(158,112,248,.22), transparent 68%);
+  filter:blur(34px);
   animation:auroraDrift 18s ease-in-out infinite alternate;
 }
 .aurora-ribbon{
   position:absolute;
-  top:-10%;
+  top:-8%;
   left:-15%;
   width:130%;
-  height:55%;
-  background:linear-gradient(115deg, transparent 15%, rgba(69,224,192,.13) 34%, rgba(92,162,248,.16) 52%, rgba(164,118,245,.12) 70%, transparent 86%);
-  filter:blur(28px);
-  transform:rotate(-6deg);
-  animation:ribbonWave 14s ease-in-out infinite alternate;
+  height:62%;
+  background:
+    radial-gradient(ellipse 52% 22% at 32% 28%, rgba(92,244,214,.24), transparent 70%),
+    radial-gradient(ellipse 56% 24% at 66% 36%, rgba(112,182,255,.24), transparent 70%),
+    linear-gradient(112deg, transparent 14%, rgba(72,232,198,.2) 33%, rgba(102,174,252,.24) 54%, rgba(176,124,250,.18) 72%, transparent 88%);
+  filter:blur(24px);
+  transform:rotate(-5deg);
+  animation:ribbonWave 13s ease-in-out infinite alternate;
+}
+.aurora-veil{
+  position:absolute;
+  top:6%;
+  left:-10%;
+  width:120%;
+  height:48%;
+  background:repeating-linear-gradient(
+    90deg,
+    rgba(88,238,208,0) 0%,
+    rgba(88,238,208,.11) 7%,
+    rgba(120,190,255,.14) 14%,
+    rgba(168,128,252,.09) 21%,
+    rgba(88,238,208,0) 28%
+  );
+  filter:blur(18px);
+  opacity:.85;
+  animation:auroraShimmer 16s ease-in-out infinite alternate;
+}
+@keyframes auroraShimmer{
+  0%{transform:translateX(-3%) skewX(-8deg);opacity:.65}
+  50%{transform:translateX(2%) skewX(4deg);opacity:.95}
+  100%{transform:translateX(4%) skewX(-4deg);opacity:.75}
 }
 @keyframes auroraDrift{
   0%{transform:translate3d(-2%, -1%, 0) scale(1)}
@@ -157,7 +183,37 @@ main{flex:1}
   pointer-events:none;
   z-index:0;
 }
-.home > *:not(.home-stars){
+.night-moon{
+  position:absolute;
+  top:28px;
+  right:7.5%;
+  width:74px;
+  height:74px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(circle at 32% 28%, #fffdf2 0%, #fff1be 48%, #e8cf86 82%, rgba(220,192,112,.4) 100%);
+  box-shadow:
+    0 0 24px rgba(255,236,168,.55),
+    0 0 60px rgba(155,215,255,.24),
+    inset -8px -6px 16px rgba(176,142,68,.28);
+  animation:moonFloat 6.5s ease-in-out infinite alternate;
+}
+.night-moon::after{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,238,175,.16) 45%, transparent 72%);
+}
+@keyframes moonFloat{
+  0%{transform:translateY(0px) rotate(-2deg)}
+  100%{transform:translateY(-7px) rotate(3deg)}
+}
+@media(max-width:520px){
+  .night-moon{top:18px;right:18px;width:52px;height:52px}
+}
+.home > *:not(.home-stars):not(.night-moon){
   position:relative;
   z-index:1;
 }
@@ -628,6 +684,7 @@ footer{
 <div class="night-sky" aria-hidden="true">
   <div class="aurora"></div>
   <div class="aurora-ribbon"></div>
+  <div class="aurora-veil"></div>
   <canvas id="starfield"></canvas>
 </div>
 
@@ -642,6 +699,7 @@ footer{
 
   <main>
     <section id="homeView" class="home">
+      <div class="night-moon" aria-hidden="true" title="밤하늘 달"></div>
       <div class="home-stars" aria-hidden="true">
         <span class="twinkle-star gold" style="top:7%;left:9%;font-size:16px;--dur:2.4s;--delay:0s">✦</span>
         <span class="twinkle-star" style="top:13%;left:21%;font-size:10px;--dur:3.1s;--delay:.6s">✧</span>
@@ -930,14 +988,15 @@ footer{
   }
 
   function spawnShootingStar() {
-    if (shootingStars.length < 3 && Math.random() < 0.018) {
+    if (shootingStars.length < 5 && Math.random() < 0.036) {
       shootingStars.push({
-        x: Math.random() * w * 0.9,
-        y: Math.random() * h * 0.42,
-        len: Math.random() * 100 + 65,
-        vx: Math.random() * 6.5 + 6,
-        vy: Math.random() * 3.2 + 3,
-        life: 1
+        x: Math.random() * w * 0.92 + w * 0.05,
+        y: Math.random() * h * 0.45,
+        len: Math.random() * 135 + 85,
+        vx: Math.random() * 7.5 + 6.5,
+        vy: Math.random() * 3.8 + 3.2,
+        life: 1,
+        tint: Math.random() > 0.45 ? "215, 252, 255" : "255, 242, 196"
       });
     }
   }
@@ -972,20 +1031,32 @@ footer{
     spawnShootingStar();
     for (let i = shootingStars.length - 1; i >= 0; i--) {
       const st = shootingStars[i];
-      const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.5);
-      grad.addColorStop(0, `rgba(225, 250, 255, ${st.life})`);
+      const tailX = st.x - st.len;
+      const tailY = st.y - st.len * 0.48;
+      const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+      grad.addColorStop(0, `rgba(${st.tint}, ${st.life})`);
+      grad.addColorStop(0.35, `rgba(148, 226, 248, ${st.life * 0.55})`);
       grad.addColorStop(1, "rgba(120, 215, 235, 0)");
+
+      ctx.save();
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
       ctx.globalAlpha = st.life;
       ctx.beginPath();
       ctx.moveTo(st.x, st.y);
-      ctx.lineTo(st.x - st.len, st.y - st.len * 0.5);
+      ctx.lineTo(tailX, tailY);
       ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${st.tint}, ${st.life})`;
+      ctx.fill();
+      ctx.restore();
 
       st.x += st.vx;
       st.y += st.vy;
-      st.life -= 0.022;
+      st.life -= 0.019;
       if (st.life <= 0) shootingStars.splice(i, 1);
     }
     ctx.globalAlpha = 1;

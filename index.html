@@ -290,81 +290,144 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   background:rgba(12,24,42,.45);
 }
 
-/* MY PEOPLE - 프로필 사진 크기 확대 */
-.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* MY PEOPLE - 둥근 모서리 사각형 + 밤, 별+달 반짝반짝 프레임 */
+.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .person-card{
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:24px 18px 20px;
-  background:rgba(15,29,50,.74);
+  position:relative;
+  border:1px solid rgba(132,188,238,.26);
+  border-radius:22px;
+  padding:22px 18px 20px;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(255,232,155,.11), transparent 36%),
+    radial-gradient(circle at 18% 88%, rgba(92,216,204,.11), transparent 42%),
+    linear-gradient(165deg, rgba(14,28,50,.86), rgba(8,16,32,.9));
   text-align:center;
   min-width:0;
-  transition:.22s;
+  transition:transform .24s ease, border-color .24s ease, box-shadow .24s ease;
   display:flex;
   flex-direction:column;
   align-items:center;
+  overflow:hidden;
+}
+.person-card::before{
+  content:"✦   ☾   ✧";
+  position:absolute;
+  top:9px;
+  left:0;
+  right:0;
+  font-size:10px;
+  letter-spacing:10px;
+  color:rgba(182,226,255,.45);
+  pointer-events:none;
+  text-shadow:0 0 8px rgba(140,224,255,.45);
 }
 .person-card:hover{
-  border-color:rgba(120,218,212,.42);
-  transform:translateY(-2px);
-  box-shadow:0 12px 28px rgba(4,12,28,.45);
+  border-color:rgba(130,226,216,.55);
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(3,10,24,.58), 0 0 24px rgba(86,196,220,.16);
 }
 .avatar-wrap{
   position:relative;
-  width:176px;
-  height:176px;
-  margin:4px auto 18px;
-  border-radius:50%;
+  width:184px;
+  height:184px;
+  margin:14px auto 16px;
+  padding:5px;
+  border-radius:26px;
+  background:linear-gradient(135deg, rgba(126,228,218,.48), rgba(114,168,248,.42), rgba(246,214,132,.46));
+  box-shadow:0 0 18px rgba(96,196,232,.22), inset 0 0 10px rgba(255,245,205,.18);
   flex-shrink:0;
+  animation:nightFrameGlow 3.6s ease-in-out infinite alternate;
+}
+.avatar-wrap::before{
+  content:"☾";
+  position:absolute;
+  top:-9px;
+  left:-7px;
+  font-size:15px;
+  color:#ffe599;
+  text-shadow:0 0 10px rgba(255,224,125,.85);
+  z-index:2;
+  pointer-events:none;
+  animation:starTwinkle 2.4s ease-in-out infinite;
+}
+.avatar-wrap::after{
+  content:"✦";
+  position:absolute;
+  top:-8px;
+  right:-6px;
+  font-size:14px;
+  color:#9ef7ec;
+  text-shadow:0 0 10px rgba(126,242,226,.9);
+  z-index:2;
+  pointer-events:none;
+  animation:starTwinkle 2.8s ease-in-out infinite reverse;
+}
+.avatar-sparkle{
+  position:absolute;
+  bottom:-7px;
+  left:10px;
+  font-size:12px;
+  color:#cbe8ff;
+  text-shadow:0 0 8px rgba(155,214,255,.85);
+  z-index:2;
+  pointer-events:none;
+  animation:starTwinkle 2.1s ease-in-out infinite;
+}
+@keyframes nightFrameGlow{
+  0%{box-shadow:0 0 14px rgba(96,196,232,.2), 0 0 2px rgba(255,232,155,.25)}
+  100%{box-shadow:0 0 24px rgba(112,226,216,.38), 0 0 10px rgba(255,232,155,.35)}
+}
+@keyframes starTwinkle{
+  0%,100%{opacity:.55;transform:scale(.92)}
+  50%{opacity:1;transform:scale(1.18)}
 }
 .avatar-link{
   display:block;
   width:100%;
   height:100%;
-  border-radius:50%;
+  border-radius:21px;
   cursor:pointer;
   position:relative;
-  transition:transform .22s, box-shadow .22s;
+  overflow:hidden;
+  transition:transform .22s ease;
 }
 .avatar-link:hover{
-  transform:scale(1.05);
-  box-shadow:0 0 0 3px rgba(114,224,210,.45), 0 0 24px rgba(114,224,210,.35);
+  transform:scale(1.02);
 }
 .avatar-link::after{
   content:"↗";
   position:absolute;
-  right:4px;
-  bottom:4px;
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  background:#2d6a96;
-  border:1.5px solid rgba(165,230,245,.75);
-  color:#fff;
+  right:8px;
+  bottom:8px;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:rgba(12,26,48,.82);
+  border:1px solid rgba(175,235,248,.68);
+  color:#dff8ff;
   font-size:12px;
   display:grid;
   place-items:center;
-  box-shadow:0 4px 12px rgba(0,0,0,.5);
+  box-shadow:0 4px 12px rgba(0,0,0,.55);
 }
 .person-avatar{
   width:100%;
   height:100%;
-  border-radius:50%;
+  border-radius:21px;
   object-fit:cover;
-  background:#0e1d33;
+  background:#091426;
   display:block;
-  border:2.5px solid rgba(145,198,242,.38);
 }
 .person-placeholder{
   width:100%;
   height:100%;
-  border-radius:50%;
+  border-radius:21px;
   display:grid;
   place-items:center;
-  background:linear-gradient(135deg,rgba(44,92,138,.65),rgba(78,66,142,.65));
-  color:#a8dcf5;
-  font-size:42px;
-  border:2.5px solid rgba(145,198,242,.38);
+  background:radial-gradient(circle at 30% 25%, rgba(68,128,186,.65), rgba(24,28,72,.88));
+  color:#ffe69b;
+  font-size:38px;
+  text-shadow:0 0 14px rgba(255,224,130,.65);
 }
 .person-card h3{font-size:15px;margin:0 0 8px;color:#eef6ff;overflow-wrap:anywhere}
 .person-card p{font-size:11.5px;line-height:1.8;color:#9cb5ce;margin:0 0 15px;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -508,7 +571,7 @@ footer{
   .home{padding:56px 6% 60px}
   .page{padding:28px 5% 38px}
   .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .avatar-wrap{width:156px;height:156px}
+  .avatar-wrap{width:160px;height:160px;border-radius:24px}
 }
 @media(max-width:520px){
   .wrap{width:100%;margin:0;border-radius:0;min-height:100vh;border-left:0;border-right:0}
@@ -521,7 +584,7 @@ footer{
   .toolbar{margin:17px 0}
   .people-grid{grid-template-columns:1fr 1fr;gap:12px}
   .person-card{padding:18px 12px}
-  .avatar-wrap{width:128px;height:128px}
+  .avatar-wrap{width:132px;height:132px;border-radius:20px}
   .card{padding:15px}
   .card-actions{flex-wrap:wrap}
   .copy{min-width:100%}
@@ -930,9 +993,10 @@ function renderPeople() {
       ? `<img class="person-avatar" src="${esc(image)}" alt="${esc(p.nickname || "프로필")}" loading="lazy">`
       : `<div class="person-placeholder">✧</div>`;
 
+    const sparkleSpan = `<span class="avatar-sparkle" aria-hidden="true">✦</span>`;
     const avatarBlock = primaryUrl
-      ? `<div class="avatar-wrap"><a class="avatar-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(p.nickname || "프로필")} 대표 링크로 이동">${avatarInner}</a></div>`
-      : `<div class="avatar-wrap">${avatarInner}</div>`;
+      ? `<div class="avatar-wrap"><a class="avatar-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(p.nickname || "프로필")} 대표 링크로 이동">${avatarInner}</a>${sparkleSpan}</div>`
+      : `<div class="avatar-wrap">${avatarInner}${sparkleSpan}</div>`;
 
     const buttons = [];
     if (primaryUrl && extraLinks.length === 0) {
@@ -1527,3 +1591,4 @@ loadPrompts();
 </script>
 </body>
 </html>
+``` [file-tag: code-generated-file-9d993f66-ba66-41b9-af9d-7c29a1394d34]

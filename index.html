@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#081220">
 <meta name="description" content="LEE WON’S ARCHIVE — a little collection of prompts and people">
 <title>LEE WON’S ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
 :root{
   --ink:#e4eef8;
@@ -29,7 +33,7 @@ body{
   margin:0;
   background:radial-gradient(ellipse at 50% 0%,#0f223d 0%,#081220 55%,#040912 100%);
   color:var(--ink);
-  font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-family:"Cormorant Garamond","Gowun Batang",Georgia,"Apple SD Gothic Neo",serif;
   min-height:100vh;
   position:relative;
   overflow-x:hidden;
@@ -176,12 +180,13 @@ a{color:inherit}
   width:min(1040px,calc(100% - 36px));
   margin:34px auto;
   background:rgba(11,22,38,.88);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(145,192,235,.22);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(155,205,245,.24);
+  border-top:1px solid rgba(195,238,255,.42);
   border-radius:27px;
   overflow:hidden;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(215,245,255,.16);
   min-height:calc(100vh - 68px);
   display:flex;
   flex-direction:column;
@@ -266,26 +271,50 @@ main{flex:1}
   0%,100%{opacity:.22;transform:scale(.75) rotate(0deg)}
   50%{opacity:1;transform:scale(1.22) rotate(12deg)}
 }
-.kicker{font-size:9px;letter-spacing:4px;color:#8bb4d8}
-h1{
-  font-size:clamp(34px,7vw,61px);
-  line-height:1.13;
-  letter-spacing:-2px;
-  font-weight:400;
-  margin:18px 0 13px;
-  color:#eef6ff;
-  text-shadow:0 0 28px rgba(122,194,255,.28);
+.constellation-crest{
+  width:190px;
+  height:52px;
+  margin:0 auto 12px;
+  display:block;
+  overflow:visible;
+  filter:drop-shadow(0 0 10px rgba(152,238,232,.45));
 }
-.home-sub{font-size:12px;line-height:1.9;color:var(--muted);margin:0 auto 38px}
+.constellation-crest .crest-line{
+  stroke:rgba(165,222,255,.45);
+  stroke-width:1;
+  stroke-dasharray:3 3;
+}
+.constellation-crest .crest-moon{
+  fill:#ffe8a3;
+  filter:drop-shadow(0 0 8px rgba(255,226,130,.85));
+}
+.constellation-crest .crest-star{
+  fill:#aef8ef;
+  animation:homeStarTwinkle 2.8s ease-in-out infinite;
+}
+.kicker{font-family:"Pretendard",sans-serif;font-size:9.5px;letter-spacing:4.2px;color:#93bce0}
+h1{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(38px,7.5vw,66px);
+  line-height:1.08;
+  letter-spacing:-1px;
+  font-weight:600;
+  margin:14px 0 14px;
+  color:#f2f8ff;
+  text-shadow:0 0 32px rgba(122,194,255,.32);
+}
+.home-sub{font-family:"Gowun Batang",serif;font-size:13px;line-height:1.95;color:#9cb6d1;margin:0 auto 38px}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:660px;margin:0 auto}
 .menu-card{
   border:1px solid rgba(145,192,235,.22);
+  border-top:1px solid rgba(190,235,255,.35);
   background:rgba(16,31,54,.68);
   border-radius:18px;
   padding:24px 20px;
   text-align:left;
   min-height:112px;
   color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(210,242,255,.1);
   transition:transform .22s,border-color .22s,box-shadow .22s,background .22s;
 }
 .menu-card:hover{
@@ -314,19 +343,20 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   margin-bottom:15px;
 }
 .profile-label{font-size:9px;letter-spacing:2.5px;color:#84d2d8;margin-bottom:15px}
-.profile-hello{font-size:clamp(19px,3vw,25px);font-weight:400;line-height:1.5;margin:0 0 12px;color:#f0f7ff}
-.profile-copy{font-size:13px;line-height:2;color:#b4c9de;margin:0;overflow-wrap:anywhere}
+.profile-hello{font-family:"Gowun Batang",serif;font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.5;margin:0 0 12px;color:#f0f7ff}
+.profile-copy{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;font-size:13.5px;line-height:1.95;color:#bdd1e6;margin:0;overflow-wrap:anywhere}
 
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .info-card{
   border:1px solid var(--line);
+  border-top:1px solid rgba(185,230,255,.32);
   border-radius:18px;
   padding:23px;
   background:rgba(15,29,50,.68);
   min-width:0;
 }
-.info-card h3{font-size:10px;letter-spacing:2px;color:#84c6e8;margin:0 0 15px}
-.info-card p{font-size:12px;line-height:2.05;color:#adc2d8;margin:0;overflow-wrap:anywhere}
+.info-card h3{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:2.2px;color:#8ad0f2;margin:0 0 14px}
+.info-card p{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;font-size:12.5px;line-height:1.95;color:#b4c9de;margin:0;overflow-wrap:anywhere}
 .social-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .social-link{
   display:inline-flex;
@@ -379,35 +409,66 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   position:relative;
   z-index:10;
   border:1px solid var(--line);
+  border-top:1px solid rgba(185,232,255,.34);
   border-radius:17px;
   padding:17px;
   background:rgba(15,29,50,.92);
   min-width:0;
   box-shadow:0 8px 24px rgba(3,10,24,.45);
+  display:flex;
+  flex-direction:column;
+  transition:transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(126,224,214,.55);
+  background:rgba(19,36,62,.96);
+  box-shadow:0 16px 34px rgba(3,10,24,.62), 0 0 24px rgba(82,208,200,.16);
 }
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
-.tag{font-size:9px;letter-spacing:1.4px;color:#8ad8e6;background:rgba(76,168,214,.16);border:1px solid rgba(116,196,232,.22);padding:5px 10px;border-radius:999px}
-.pin-label{font-size:9px;color:#98e6d8;letter-spacing:1px}
-.preview{
+.tag{font-family:"Pretendard",sans-serif;font-size:9.5px;letter-spacing:1.4px;color:#8ad8e6;background:rgba(76,168,214,.16);border:1px solid rgba(116,196,232,.25);padding:5px 10px;border-radius:999px}
+.pin-label{font-family:"Pretendard",sans-serif;font-size:9.5px;color:#98e6d8;letter-spacing:1px}
+.preview-box{
   position:relative;
   z-index:20;
   isolation:isolate;
-  opacity:1 !important;
-  mix-blend-mode:normal !important;
-  filter:none !important;
   width:100%;
-  aspect-ratio:1/1;
-  object-fit:contain;
-  border-radius:11px;
+  aspect-ratio:4/5;
+  border-radius:12px;
   margin:0 0 14px;
   background:#071120;
-  display:block;
+  overflow:hidden;
   cursor:zoom-in;
   border:1px solid rgba(155,204,245,.42);
   box-shadow:0 8px 24px rgba(1,6,16,.7);
 }
-.card h3{font-size:15px;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere;color:#eef6ff}
-.content{font-family:Arial,"Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.9;color:#adc2d8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
+.preview-backdrop{
+  position:absolute;
+  inset:-18px;
+  background-size:cover;
+  background-position:center;
+  filter:blur(20px) brightness(.45) saturate(1.2);
+  transform:scale(1.12);
+  z-index:1;
+  pointer-events:none;
+}
+.preview{
+  position:relative;
+  z-index:2;
+  opacity:1 !important;
+  mix-blend-mode:normal !important;
+  filter:none !important;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform .28s ease;
+}
+.preview-box:hover .preview{
+  transform:scale(1.02);
+}
+.card h3{font-family:"Gowun Batang",serif;font-size:16px;font-weight:700;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere;color:#eef6ff}
+.content{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;font-size:12.5px;line-height:1.85;color:#b4c8de;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;flex:1}
 .card-actions{display:flex;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(145,192,235,.15);align-items:center}
 .copy{flex:1;border:1px solid rgba(130,192,240,.25);background:rgba(28,54,88,.72);border-radius:10px;padding:10px;color:#cbe4fa;font-size:11px;transition:.2s}
 .copy:hover{background:rgba(42,78,124,.88);border-color:rgba(126,220,214,.45)}
@@ -427,16 +488,18 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 }
 
 /* MY PEOPLE - 둥근 모서리 사각형 + 밤, 별+달 반짝반짝 프레임 */
-.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .person-card{
   position:relative;
   z-index:10;
+  height:100%;
   border:1px solid rgba(132,188,238,.34);
+  border-top:1px solid rgba(195,238,255,.42);
   border-radius:22px;
   padding:22px 18px 20px;
   background:
-    radial-gradient(circle at 82% 14%, rgba(255,232,155,.11), transparent 36%),
-    radial-gradient(circle at 18% 88%, rgba(92,216,204,.11), transparent 42%),
+    radial-gradient(circle at 82% 14%, rgba(255,232,155,.12), transparent 36%),
+    radial-gradient(circle at 18% 88%, rgba(92,216,204,.12), transparent 42%),
     linear-gradient(165deg, rgba(14,28,50,.96), rgba(8,16,32,.98));
   text-align:center;
   min-width:0;
@@ -469,13 +532,16 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   width:184px;
   height:184px;
   margin:14px auto 16px;
-  padding:5px;
+  padding:3px;
   border-radius:26px;
-  background:#0b182c;
-  border:1px solid rgba(145,212,248,.45);
-  box-shadow:0 8px 24px rgba(2,8,20,.65);
+  background:linear-gradient(135deg, rgba(255,229,153,.88), rgba(142,240,223,.85) 50%, rgba(124,183,232,.9));
+  box-shadow:0 0 22px rgba(112,226,216,.28), 0 10px 26px rgba(2,8,20,.72);
   flex-shrink:0;
   isolation:isolate;
+  transition:box-shadow .28s ease, transform .28s ease;
+}
+.person-card:hover .avatar-wrap{
+  box-shadow:0 0 30px rgba(142,240,223,.48), 0 0 14px rgba(255,229,153,.42), 0 12px 28px rgba(2,8,20,.75);
 }
 .avatar-wrap::before{
   content:"☾";
@@ -577,9 +643,9 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   font-size:38px;
   text-shadow:0 0 14px rgba(255,224,130,.65);
 }
-.person-card h3{font-size:15px;margin:0 0 8px;color:#eef6ff;overflow-wrap:anywhere}
-.person-card p{font-size:11.5px;line-height:1.8;color:#9cb5ce;margin:0 0 15px;overflow-wrap:anywhere;white-space:pre-wrap}
-.person-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto}
+.person-card h3{font-family:"Gowun Batang",serif;font-size:16px;font-weight:700;margin:0 0 8px;color:#eef6ff;overflow-wrap:anywhere}
+.person-card p{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;font-size:12px;line-height:1.8;color:#a5bdd6;margin:0 0 16px;overflow-wrap:anywhere;white-space:pre-wrap;flex:1}
+.person-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto;padding-top:4px;width:100%}
 .person-link{
   display:inline-flex;
   align-items:center;
@@ -791,6 +857,17 @@ footer{
         <span class="twinkle-star mint" style="top:75%;left:91%;font-size:14px;--dur:2.5s;--delay:1.1s">✦</span>
         <span class="twinkle-star" style="top:63%;left:95%;font-size:10px;--dur:3.3s;--delay:.4s">✧</span>
       </div>
+      <svg class="constellation-crest" viewBox="0 0 190 52" fill="none" aria-hidden="true">
+        <line class="crest-line" x1="22" y1="34" x2="56" y2="18" />
+        <line class="crest-line" x1="56" y1="18" x2="95" y2="26" />
+        <line class="crest-line" x1="95" y1="26" x2="134" y2="15" />
+        <line class="crest-line" x1="134" y1="15" x2="168" y2="32" />
+        <path class="crest-moon" d="M97 11a13 13 0 1 0 11.4 19.2A10.5 10.5 0 1 1 97 11z" />
+        <circle class="crest-star" cx="22" cy="34" r="2.2" style="animation-delay:0s" />
+        <circle class="crest-star" cx="56" cy="18" r="2.8" style="animation-delay:.5s" />
+        <circle class="crest-star" cx="134" cy="15" r="2.6" style="animation-delay:1.1s" />
+        <circle class="crest-star" cx="168" cy="32" r="2.2" style="animation-delay:1.6s" />
+      </svg>
       <div class="kicker">A QUIET PLACE TO KEEP MY LITTLE WORLD</div>
       <h1>LEE WON’S<br>ARCHIVE</h1>
       <p class="home-sub">기록하고 싶은 프롬프트와 소중한 인연을 모아두는 밤하늘의 공간.</p>
@@ -1390,7 +1467,7 @@ function renderPrompts(which) {
   const grid = $(category + "Grid");
   grid.innerHTML = shown.map(x => `<article class="card">
     <div class="card-top"><span class="tag">${category === "persona" ? "CHARACTER PROMPT" : "ACTION PROMPT"}</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
-    ${x.image_url ? `<img class="preview" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy" data-image="${esc(x.image_url)}">` : ""}
+    ${x.image_url ? `<div class="preview-box" data-image="${esc(x.image_url)}"><div class="preview-backdrop" style="background-image:url('${esc(x.image_url)}')"></div><img class="preview" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy"></div>` : ""}
     <h3>${esc(x.title)}</h3><div class="content">${esc(getBody(x))}</div>
     <div class="card-actions"><button class="copy" data-copy="${esc(x.id)}">▣ 프롬프트 복사</button>
     ${user ? `<div class="admin-actions"><button data-pin="${esc(x.id)}">${x.is_pinned ? "고정 해제" : "상단 고정"}</button><button data-edit="${esc(x.id)}">수정</button><button data-del="${esc(x.id)}">삭제</button></div>` : ""}

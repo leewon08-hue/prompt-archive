@@ -8,7 +8,7 @@
 <title>LEE WON’S ARCHIVE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
 :root{
@@ -220,7 +220,8 @@ header{
   flex-wrap:wrap;
 }
 .brand{
-  font-size:10.5px;
+  font-family:"Kalam","Cormorant Garamond",serif;
+  font-size:13px;
   letter-spacing:2.6px;
   font-weight:bold;
   color:#b6d2ec;
@@ -407,7 +408,7 @@ main{flex:1;position:relative;z-index:4}
   fill:#aef8ef;
   animation:homeStarTwinkle 2.8s ease-in-out infinite;
 }
-.kicker{font-family:"Pretendard",sans-serif;font-size:9.5px;letter-spacing:4.4px;color:#9bc3e6}
+.kicker{font-family:"Kalam","Pretendard",sans-serif;font-size:9.5px;letter-spacing:4.4px;color:#9bc3e6}
 h1{
   font-family:"Cormorant Garamond",Georgia,serif;
   font-size:clamp(40px,7.5vw,68px);
@@ -459,15 +460,15 @@ h1{
   background:linear-gradient(155deg, rgba(24,46,78,.88), rgba(15,31,56,.92));
   box-shadow:0 16px 36px rgba(14,68,114,.38), 0 0 24px rgba(82,218,204,.16);
 }
-.menu-num{display:block;font-size:9px;letter-spacing:2.2px;color:#84accf;margin-bottom:14px}
-.menu-name{font-size:13.5px;letter-spacing:1.4px;font-weight:bold;color:#f0f7ff}
+.menu-num{display:block;font-family:"Kalam",serif;font-size:12px;letter-spacing:2.2px;color:#84accf;margin-bottom:14px}
+.menu-name{font-family:"Kalam","Cormorant Garamond",serif;font-size:16px;letter-spacing:1.4px;font-weight:bold;color:#f0f7ff}
 .menu-arrow{float:right;color:#8be4f8;font-size:16px;transition:transform .22s}
 .menu-card:hover .menu-arrow{transform:translate(2px,-2px)}
 
 .page{padding:36px 5.5% 48px;animation:fadeIn .28s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:27px}
-.page-kicker{font-size:9px;letter-spacing:3px;color:#8bb4d8;margin-bottom:10px}
+.page-kicker{font-family:"Kalam","Cormorant Garamond",serif;font-size:13px;letter-spacing:3px;color:#8bb4d8;margin-bottom:10px}
 h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;color:#eef6ff}
 .page-desc{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}
 .back{white-space:nowrap}
@@ -591,7 +592,7 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   box-shadow:0 16px 34px rgba(3,10,24,.62), 0 0 24px rgba(82,208,200,.16);
 }
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
-.tag{font-family:"Pretendard",sans-serif;font-size:9.5px;letter-spacing:1.4px;color:#8ad8e6;background:rgba(76,168,214,.16);border:1px solid rgba(116,196,232,.25);padding:5px 10px;border-radius:999px}
+.tag{font-family:"Kalam","Pretendard",sans-serif;font-size:9.5px;letter-spacing:1.4px;color:#8ad8e6;background:rgba(76,168,214,.16);border:1px solid rgba(116,196,232,.25);padding:5px 10px;border-radius:999px}
 .pin-label{font-family:"Pretendard",sans-serif;font-size:9.5px;color:#98e6d8;letter-spacing:1px}
 .preview-box{
   position:relative;
@@ -941,6 +942,56 @@ footer{
 .lightbox-img{max-width:min(92vw,1000px);max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
 .lightbox{background:rgba(3,8,18,.92)}
 
+
+/* English display typography */
+.moon-badge,.btn,.gender-filter-btn,.people-tool-buttons .btn{font-family:"Kalam","Pretendard",sans-serif}
+.gender-filter{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0 20px}
+.gender-filter-btn{border:1px solid rgba(145,198,242,.24);background:rgba(16,32,56,.68);color:#9fb9d4;border-radius:999px;padding:8px 15px;font-size:12px;letter-spacing:.5px;transition:.2s}
+.gender-filter-btn span{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:4px;padding:0 4px;border-radius:99px;background:rgba(170,210,245,.12);font:10px "Pretendard",sans-serif}
+.gender-filter-btn.active,.gender-filter-btn:hover{background:linear-gradient(135deg,rgba(48,136,154,.55),rgba(82,104,180,.58));border-color:rgba(142,232,220,.58);color:#f5fbff}
+.persona-gender-field{margin:4px 0 8px}
+.persona-gender-field select{margin-top:3px}
+.people-tools{margin:18px 0 14px;padding:15px 16px;border:1px solid rgba(145,198,242,.2);border-radius:16px;background:rgba(11,23,41,.65)}
+.people-tools-note{font-family:"Kalam",serif;color:#d8eaff;font-size:17px;letter-spacing:.5px}
+.people-tools-note span{display:block;font:11px/1.7 "Pretendard",sans-serif;color:#8faac6;margin-top:2px}
+.people-tool-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.decor-setting{display:flex;align-items:center;gap:5px;color:#9bb7d2;font:10px "Pretendard",sans-serif}
+.decor-setting select{border:1px solid rgba(145,198,242,.24);border-radius:8px;background:#10213a;color:#dcecff;padding:6px;font-size:10px}
+.constellation-stage.theme-aurora{background:radial-gradient(ellipse at 20% 18%,rgba(73,218,195,.24),transparent 42%),radial-gradient(ellipse at 82% 78%,rgba(140,105,235,.25),transparent 46%),linear-gradient(145deg,rgba(8,24,43,.86),rgba(11,17,39,.9))}
+.constellation-stage.theme-violet{background:radial-gradient(ellipse at 50% 42%,rgba(142,103,213,.25),transparent 58%),linear-gradient(145deg,rgba(22,18,48,.88),rgba(10,15,34,.92))}
+.constellation-stage.theme-midnight{background:radial-gradient(ellipse at 50% 45%,rgba(50,88,137,.22),transparent 58%),linear-gradient(145deg,rgba(8,19,37,.74),rgba(10,15,34,.82))}
+.constellation-decor.selected{outline:1px dashed rgba(245,229,172,.8);outline-offset:5px;border-radius:50%}
+.people-edit-hint{font:11px/1.7 "Pretendard",sans-serif;color:#9bc6e6;margin:10px 0 0}
+.constellation-stage{position:relative;display:block;min-height:620px;height: min(760px, 78vh);overflow:hidden;border:1px solid rgba(139,194,240,.2);border-radius:22px;background:radial-gradient(ellipse at 50% 45%,rgba(50,88,137,.22),transparent 58%),linear-gradient(145deg,rgba(8,19,37,.74),rgba(10,15,34,.82));box-shadow:inset 0 0 70px rgba(102,155,236,.06)}
+.constellation-stage::before,.constellation-stage::after{content:"✦";position:absolute;color:rgba(211,231,255,.48);font-size:13px;text-shadow:0 0 12px rgba(153,210,255,.8);pointer-events:none;animation:starTwinkle 3s ease-in-out infinite}
+.constellation-stage::before{top:11%;left:12%}.constellation-stage::after{right:13%;bottom:12%;animation-delay:1.1s}
+.constellation-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.constellation-lines line{stroke:rgba(181,214,255,.48);stroke-width:1.2;stroke-dasharray:4 5;filter:drop-shadow(0 0 4px rgba(144,199,255,.55))}
+.constellation-person{position:absolute;z-index:3;width:clamp(112px,17%,164px);transform:translate(-50%,-50%);text-align:center;cursor:default;touch-action:none;user-select:none}
+.constellation-person .avatar-wrap{width:clamp(76px,10vw,112px);height:clamp(76px,10vw,112px);margin:0 auto 9px;border-radius:50%;padding:3px}
+.constellation-person .avatar-link,.constellation-person .person-avatar,.constellation-person .person-placeholder{border-radius:50%}
+.constellation-person .avatar-link::after{width:22px;height:22px;border-radius:50%;font-size:10px;right:4px;bottom:4px}
+.constellation-person h3{font:700 13px/1.5 "Gowun Batang",serif;color:#f0f6ff;margin:0 0 3px;text-shadow:0 2px 10px #061020;overflow-wrap:anywhere}
+.constellation-person p{font:10px/1.5 "Pretendard",sans-serif;color:#a9c1db;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:42px;overflow:hidden}
+.constellation-person-links{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:5px}
+.constellation-person-links a{font:9px "Pretendard",sans-serif;color:#cbe6ff;text-decoration:none;border:1px solid rgba(135,195,240,.25);border-radius:99px;padding:3px 7px;background:rgba(24,48,80,.65)}
+.constellation-decor{position:absolute;z-index:4;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:20px;min-height:20px;line-height:1;filter:drop-shadow(0 0 9px currentColor);user-select:none;touch-action:none}
+.constellation-decor.star{color:#f5e5ac}.constellation-decor.moon{color:#d9e8ff}.constellation-decor.planet{color:#b8a8f5}
+.constellation-stage.editing .constellation-person,.constellation-stage.editing .constellation-decor{cursor:grab}
+.constellation-stage.editing .constellation-person:active,.constellation-stage.editing .constellation-decor:active{cursor:grabbing}
+.constellation-stage.connecting .constellation-person{cursor:crosshair}
+.constellation-person.selected .avatar-wrap{box-shadow:0 0 0 3px rgba(246,223,155,.65),0 0 28px rgba(246,223,155,.55)}
+.constellation-empty-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(80%,360px);text-align:center;color:#819dbb;font:12px/1.9 "Pretendard",sans-serif;pointer-events:none}
+@media(max-width:520px){
+ .gender-filter{gap:6px}.gender-filter-btn{padding:7px 11px;font-size:11px}
+ .constellation-stage{height:620px;min-height:620px}
+ .constellation-person{width:29%}
+ .constellation-person .avatar-wrap{width:76px;height:76px}
+ .constellation-person h3{font-size:11px}
+ .constellation-person p{font-size:9px}
+ .people-tool-buttons .btn{padding:7px 10px}
+}
+
 @media(max-width:768px){
   .wrap{width:min(100% - 20px,680px);margin:10px auto;border-radius:21px;min-height:calc(100vh - 20px)}
   header{padding:16px 20px}
@@ -1089,6 +1140,12 @@ footer{
         <input id="personaSearch" placeholder="캐릭터 프롬프트 검색하기..." aria-label="캐릭터 프롬프트 검색">
         <button id="personaAdd" class="btn dark hidden">＋ 새 프롬프트</button>
       </div>
+      <div class="gender-filter" role="group" aria-label="캐릭터 성별 필터">
+        <button type="button" class="gender-filter-btn active" data-gender-filter="all">ALL <span id="personaCountAll">0</span></button>
+        <button type="button" class="gender-filter-btn" data-gender-filter="male">MALE <span id="personaCountMale">0</span></button>
+        <button type="button" class="gender-filter-btn" data-gender-filter="female">FEMALE <span id="personaCountFemale">0</span></button>
+        <button type="button" class="gender-filter-btn" data-gender-filter="other">OTHER <span id="personaCountOther">0</span></button>
+      </div>
       <div id="personaGrid" class="prompt-grid"></div>
       <div id="personaEmpty" class="empty hidden">아직 등록된 캐릭터 프롬프트가 없습니다.</div>
     </section>
@@ -1119,8 +1176,30 @@ footer{
         </div>
         <button class="btn back" data-home>← MAIN</button>
       </div>
-      <div id="peopleGrid" class="people-grid"></div>
-      <div id="peopleEmpty" class="empty hidden">아직 소개할 사람이 없습니다.</div>
+      <div class="people-tools" id="peopleTools">
+        <div class="people-tools-note">✦ MY LITTLE UNIVERSE <span>별과 사람을 직접 배치하고 이어 보세요.</span></div>
+        <div class="people-tool-buttons hidden" id="peopleEditTools">
+          <button class="btn sm" id="peopleEditToggle" type="button">✎ 꾸미기 시작</button>
+          <button class="btn sm" id="addStarDecor" type="button">＋ 별</button>
+          <button class="btn sm" id="addMoonDecor" type="button">＋ 달</button>
+          <button class="btn sm" id="addPlanetDecor" type="button">＋ 행성</button>
+          <button class="btn sm" id="connectPeopleToggle" type="button">⌁ 별자리 연결</button>
+          <label class="decor-setting">색상
+            <select id="decorColorSelect"><option value="#f5e5ac">GOLD</option><option value="#dceaff">SILVER</option><option value="#9ef5e8">MINT</option><option value="#c7b5ff">LAVENDER</option><option value="#f4b9d0">ROSE</option></select>
+          </label>
+          <label class="decor-setting">크기
+            <select id="decorSizeSelect"><option value="16">S</option><option value="24" selected>M</option><option value="34">L</option><option value="46">XL</option></select>
+          </label>
+          <label class="decor-setting">배경
+            <select id="peopleBgSelect"><option value="midnight">MIDNIGHT</option><option value="aurora">AURORA</option><option value="violet">VIOLET</option></select>
+          </label>
+          <button class="btn sm" id="removeDecorBtn" type="button">선택 장식 삭제</button>
+          <button class="btn sm" id="savePeopleDecor" type="button">✓ 저장</button>
+        </div>
+        <p class="people-edit-hint hidden" id="peopleEditHint">사람과 장식을 드래그해 위치를 바꿀 수 있어요. 연결 모드에서는 사람 두 명을 차례로 눌러 별자리를 만들어요.</p>
+      </div>
+      <div id="peopleGrid" class="people-grid constellation-stage"></div>
+      <div id="peopleEmpty" class="empty hidden">아직 소개할 사람이 없습니다. 관리자 설정에서 소중한 사람을 추가해 주세요.</div>
     </section>
   </main>
 
@@ -1132,6 +1211,14 @@ footer{
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h2 id="modalTitle">프롬프트 작성</h2>
     <input id="promptTitle" placeholder="프롬프트 제목" maxlength="180">
+    <div id="personaGenderField" class="persona-gender-field">
+      <label class="notice" for="promptGender">캐릭터 성별 분류</label>
+      <select id="promptGender">
+        <option value="male">MALE · 남성 캐릭터</option>
+        <option value="female">FEMALE · 여성 캐릭터</option>
+        <option value="other">OTHER · 기타 / 미분류</option>
+      </select>
+    </div>
     <label class="notice" for="promptImage">미리보기 이미지 (선택 · 최대 8MB)</label>
     <input id="promptImage" type="file" accept="image/*">
     <div id="imageCurrent" class="notice">이미지를 올리면 카드에 미리보기로 표시됩니다.</div>
@@ -1708,6 +1795,13 @@ let configRecordId = null;
 let aboutData = JSON.parse(JSON.stringify(DEFAULT_ABOUT_DATA));
 let socialLinks = [...DEFAULT_SOCIAL_LINKS];
 let peopleList = [...DEFAULT_PEOPLE];
+let personaGenderMap = {};
+let peopleDecor = { stars: [], links: [], theme: "midnight" };
+let activePersonaGender = "all";
+let peopleEditMode = false;
+let peopleConnectMode = false;
+let pendingConnectionPerson = null;
+let selectedDecorId = null;
 
 let user = null;
 let editing = null;
@@ -1784,60 +1878,106 @@ function renderAboutSection() {
   grid.innerHTML = cardsHtml + socialCardHtml;
 }
 
-/* MY PEOPLE 렌더링 */
+/* MY PEOPLE — 자유 배치 + 별자리 연결 */
+function getPersonPosition(person, index, stageHeight) {
+  if (Number.isFinite(Number(person.x)) && Number.isFinite(Number(person.y))) {
+    return { x: Number(person.x), y: Number(person.y) };
+  }
+  const col = index % 3;
+  const row = Math.floor(index / 3);
+  const rowCount = Math.max(1, Math.ceil((peopleList || []).length / 3));
+  const y = rowCount === 1 ? 50 : 14 + row * (72 / (rowCount - 1));
+  return { x: [18, 50, 82][col], y };
+}
 function renderPeople() {
   const target = $("peopleGrid");
   const list = peopleList || [];
-  target.innerHTML = list.map(p => {
-    const primaryUrl = safeUrl(p.url);
-    const image = safeUrl(p.image);
-    const extraLinks = Array.isArray(p.links)
-      ? p.links.map(l => ({ name: String(l.name || "").trim(), href: safeUrl(l.url) })).filter(l => l.name && l.href)
-      : [];
-
+  const decor = peopleDecor || { stars: [], links: [] };
+  const rowCount = Math.max(1, Math.ceil(list.length / 3));
+  target.style.height = Math.max(620, rowCount * 220 + 180) + "px";
+  const positions = new Map(list.map((p, i) => [String(p.id), getPersonPosition(p, i)]));
+  const lines = (decor.links || []).filter(link => positions.has(String(link.from)) && positions.has(String(link.to))).map(link => {
+    const a = positions.get(String(link.from)), b = positions.get(String(link.to));
+    return `<line x1="${a.x * 10}" y1="${a.y * 10}" x2="${b.x * 10}" y2="${b.y * 10}" />`;
+  }).join("");
+  const peopleHtml = list.map((p, index) => {
+    const pos = positions.get(String(p.id));
+    const primaryUrl = safeUrl(p.url), image = safeUrl(p.image);
+    const extraLinks = Array.isArray(p.links) ? p.links.map(l => ({ name: String(l.name || "").trim(), href: safeUrl(l.url) })).filter(l => l.name && l.href) : [];
     const avatarInner = image
       ? `<img class="person-avatar" src="${esc(image)}" alt="${esc(p.nickname || "프로필")}" loading="lazy">`
       : `<div class="person-placeholder">✧</div>`;
-
-    const sparkleSpan = `<span class="avatar-sparkle" aria-hidden="true">✦</span>`;
     const avatarBlock = primaryUrl
-      ? `<div class="avatar-wrap"><a class="avatar-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(p.nickname || "프로필")} 대표 링크로 이동">${avatarInner}</a>${sparkleSpan}</div>`
-      : `<div class="avatar-wrap">${avatarInner}${sparkleSpan}</div>`;
-
-    const buttons = [];
-    if (primaryUrl && extraLinks.length === 0) {
-      buttons.push(`<a class="person-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">PROFILE ↗</a>`);
-    }
-    extraLinks.forEach(l => {
-      buttons.push(`<a class="person-link" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.name)} ↗</a>`);
-    });
-
-    return `<article class="person-card spotlight-card">
-      ${avatarBlock}
+      ? `<a class="avatar-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" title="${esc(p.nickname || "프로필")} 대표 링크로 이동">${avatarInner}</a>`
+      : avatarInner;
+    const linkButtons = primaryUrl && extraLinks.length === 0
+      ? `<a href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">PROFILE ↗</a>`
+      : extraLinks.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.name)} ↗</a>`).join("");
+    return `<article class="constellation-person ${pendingConnectionPerson === String(p.id) ? "selected" : ""}" data-person-node="${esc(p.id)}" style="left:${pos.x}%;top:${pos.y}%">
+      <div class="avatar-wrap">${avatarBlock}</div>
       <h3>${esc(p.nickname || "이름 미정")}</h3>
       <p>${esc(p.intro || "")}</p>
-      ${buttons.length ? `<div class="person-links">${buttons.join("")}</div>` : ""}
+      ${linkButtons ? `<div class="constellation-person-links">${linkButtons}</div>` : ""}
     </article>`;
   }).join("");
-  $("peopleEmpty").classList.toggle("hidden", list.length > 0);
+  const decorHtml = (decor.stars || []).map(d => {
+    const symbol = d.type === "moon" ? "☾" : d.type === "planet" ? "✺" : (d.symbol || "✦");
+    const type = d.type || "star";
+    const color = d.color || (type === "moon" ? "#d9e8ff" : type === "planet" ? "#b8a8f5" : "#f5e5ac");
+    const size = Math.max(10, Math.min(58, Number(d.size) || 22));
+    return `<span class="constellation-decor ${esc(type)}" data-decor-id="${esc(d.id)}" style="left:${Number(d.x)||50}%;top:${Number(d.y)||50}%;font-size:${size}px;color:${esc(color)}">${symbol}</span>`;
+  }).join("");
+  target.innerHTML = `<svg class="constellation-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${peopleHtml}${decorHtml}${list.length ? "" : '<div class="constellation-empty-note">아직 별자리를 채울 사람이 없어요.<br>관리자 설정에서 사람을 추가하면 이곳에 별처럼 배치할 수 있어요.</div>'}`;
+  target.classList.toggle("editing", peopleEditMode);
+  target.classList.toggle("connecting", peopleConnectMode);
+  target.classList.remove("theme-midnight", "theme-aurora", "theme-violet");
+  target.classList.add("theme-" + (["midnight", "aurora", "violet"].includes(decor.theme) ? decor.theme : "midnight"));
+  target.querySelectorAll("[data-decor-id]").forEach(el => el.classList.toggle("selected", String(el.dataset.decorId) === String(selectedDecorId)));
+  $("peopleEmpty").classList.add("hidden");
+  $("peopleEditTools").classList.toggle("hidden", !user);
+  $("peopleEditHint").classList.toggle("hidden", !user || !peopleEditMode);
+  $("peopleEditToggle").textContent = peopleEditMode ? "✓ 꾸미기 종료" : "✎ 꾸미기 시작";
+  if ($("peopleBgSelect")) $("peopleBgSelect").value = decor.theme || "midnight";
+  $("connectPeopleToggle").classList.toggle("active", peopleConnectMode);
+  $("connectPeopleToggle").textContent = peopleConnectMode ? "연결 취소" : "⌁ 별자리 연결";
 }
+
+function setPersonaGenderFilter(value) {
+  activePersonaGender = value;
+  document.querySelectorAll("[data-gender-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.genderFilter === value));
+  renderPrompts("persona");
+}
+document.querySelectorAll("[data-gender-filter]").forEach(btn => btn.addEventListener("click", () => setPersonaGenderFilter(btn.dataset.genderFilter)));
 
 /* 프롬프트 렌더링 */
 function getBody(x) { return x.body ?? x.prompt ?? ""; }
 function renderPrompts(which) {
   const category = which;
   const query = $(category + "Search").value.trim().toLocaleLowerCase();
-  const shown = items
-    .filter(x => x.category === category && (String(x.title ?? "") + " " + getBody(x)).toLocaleLowerCase().includes(query))
+  const categoryItems = items.filter(x => x.category === category);
+  const getGender = x => x.gender || personaGenderMap[String(x.id)] || "other";
+  if (category === "persona") {
+    $("personaCountAll").textContent = categoryItems.length;
+    $("personaCountMale").textContent = categoryItems.filter(x => getGender(x) === "male").length;
+    $("personaCountFemale").textContent = categoryItems.filter(x => getGender(x) === "female").length;
+    $("personaCountOther").textContent = categoryItems.filter(x => !["male","female"].includes(getGender(x))).length;
+  }
+  const shown = categoryItems
+    .filter(x => (category !== "persona" || activePersonaGender === "all" || getGender(x) === activePersonaGender)
+      && (String(x.title ?? "") + " " + getBody(x)).toLocaleLowerCase().includes(query))
     .sort((a, b) => Number(Boolean(b.is_pinned)) - Number(Boolean(a.is_pinned)));
   const grid = $(category + "Grid");
-  grid.innerHTML = shown.map(x => `<article class="card spotlight-card">
-    <div class="card-top"><span class="tag">${category === "persona" ? "CHARACTER PROMPT" : "ACTION PROMPT"}</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
+  grid.innerHTML = shown.map(x => {
+    const gender = getGender(x);
+    const genderLabel = gender === "male" ? "MALE" : gender === "female" ? "FEMALE" : "OTHER";
+    return `<article class="card spotlight-card">
+    <div class="card-top"><span class="tag">${category === "persona" ? `CHARACTER PROMPT · ${genderLabel}` : "ACTION PROMPT"}</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
     ${x.image_url ? `<div class="preview-box" data-image="${esc(x.image_url)}"><div class="preview-backdrop" style="background-image:url('${esc(x.image_url)}')"></div><img class="preview" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy"></div>` : ""}
     <h3>${esc(x.title)}</h3><div class="content">${esc(getBody(x))}</div>
     <div class="card-actions"><button class="copy" data-copy="${esc(x.id)}">▣ 프롬프트 복사</button>
     ${user ? `<div class="admin-actions"><button data-pin="${esc(x.id)}">${x.is_pinned ? "고정 해제" : "상단 고정"}</button><button data-edit="${esc(x.id)}">수정</button><button data-del="${esc(x.id)}">삭제</button></div>` : ""}
-    </div></article>`).join("");
+    </div></article>`;
+  }).join("");
   $(category + "Empty").classList.toggle("hidden", shown.length > 0);
   $(category + "Add").classList.toggle("hidden", !user);
 }
@@ -1870,13 +2010,15 @@ function applyLocalBackup() {
       }
       if (Array.isArray(parsed.socialLinks)) socialLinks = parsed.socialLinks;
       if (Array.isArray(parsed.peopleList)) peopleList = parsed.peopleList;
+      if (parsed.personaGenderMap && typeof parsed.personaGenderMap === "object") personaGenderMap = parsed.personaGenderMap;
+      if (parsed.peopleDecor && typeof parsed.peopleDecor === "object") peopleDecor = { stars: Array.isArray(parsed.peopleDecor.stars) ? parsed.peopleDecor.stars : [], links: Array.isArray(parsed.peopleDecor.links) ? parsed.peopleDecor.links : [], theme: parsed.peopleDecor.theme || "midnight" };
     }
   } catch {}
 }
 
 function saveLocalBackup() {
   try {
-    localStorage.setItem("leewon_archive_config_v1", JSON.stringify({ aboutData, socialLinks, peopleList }));
+    localStorage.setItem("leewon_archive_config_v1", JSON.stringify({ aboutData, socialLinks, peopleList, personaGenderMap, peopleDecor }));
   } catch {}
 }
 
@@ -1911,6 +2053,8 @@ async function loadPrompts() {
       }
       if (Array.isArray(parsed.socialLinks)) socialLinks = parsed.socialLinks;
       if (Array.isArray(parsed.peopleList)) peopleList = parsed.peopleList;
+      if (parsed.personaGenderMap && typeof parsed.personaGenderMap === "object") personaGenderMap = parsed.personaGenderMap;
+      if (parsed.peopleDecor && typeof parsed.peopleDecor === "object") peopleDecor = { stars: Array.isArray(parsed.peopleDecor.stars) ? parsed.peopleDecor.stars : [], links: Array.isArray(parsed.peopleDecor.links) ? parsed.peopleDecor.links : [], theme: parsed.peopleDecor.theme || "midnight" };
       saveLocalBackup();
     } catch (e) {
       console.warn("설정 파싱 참고:", e);
@@ -1923,7 +2067,7 @@ async function loadPrompts() {
 async function persistSiteConfig() {
   saveLocalBackup();
   if (!db || !user) return;
-  const serialized = JSON.stringify({ aboutData, socialLinks, peopleList });
+  const serialized = JSON.stringify({ aboutData, socialLinks, peopleList, personaGenderMap, peopleDecor });
   const payload = {
     title: SITE_CONFIG_TITLE,
     body: serialized,
@@ -1966,6 +2110,8 @@ function openEditor(item, category) {
   existingImage = item?.image_url || null;
   $("modalTitle").textContent = item ? "프롬프트 수정" : (editingCategory === "persona" ? "새 캐릭터 프롬프트" : "새 상황 프롬프트");
   $("promptTitle").value = item?.title || "";
+  $("personaGenderField").classList.toggle("hidden", editingCategory !== "persona");
+  $("promptGender").value = item?.gender || (item?.id ? personaGenderMap[String(item.id)] : "") || "other";
   $("promptBody").value = getBody(item || {});
   $("promptImage").value = "";
   $("imageCurrent").textContent = existingImage ? "기존 이미지가 연결되어 있습니다. 새 이미지를 선택하면 교체됩니다." : "이미지를 올리면 카드 미리보기에 표시됩니다.";
@@ -1986,8 +2132,13 @@ $("save").addEventListener("click", async () => {
     const file = $("promptImage").files[0];
     if (file) image_url = await uploadImageToStorage(file);
     const payload = { title, body, prompt: body, category: editingCategory, image_url };
-    const result = editing ? await db.from("prompts").update(payload).eq("id", editing) : await db.from("prompts").insert(payload);
+    const result = editing ? await db.from("prompts").update(payload).eq("id", editing) : await db.from("prompts").insert(payload).select("id").single();
     if (result.error) throw new Error("저장 실패: " + result.error.message);
+    const savedId = editing || result.data?.id;
+    if (editingCategory === "persona" && savedId) {
+      personaGenderMap[String(savedId)] = $("promptGender").value || "other";
+      await persistSiteConfig();
+    }
     closeEditor(); await loadPrompts();
   } catch (error) {
     console.error(error); alert(error.message || "저장 중 오류가 발생했습니다.");
@@ -2473,7 +2624,9 @@ $("adminPeopleList").addEventListener("click", async e => {
     } else if (del) {
       const i = Number(del.dataset.pDel);
       if (!confirm("이 사람을 MY PEOPLE에서 삭제할까요?")) return;
+      const removedPersonId = String(peopleList[i]?.id ?? "");
       peopleList.splice(i, 1);
+      peopleDecor.links = (peopleDecor.links || []).filter(link => String(link.from) !== removedPersonId && String(link.to) !== removedPersonId);
       if (editingPersonIndex === i) resetPersonForm();
       await persistSiteConfig();
       renderAdminPeopleList();
@@ -2482,6 +2635,136 @@ $("adminPeopleList").addEventListener("click", async e => {
   } catch (err) {
     alert(err.message || "처리 중 오류가 발생했습니다.");
   }
+});
+
+/* PEOPLE 꾸미기: 별·달·행성 배치, 드래그, 별자리 연결 */
+function newDecor(type) {
+  if (!user) return;
+  const defaults = { star: { symbol: "✦", color: "#f5e5ac", size: 24 }, moon: { symbol: "☾", color: "#d9e8ff", size: 34 }, planet: { symbol: "✺", color: "#b8a8f5", size: 30 } };
+  const d = defaults[type] || defaults.star;
+  d.color = $("decorColorSelect").value || d.color;
+  d.size = Number($("decorSizeSelect").value) || d.size;
+  const created = { id: uid(), type, x: 18 + Math.random() * 64, y: 16 + Math.random() * 68, ...d };
+  peopleDecor.stars.push(created);
+  selectedDecorId = created.id;
+  renderPeople();
+  persistSiteConfig().catch(err => alert(err.message));
+}
+$("peopleEditToggle").addEventListener("click", () => {
+  peopleEditMode = !peopleEditMode;
+  if (!peopleEditMode) peopleConnectMode = false;
+  pendingConnectionPerson = null;
+  renderPeople();
+});
+$("addStarDecor").addEventListener("click", () => newDecor("star"));
+$("addMoonDecor").addEventListener("click", () => newDecor("moon"));
+$("addPlanetDecor").addEventListener("click", () => newDecor("planet"));
+$("connectPeopleToggle").addEventListener("click", () => {
+  if (!user) return;
+  peopleEditMode = true;
+  peopleConnectMode = !peopleConnectMode;
+  pendingConnectionPerson = null;
+  renderPeople();
+});
+$("savePeopleDecor").addEventListener("click", async () => {
+  try { await persistSiteConfig(); alert("별자리 꾸미기가 저장되었습니다."); }
+  catch (err) { alert(err.message || "저장에 실패했습니다."); }
+});
+
+$("peopleBgSelect").addEventListener("change", async () => {
+  peopleDecor.theme = $("peopleBgSelect").value;
+  renderPeople();
+  try { await persistSiteConfig(); } catch (err) { alert(err.message); }
+});
+function updateSelectedDecorStyle() {
+  if (!selectedDecorId) return;
+  const decor = peopleDecor.stars.find(d => String(d.id) === String(selectedDecorId));
+  if (!decor) return;
+  decor.color = $("decorColorSelect").value;
+  decor.size = Number($("decorSizeSelect").value) || 24;
+  renderPeople();
+  persistSiteConfig().catch(err => console.warn("장식 설정 저장 실패", err));
+}
+$("decorColorSelect").addEventListener("change", updateSelectedDecorStyle);
+$("decorSizeSelect").addEventListener("change", updateSelectedDecorStyle);
+$("removeDecorBtn").addEventListener("click", async () => {
+  if (!selectedDecorId) { alert("먼저 별이나 장식을 선택해 주세요."); return; }
+  peopleDecor.stars = peopleDecor.stars.filter(d => String(d.id) !== String(selectedDecorId));
+  selectedDecorId = null;
+  await persistSiteConfig(); renderPeople();
+});
+
+
+let activeDrag = null;
+$("peopleGrid").addEventListener("pointerdown", e => {
+  if (!user || !peopleEditMode || peopleConnectMode) return;
+  const personNode = e.target.closest("[data-person-node]");
+  const decorNode = e.target.closest("[data-decor-id]");
+  const node = personNode || decorNode;
+  if (!node) return;
+  if (e.target.closest("a")) e.preventDefault();
+  const rect = $("peopleGrid").getBoundingClientRect();
+  activeDrag = { node, type: personNode ? "person" : "decor", id: personNode ? personNode.dataset.personNode : decorNode.dataset.decorId, rect };
+  node.setPointerCapture?.(e.pointerId);
+  e.preventDefault();
+});
+$("peopleGrid").addEventListener("pointermove", e => {
+  if (!activeDrag) return;
+  const { node, type, id, rect } = activeDrag;
+  const x = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100));
+  const y = Math.max(6, Math.min(94, ((e.clientY - rect.top) / rect.height) * 100));
+  node.style.left = x + "%"; node.style.top = y + "%";
+  if (type === "person") {
+    const person = peopleList.find(p => String(p.id) === String(id));
+    if (person) { person.x = x; person.y = y; }
+  } else {
+    const decor = peopleDecor.stars.find(d => String(d.id) === String(id));
+    if (decor) { decor.x = x; decor.y = y; }
+  }
+  const svg = $("peopleGrid").querySelector(".constellation-lines");
+  if (svg) {
+    const lineEls = svg.querySelectorAll("line");
+    (peopleDecor.links || []).forEach((link, i) => {
+      const a = peopleList.find(p => String(p.id) === String(link.from));
+      const b = peopleList.find(p => String(p.id) === String(link.to));
+      if (a && b && lineEls[i]) { lineEls[i].setAttribute("x1", Number(a.x ?? getPersonPosition(a, peopleList.indexOf(a)).x) * 10); lineEls[i].setAttribute("y1", Number(a.y ?? getPersonPosition(a, peopleList.indexOf(a)).y) * 10); lineEls[i].setAttribute("x2", Number(b.x ?? getPersonPosition(b, peopleList.indexOf(b)).x) * 10); lineEls[i].setAttribute("y2", Number(b.y ?? getPersonPosition(b, peopleList.indexOf(b)).y) * 10); }
+    });
+  }
+});
+async function finishPeopleDrag() {
+  if (!activeDrag) return;
+  activeDrag = null;
+  try { await persistSiteConfig(); } catch (err) { console.warn("꾸미기 자동 저장 실패", err); }
+  renderPeople();
+}
+$("peopleGrid").addEventListener("pointerup", finishPeopleDrag);
+$("peopleGrid").addEventListener("pointercancel", finishPeopleDrag);
+$("peopleGrid").addEventListener("click", async e => {
+  const personNode = e.target.closest("[data-person-node]");
+  if (peopleConnectMode && personNode) e.preventDefault();
+  const decorNode = e.target.closest("[data-decor-id]");
+  if (user && peopleEditMode && decorNode && !peopleConnectMode) {
+    selectedDecorId = decorNode.dataset.decorId;
+    const decor = peopleDecor.stars.find(d => String(d.id) === String(selectedDecorId));
+    if (decor) {
+      $("decorColorSelect").value = decor.color || "#f5e5ac";
+      $("decorSizeSelect").value = String(decor.size || 24);
+    }
+    renderPeople();
+    return;
+  }
+  if (!user || !peopleConnectMode || !personNode) return;
+  const id = String(personNode.dataset.personNode);
+  if (!pendingConnectionPerson) {
+    pendingConnectionPerson = id; renderPeople(); return;
+  }
+  if (pendingConnectionPerson === id) { pendingConnectionPerson = null; renderPeople(); return; }
+  const exists = peopleDecor.links.some(l => (String(l.from) === pendingConnectionPerson && String(l.to) === id) || (String(l.to) === pendingConnectionPerson && String(l.from) === id));
+  if (exists) alert("이미 연결된 별자리입니다.");
+  else peopleDecor.links.push({ from: pendingConnectionPerson, to: id });
+  pendingConnectionPerson = null;
+  peopleConnectMode = false;
+  await persistSiteConfig(); renderPeople();
 });
 
 /* ==========================================================
@@ -2516,7 +2799,7 @@ document.addEventListener("click", async event => {
     if (!user || !db) return;
     if (!confirm("이 프롬프트를 삭제할까요?")) return;
     const { error } = await db.from("prompts").delete().eq("id", del.dataset.del);
-    if (error) alert("삭제 실패: " + error.message); else await loadPrompts();
+    if (error) alert("삭제 실패: " + error.message); else { delete personaGenderMap[String(del.dataset.del)]; await persistSiteConfig(); await loadPrompts(); }
     return;
   }
   if (pin) {

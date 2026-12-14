@@ -693,6 +693,8 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 .dream-grid{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}
 .dream-card{padding:22px 24px 20px}
 .dream-card .dream-photo{
+  position:relative;
+  isolation:isolate;
   width:100%;
   aspect-ratio:16/10;
   max-height:620px;
@@ -706,7 +708,17 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
   display:grid;
   place-items:center;
 }
-.dream-card .dream-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.dream-card .dream-photo img{
+  position:relative;
+  z-index:2;
+  opacity:1 !important;
+  mix-blend-mode:normal !important;
+  filter:none !important;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
 .dream-card .dream-photo .dream-placeholder{color:#d9c18c;font-size:42px}
 .dream-card h3{font-size:21px;margin-bottom:12px}
  .dream-card .content{max-height:360px;font-size:13px}
@@ -1831,7 +1843,7 @@ footer{color:#b6a57e}
   </div>
 </div>
 
-<!-- 관계 2인 사진 & 프롬프트 보기/복사 모달 -->
+<!-- 관계 2인 모달 -->
 <div id="relationPairBack" class="modal-back">
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="relationPairTitle">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
@@ -4297,213 +4309,157 @@ function updateSelectedDecorStyle() {
 $("decorColorSelect").addEventListener("change", updateSelectedDecorStyle);
 $("decorSizeSelect").addEventListener("change", updateSelectedDecorStyle);
 $("removeDecorBtn").addEventListener("click", async () => {
-  if (!selectedDecorId) { alert("삭제할 별·달·행성을 먼저 선택해 주세요."); return; }
+  if (!selectedDecorId || !user) return;
   peopleDecor.stars = (peopleDecor.stars || []).filter(d => String(d.id) !== String(selectedDecorId));
   selectedDecorId = null;
   renderPeople();
   try { await persistSiteConfig(); } catch (err) { alert(err.message); }
 });
 
-/* 별·달·행성 드래그 이동 (프로필 카드는 그리드 틀에 고정) */
-(function initConstellationDrag() {
-  const stage = $("peopleGrid");
-  let active = null, moved = false;
+let dragState = null;
+$("peopleGrid").addEventListener("pointerdown", e => {
+  if (!user || !peopleEditMode) return;
+  if (e.target.closest("a, button, input, select, textarea")) return;
+  const decorEl = e.target.closest("[data-decor-id]");
+  if (!decorEl) return;
+  const stageRect = $("peopleGrid").getBoundingClientRect();
+  selectedDecorId = decorEl.dataset.decorId;
+  const decor = (peopleDecor.stars || []).find(d => String(d.id) === String(selectedDecorId));
+  if (decor) {
+    if ($("decorColorSelect") && decor.color) $("decorColorSelect").value = decor.color;
+    if ($("decorSizeSelect") && decor.size) $("decorSizeSelect").value = String(decor.size);
+  }
+  renderPeople();
+  dragState = { decorId: selectedDecorId, el: decorEl, stageRect };
+  decorEl.setPointerCapture?.(e.pointerId);
+});
+window.addEventListener("pointermove", e => {
+  if (!dragState) return;
+  const xPct = Math.max(4, Math.min(96, ((e.clientX - dragState.stageRect.left) / dragState.stageRect.width) * 100));
+  const yPct = Math.max(4, Math.min(96, ((e.clientY - dragState.stageRect.top) / dragState.stageRect.height) * 100));
+  dragState.el.style.left = xPct + "%";
+  dragState.el.style.top = yPct + "%";
+  const decor = (peopleDecor.stars || []).find(d => String(d.id) === String(dragState.decorId));
+  if (decor) { decor.x = Number(xPct.toFixed(1)); decor.y = Number(yPct.toFixed(1)); }
+});
+window.addEventListener("pointerup", () => {
+  if (!dragState) return;
+  dragState = null;
+  saveLocalBackup();
+  persistSiteConfig().catch(err => console.warn("위치 저장 대기:", err));
+});
 
-  stage.addEventListener("pointerdown", e => {
-    if (!peopleEditMode || !user) return;
-    const decorEl = e.target.closest("[data-decor-id]");
-    if (!decorEl) return;
-    e.preventDefault();
-    const rect = stage.getBoundingClientRect();
-    const id = decorEl.dataset.decorId;
-    const item = (peopleDecor.stars || []).find(s => String(s.id) === String(id));
-    if (!item) return;
-    selectedDecorId = item.id;
-    $("decorColorSelect").value = item.color || "#f5e5ac";
-    $("decorSizeSelect").value = String(item.size || 24);
-    stage.querySelectorAll("[data-decor-id]").forEach(el => el.classList.toggle("selected", String(el.dataset.decorId) === String(selectedDecorId)));
-    active = { el: decorEl, item, rect };
-    moved = false;
-    decorEl.setPointerCapture?.(e.pointerId);
-  });
-
-  window.addEventListener("pointermove", e => {
-    if (!active) return;
-    moved = true;
-    const x = Math.max(4, Math.min(96, ((e.clientX - active.rect.left) / active.rect.width) * 100));
-    const y = Math.max(4, Math.min(96, ((e.clientY - active.rect.top) / active.rect.height) * 100));
-    active.item.x = Number(x.toFixed(1));
-    active.item.y = Number(y.toFixed(1));
-    active.el.style.left = active.item.x + "%";
-    active.el.style.top = active.item.y + "%";
-  });
-
-  window.addEventListener("pointerup", async () => {
-    if (!active) return;
-    const didMove = moved;
-    active = null;
-    if (didMove) {
-      try { await persistSiteConfig(); } catch (err) { console.warn("위치 저장 참고:", err); }
-    }
-  });
-})();
-
-/* ==========================================================
-   전역 클릭 위임 (복사, 라이트박스, 관계 2인 모달, 아카이브 모달, 카드 수정/삭제/고정)
-========================================================== */
+/* 카드 이벤트 위임 */
 document.addEventListener("click", async e => {
-  const galleryCharTrigger = e.target.closest("[data-gallery-char]");
-  if (galleryCharTrigger) {
-    openRelationGallery(galleryCharTrigger.dataset.galleryChar);
-    return;
-  }
+  const archiveBtn = e.target.closest("[data-persona-archive]");
+  if (archiveBtn) { openPersonaArchive(archiveBtn.dataset.personaArchive); return; }
 
-  const personaArchiveTrigger = e.target.closest("[data-persona-archive]");
-  if (personaArchiveTrigger) {
-    openPersonaArchive(personaArchiveTrigger.dataset.personaArchive);
-    return;
-  }
+  const galleryCharBtn = e.target.closest("[data-gallery-char]");
+  if (galleryCharBtn) { openRelationGallery(galleryCharBtn.dataset.galleryChar); return; }
 
-  const openRelationTrigger = e.target.closest("[data-open-relation]");
-  if (openRelationTrigger) {
-    openRelationPairModal(openRelationTrigger.dataset.openRelation, "relation");
-    return;
-  }
+  const relBtn = e.target.closest("[data-open-relation]");
+  if (relBtn) { openRelationPairModal(relBtn.dataset.openRelation, "relation"); return; }
 
-  const openDreamTrigger = e.target.closest("[data-open-dream]");
-  if (openDreamTrigger) {
-    openRelationPairModal(openDreamTrigger.dataset.openDream, "dream");
+  const dreamPairBtn = e.target.closest("[data-open-dream]");
+  if (dreamPairBtn) { openRelationPairModal(dreamPairBtn.dataset.openDream, "dream"); return; }
+
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const item = items.find(x => String(x.id) === String(copyBtn.dataset.copy));
+    if (!item) return;
+    const textToCopy = item.category === "relation" ? getRelationDetail(item).combinedCopy : getBody(item);
+    await copyTextWithFeedback(textToCopy, copyBtn, "▣ 프롬프트 복사");
     return;
   }
 
   const imageBox = e.target.closest("[data-image]");
   if (imageBox) {
-    $("lightboxImg").src = imageBox.dataset.image;
-    $("lightbox").classList.add("open");
+    const url = safeUrl(imageBox.dataset.image);
+    if (url) { $("lightboxImg").src = url; $("lightbox").classList.add("open"); }
     return;
   }
 
-  const button = e.target.closest("button");
-  if (!button) return;
-  const { copy, edit, del, pin } = button.dataset;
-
-  if (copy) {
-    const item = items.find(x => String(x.id) === String(copy));
-    if (!item) return;
-    const textToCopy = item.category === "relation" ? getRelationDetail(item).combinedCopy : getBody(item);
-    await copyTextWithFeedback(textToCopy, button, "▣ 프롬프트 복사");
-  }
-
-  if (pin) {
-    const item = items.find(x => String(x.id) === String(pin));
-    if (!item) return;
-    const { error } = await db.from("prompts").update({ is_pinned: !item.is_pinned }).eq("id", pin);
-    if (error) { alert("고정 상태를 바꾸지 못했습니다: " + error.message); return; }
-    await loadPrompts();
-  }
-
-  if (edit) {
-    const item = items.find(x => String(x.id) === String(edit));
+  if (!user || !db) return;
+  const editBtn = e.target.closest("[data-edit]");
+  if (editBtn) {
+    const item = items.find(x => String(x.id) === String(editBtn.dataset.edit));
     if (item) openEditor(item, item.category);
+    return;
   }
-
-  if (del) {
-    if (!confirm("정말 삭제할까요?")) return;
-    const { error } = await db.from("prompts").delete().eq("id", del);
-    if (error) { alert("삭제에 실패했습니다: " + error.message); return; }
-    let changedConfig = false;
-    if (personaGenderMap[String(del)]) {
-      delete personaGenderMap[String(del)];
-      changedConfig = true;
+  const pinBtn = e.target.closest("[data-pin]");
+  if (pinBtn) {
+    const item = items.find(x => String(x.id) === String(pinBtn.dataset.pin));
+    if (!item) return;
+    const { error } = await db.from("prompts").update({ is_pinned: !item.is_pinned }).eq("id", item.id);
+    if (error) alert("고정 상태 변경 실패: " + error.message); else await loadPrompts();
+    return;
+  }
+  const delBtn = e.target.closest("[data-del]");
+  if (delBtn) {
+    if (!confirm("이 프롬프트를 삭제할까요?")) return;
+    const { error } = await db.from("prompts").delete().eq("id", delBtn.dataset.del);
+    if (error) alert("삭제 실패: " + error.message);
+    else {
+      delete personaGenderMap[String(delBtn.dataset.del)];
+      delete personaGalleryMap[String(delBtn.dataset.del)];
+      delete actionStyleMap[String(delBtn.dataset.del)];
+      delete relationMetaMap[String(delBtn.dataset.del)];
+      delete dreamLogMap[String(delBtn.dataset.del)];
+      delete dreamMetaMap[String(delBtn.dataset.del)];
+      await persistSiteConfig();
+      await loadPrompts();
     }
-    if (personaGalleryMap[String(del)]) {
-      delete personaGalleryMap[String(del)];
-      changedConfig = true;
-    }
-    if (actionStyleMap[String(del)]) {
-      delete actionStyleMap[String(del)];
-      changedConfig = true;
-    }
-    if (relationMetaMap[String(del)]) {
-      delete relationMetaMap[String(del)];
-      changedConfig = true;
-    }
-    if (dreamLogMap[String(del)]) {
-      delete dreamLogMap[String(del)];
-      changedConfig = true;
-    }
-    if (dreamMetaMap[String(del)]) {
-      delete dreamMetaMap[String(del)];
-      changedConfig = true;
-    }
-    if (changedConfig) {
-      await persistSiteConfig().catch(() => {});
-    }
-    await loadPrompts();
   }
 });
 
-$("lightbox").addEventListener("click", () => {
-  $("lightbox").classList.remove("open");
-  $("lightboxImg").removeAttribute("src");
-});
-window.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    closeEditor();
-    closeSettings();
-    closeRelationPairModal();
-    $("relationGalleryBack").classList.remove("open");
-    activeArchiveContext = null;
-    $("authBack").classList.remove("open");
-    $("lightbox").classList.remove("open");
-    $("lightboxImg").removeAttribute("src");
-  }
-});
+$("lightbox").addEventListener("click", () => { $("lightbox").classList.remove("open"); $("lightboxImg").src = ""; });
 
-/* 관리자 인증 */
+/* 관리자 로그인 / 로그아웃 */
+function openAuth() { $("authMsg").textContent = ""; $("email").value = ""; $("password").value = ""; $("authBack").classList.add("open"); $("email").focus(); }
+function closeAuth() { $("authBack").classList.remove("open"); }
 $("authBtn").addEventListener("click", async () => {
-  if (!db) { alert("Supabase가 연결되어 있지 않습니다."); return; }
+  if (!db) { openAuth(); $("authMsg").textContent = "Supabase에 연결할 수 없습니다. URL과 공개 키를 확인해 주세요."; return; }
   if (user) {
+    peopleEditMode = false;
     await db.auth.signOut();
     return;
   }
-  $("authMsg").textContent = "";
-  $("authBack").classList.add("open");
+  openAuth();
 });
-$("authCancel").addEventListener("click", () => $("authBack").classList.remove("open"));
-$("authBack").addEventListener("click", e => { if (e.target === $("authBack")) $("authBack").classList.remove("open"); });
-
+$("authCancel").addEventListener("click", closeAuth);
+$("authBack").addEventListener("click", e => { if (e.target === $("authBack")) closeAuth(); });
 $("login").addEventListener("click", async () => {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  if (!email || !password) {
-    $("authMsg").textContent = "이메일과 비밀번호를 입력해 주세요.";
-    return;
-  }
-  $("authMsg").textContent = "로그인 중...";
+  if (!db) { $("authMsg").textContent = "Supabase에 연결할 수 없습니다."; return; }
+  const email = $("email").value.trim(), password = $("password").value;
+  if (!email || !password) { $("authMsg").textContent = "이메일과 비밀번호를 입력해 주세요."; return; }
+  $("login").disabled = true; $("authMsg").textContent = "로그인 중...";
   const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) {
-    $("authMsg").textContent = "로그인에 실패했습니다: " + error.message;
-    return;
+  $("login").disabled = false;
+  if (error) { $("authMsg").textContent = "로그인 실패: " + error.message; return; }
+  closeAuth();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeEditor(); closeAuth(); closeSettings(); closeRelationPairModal();
+    $("relationGalleryBack").classList.remove("open"); activeArchiveContext = null;
+    $("lightbox").classList.remove("open");
   }
-  $("password").value = "";
-  $("authBack").classList.remove("open");
 });
 
-/* 초기화 */
-async function init() {
-  if (db) {
-    const { data } = await db.auth.getSession();
-    user = data?.session?.user || null;
-    db.auth.onAuthStateChange((_event, session) => {
-      user = session?.user || null;
-      if (!user) peopleEditMode = false;
-      renderAll();
-    });
-  }
-  await loadPrompts();
+if (db) {
+  db.auth.onAuthStateChange((_event, session) => {
+    user = session?.user ?? null;
+    if (!user) {
+      peopleEditMode = false;
+      closeSettings();
+    }
+    renderAll();
+  });
+  db.auth.getSession().then(({ data }) => { user = data.session?.user ?? null; renderAll(); });
 }
-init();
+
+renderAll();
+loadPrompts();
 </script>
 </body>
 </html>

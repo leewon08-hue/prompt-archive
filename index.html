@@ -690,6 +690,58 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 }
 .card h3{font-family:"Gowun Batang",serif;font-size:16px;font-weight:700;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere;color:#eef6ff}
 .content{font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;font-size:12.5px;line-height:1.85;color:#b4c8de;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;flex:1}
+.dream-grid{grid-template-columns:minmax(0,1fr);max-width:820px;margin:0 auto}
+.dream-card{padding:22px 24px 20px}
+.dream-card .dream-photo{
+  width:100%;
+  aspect-ratio:16/10;
+  max-height:620px;
+  border-radius:16px;
+  margin:2px 0 18px;
+  overflow:hidden;
+  cursor:zoom-in;
+  border:1px solid rgba(218,184,112,.48);
+  background:radial-gradient(circle at 50% 35%,rgba(150,116,66,.2),rgba(7,13,24,.96));
+  box-shadow:0 12px 34px rgba(0,0,0,.48),0 0 24px rgba(205,165,83,.09);
+  display:grid;
+  place-items:center;
+}
+.dream-card .dream-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.dream-card .dream-photo .dream-placeholder{color:#d9c18c;font-size:42px}
+.dream-card h3{font-size:21px;margin-bottom:12px}
+ .dream-card .content{max-height:360px;font-size:13px}
+.dream-log-section{margin-top:22px;padding-top:18px;border-top:1px solid rgba(218,184,112,.25)}
+.dream-log-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dream-log-heading h4{margin:0;color:#ead6a7;font:700 15px "Gowun Batang",serif;letter-spacing:.08em}
+.dream-log-count{font:10px "Pretendard",sans-serif;color:#a9bfd5;letter-spacing:.12em}
+.dream-log-entry{padding:14px 15px;margin:10px 0;border:1px solid rgba(145,192,235,.16);border-radius:13px;background:rgba(7,16,29,.56)}
+.dream-log-entry-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dream-log-date{font:10px "Pretendard",sans-serif;color:#d6bb7d;letter-spacing:.1em}
+.dream-log-entry h5{margin:0 0 7px;color:#e8f0fa;font:700 14px "Gowun Batang",serif}
+.dream-log-text{white-space:pre-wrap;color:#b7c9dc;font:12px/1.8 "Pretendard",sans-serif;overflow-wrap:anywhere}
+.dream-log-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.dream-log-gallery img{width:100%;height:116px;object-fit:cover;border-radius:9px;border:1px solid rgba(218,184,112,.3);cursor:zoom-in}
+.dream-log-editor{margin-top:16px;padding:15px;border:1px solid rgba(218,184,112,.28);border-radius:14px;background:rgba(8,17,30,.68)}
+.dream-log-editor h3{margin:0 0 8px;color:#e8d4a2;font:700 14px "Gowun Batang",serif}
+.dream-log-editor-row{padding:13px;margin:10px 0;border:1px solid rgba(145,192,235,.18);border-radius:11px;background:rgba(15,29,47,.7)}
+.dream-log-editor-row input,.dream-log-editor-row textarea{width:100%;margin:6px 0}
+.dream-log-editor-row textarea{min-height:90px}
+.dream-log-existing{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0;color:#b9cbe0;font-size:10px}
+.dream-log-existing img{width:48px;height:48px;object-fit:cover;border-radius:6px}
+.dream-log-row-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.dream-log-add{border:1px solid rgba(218,184,112,.4);background:rgba(66,52,30,.35);color:#ead6a7;border-radius:9px;padding:8px 12px;font-size:11px}
+@media(max-width:600px){.dream-log-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.dream-log-gallery img{height:100px}}
+.log-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin:0 auto;align-items:start}
+.log-card{padding:19px 20px 17px;min-height:220px;position:relative}
+.log-card .log-date{font-family:"Pretendard",sans-serif;font-size:10px;letter-spacing:.16em;color:#d4b978;margin:2px 0 11px}
+.log-card h3{font-size:18px;margin-bottom:10px}
+.log-card .content{max-height:260px;font-size:13px}
+.log-card:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:linear-gradient(180deg,rgba(220,190,126,.8),rgba(112,159,198,.12));border-radius:2px}
+@media(max-width:700px){.log-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .dream-card{padding:15px}
+  .dream-card .dream-photo{aspect-ratio:4/5;max-height:520px}
+}
 .card-actions{display:flex;gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(145,192,235,.15);align-items:center}
 .copy{flex:1;border:1px solid rgba(130,192,240,.25);background:rgba(28,54,88,.72);border-radius:10px;padding:10px;color:#cbe4fa;font-size:11px;transition:.2s}
 .copy:hover{background:rgba(42,78,124,.88);border-color:rgba(126,220,214,.45)}
@@ -744,6 +796,20 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 .gallery-item-del:hover{background:rgba(165,32,52,.98)}
 .relation-gallery-empty{grid-column:1/-1;padding:28px;text-align:center;color:#8faac6;font-size:12px;border:1px dashed rgba(218,184,112,.3);border-radius:12px}
 @media(max-width:520px){.relation-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* DREAM 상세 화면: 인물별 사진과 앵챗 로그를 한 화면에 나열 */
+.dream-inline-archives{margin-top:22px;padding-top:18px;border-top:1px solid rgba(218,184,112,.28)}
+.dream-inline-section{margin:18px 0 24px}
+.dream-inline-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.dream-inline-heading h3{margin:0;color:#ead6a7;font:700 15px "Gowun Batang",serif;letter-spacing:.06em}
+.dream-inline-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
+.dream-inline-gallery .relation-gallery-item{min-width:0}
+.dream-inline-gallery img{width:100%;height:140px;object-fit:cover;border-radius:10px;border:1px solid rgba(218,184,112,.28);cursor:zoom-in}
+.dream-inline-log{padding:14px;margin:12px 0;border:1px solid rgba(145,192,235,.18);border-radius:13px;background:rgba(7,16,29,.52)}
+.dream-inline-log h4{margin:0 0 6px;color:#e8d4a2;font:700 14px "Gowun Batang",serif}
+.dream-inline-log p{white-space:pre-wrap;color:#b7c9dc;font:12px/1.75 "Pretendard",sans-serif}
+.dream-inline-log .dream-log-gallery{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}
+.dream-inline-log .dream-log-gallery img{height:136px}
+@media(max-width:600px){.dream-inline-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.dream-inline-gallery img{height:105px}}
 /* 관계 2인 모달 스타일 */
 .relation-pair-grid{
   display:grid;
@@ -1476,7 +1542,8 @@ footer{color:#b6a57e}
         <button class="menu-card spotlight-card" data-open="persona"><span class="menu-num">02 / COLLECTION</span><span class="menu-name">CHARACTER PROMPT</span><span class="menu-arrow">↗</span></button>
         <button class="menu-card spotlight-card" data-open="action"><span class="menu-num">03 / COLLECTION</span><span class="menu-name">ACTION PROMPT</span><span class="menu-arrow">↗</span></button>
         <button class="menu-card spotlight-card" data-open="relation"><span class="menu-num">04 / RELATION</span><span class="menu-name">RELATION</span><span class="menu-arrow">↗</span></button>
-        <button class="menu-card spotlight-card" data-open="people"><span class="menu-num">05 / CONNECTION</span><span class="menu-name">MY PEOPLE</span><span class="menu-arrow">↗</span></button>
+        <button class="menu-card spotlight-card" data-open="dream"><span class="menu-num">05 / DREAM</span><span class="menu-name">DREAM</span><span class="menu-arrow">↗</span></button>
+        <button class="menu-card spotlight-card" data-open="people"><span class="menu-num">06 / CONNECTION</span><span class="menu-name">MY PEOPLE</span><span class="menu-arrow">↗</span></button>
       </nav>
     </section>
 
@@ -1572,6 +1639,24 @@ footer{color:#b6a57e}
       <div id="relationEmpty" class="empty hidden">아직 등록된 관계 기록이 없습니다.</div>
     </section>
 
+    <section id="dreamView" class="page hidden">
+      <div class="page-head">
+        <div>
+          <div class="page-kicker">A DREAM TO KEEP</div>
+          <h2>DREAM</h2>
+          <p class="page-desc">꿈처럼 간직하고 싶은 하나의 기록. 사진을 크게 감상하고 프롬프트를 함께 보관하는 공간입니다.</p>
+        </div>
+        <button class="btn back" data-home>← MAIN</button>
+      </div>
+      <div class="toolbar">
+        <input id="dreamSearch" placeholder="드림 이름이나 내용 검색하기..." aria-label="드림 검색">
+        <button id="dreamAdd" class="btn dark hidden">＋ 새 드림</button>
+      </div>
+      <div id="dreamGrid" class="prompt-grid dream-grid"></div>
+      <div id="dreamEmpty" class="empty hidden">아직 등록된 드림이 없습니다.</div>
+    </section>
+
+
     <section id="peopleView" class="page hidden">
       <div class="page-head">
         <div>
@@ -1647,6 +1732,45 @@ footer{color:#b6a57e}
         <div id="personaGalleryCurrent" class="notice">메인 사진을 눌렀을 때 함께 모아볼 사진들을 추가할 수 있습니다.</div>
       </div>
       <textarea id="promptBody" placeholder="프롬프트 내용을 입력하세요"></textarea>
+      <div id="dreamPairEditor" class="hidden">
+        <div class="relation-editor-box">
+          <h3>✦ 드림 대표 사진 & 관계 전체 사진 아카이브</h3>
+          <label class="notice" for="dreamCoupleImage">드림 대표 사진 (선택)</label>
+          <input id="dreamCoupleImage" type="file" accept="image/*">
+          <div id="dreamCoupleImageCurrent" class="notice">드림 목록에 표시될 대표 사진입니다.</div>
+          <label class="notice" for="dreamCoupleGallery">두 사람의 관계 사진 여러 장 추가</label>
+          <input id="dreamCoupleGallery" type="file" accept="image/*" multiple>
+          <div id="dreamCoupleGalleryCurrent" class="notice">두 사람이 함께 나온 사진을 아카이브로 모아둘 수 있어요.</div>
+        </div>
+        <div class="relation-editor-box">
+          <h3>✧ 첫 번째 인물</h3>
+          <input id="dreamName1" placeholder="첫 번째 인물 이름" maxlength="80">
+          <label class="notice" for="dreamImage1">개별 대표 사진</label>
+          <input id="dreamImage1" type="file" accept="image/*">
+          <div id="dreamImage1Current" class="notice"></div>
+          <label class="notice" for="dreamGallery1">개별 사진 아카이브 (여러 장)</label>
+          <input id="dreamGallery1" type="file" accept="image/*" multiple>
+          <div id="dreamGallery1Current" class="notice"></div>
+          <textarea id="dreamBody1" class="pair-body" placeholder="첫 번째 인물 소개 / 프롬프트"></textarea>
+        </div>
+        <div class="relation-editor-box">
+          <h3>✧ 두 번째 인물</h3>
+          <input id="dreamName2" placeholder="두 번째 인물 이름" maxlength="80">
+          <label class="notice" for="dreamImage2">개별 대표 사진</label>
+          <input id="dreamImage2" type="file" accept="image/*">
+          <div id="dreamImage2Current" class="notice"></div>
+          <label class="notice" for="dreamGallery2">개별 사진 아카이브 (여러 장)</label>
+          <input id="dreamGallery2" type="file" accept="image/*" multiple>
+          <div id="dreamGallery2Current" class="notice"></div>
+          <textarea id="dreamBody2" class="pair-body" placeholder="두 번째 인물 소개 / 프롬프트"></textarea>
+        </div>
+      </div>
+      <div id="dreamLogEditor" class="dream-log-editor hidden">
+        <h3>☾ DREAM LOGS</h3>
+        <p class="notice">드림과 관련된 순간을 여러 개의 로그로 남길 수 있어요. 앵챗 대화 캡처는 아래 전용 사진 칸에 따로 추가해 주세요.</p>
+        <div id="dreamLogEditorRows"></div>
+        <button type="button" id="dreamLogAddRow" class="dream-log-add">＋ 로그 추가하기</button>
+      </div>
     </div>
 
     <div id="relationPromptFields" class="hidden">
@@ -1744,6 +1868,8 @@ footer{color:#b6a57e}
         </div>
       </div>
     </div>
+
+    <div id="dreamInlineArchives" class="dream-inline-archives hidden"></div>
 
     <div class="actions">
       <button id="relationPairClose" class="btn">닫기</button>
@@ -2322,6 +2448,15 @@ let personaGenderMap = {};
 let personaGalleryMap = {};
 let actionStyleMap = {};
 let relationMetaMap = {};
+let dreamLogMap = {};
+let dreamMetaMap = {};
+let dreamLogDraft = [];
+let existingDreamCoupleImage = null;
+let existingDreamCoupleGallery = [];
+let existingDreamImage1 = null;
+let existingDreamImage2 = null;
+let existingDreamGallery1 = [];
+let existingDreamGallery2 = [];
 let peopleDecor = { stars: [], theme: "midnight" };
 let activePersonaTags = [];
 let activeActionTags = [];
@@ -2455,16 +2590,33 @@ function getRelationDetail(item) {
 
   return { coupleImage, coupleGallery, name1, name2, body1, body2, image1, image2, gallery1, gallery2, combinedCopy };
 }
+function getDreamDetail(item) {
+  const saved = item?.id ? dreamMetaMap[String(item.id)] : null;
+  const base = getRelationDetail({ ...item, category: "dream" });
+  const meta = saved || {};
+  return {
+    coupleImage: safeUrl(meta.coupleImage ?? base.coupleImage ?? item?.image_url ?? ""),
+    coupleGallery: (meta.coupleGallery ?? base.coupleGallery ?? []).map(safeUrl).filter(Boolean),
+    name1: String(meta.name1 ?? base.name1 ?? "첫 번째 캐릭터"),
+    name2: String(meta.name2 ?? base.name2 ?? "두 번째 캐릭터"),
+    body1: String(meta.body1 ?? base.body1 ?? ""),
+    body2: String(meta.body2 ?? base.body2 ?? ""),
+    image1: safeUrl(meta.image1 ?? base.image1 ?? ""),
+    image2: safeUrl(meta.image2 ?? base.image2 ?? ""),
+    gallery1: (meta.gallery1 ?? base.gallery1 ?? []).map(safeUrl).filter(Boolean),
+    gallery2: (meta.gallery2 ?? base.gallery2 ?? []).map(safeUrl).filter(Boolean)
+  };
+}
 
 /* 뷰 전환 */
 function showView(name) {
-  const views = { home: "homeView", about: "aboutView", persona: "personaView", action: "actionView", relation: "relationView", people: "peopleView" };
+  const views = { home: "homeView", about: "aboutView", persona: "personaView", action: "actionView", relation: "relationView", people: "peopleView", dream: "dreamView" };
   if (!views[name]) name = "home";
   Object.values(views).forEach(id => $(id).classList.add("hidden"));
   $(views[name]).classList.remove("hidden");
   activeView = name;
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (["persona", "action", "relation"].includes(name)) renderPrompts(name);
+  if (["persona", "action", "relation", "dream"].includes(name)) renderPrompts(name);
 }
 document.querySelectorAll("[data-open]").forEach(button => button.addEventListener("click", () => showView(button.dataset.open)));
 document.querySelectorAll("[data-home]").forEach(button => {
@@ -2612,6 +2764,28 @@ function toggleActionTagFilter(value) {
 }
 document.querySelectorAll("[data-action-filter]").forEach(btn => btn.addEventListener("click", () => toggleActionTagFilter(btn.dataset.actionFilter)));
 
+function getDreamLogs(item) {
+  if (!item?.id) return [];
+  const logs = dreamLogMap[String(item.id)];
+  return Array.isArray(logs) ? logs : [];
+}
+function renderDreamLogEditor(logs = []) {
+  const host = $("dreamLogEditorRows");
+  if (!host) return;
+  const rows = logs.length ? logs : [{ id: "draft-" + Date.now(), date: new Date().toISOString().slice(0,10), title: "", text: "", images: [] }];
+  host.innerHTML = rows.map((log, i) => `
+    <div class="dream-log-editor-row" data-dream-log-row>
+      <div class="dream-log-entry-head"><span class="dream-log-date">LOG ${String(i+1).padStart(2,"0")}</span><button type="button" class="admin-actions" data-remove-dream-log="${i}">삭제</button></div>
+      <input type="date" class="dream-log-date-input" value="${esc(log.date || "")}" aria-label="로그 날짜">
+      <input class="dream-log-title-input" maxlength="160" placeholder="로그 제목 (예: 오늘의 앵챗 기록)" value="${esc(log.title || "")}">
+      <textarea class="dream-log-text-input" placeholder="기억하고 싶은 대화나 순간을 적어주세요.">${esc(log.text || "")}</textarea>
+      <label class="notice">앵챗 로그 사진 전용 업로드 (여러 장 선택 가능)</label>
+      <input type="file" class="dream-log-images" accept="image/*" multiple>
+      <div class="dream-log-existing">${(log.images || []).map(url => `<img src="${esc(url)}" alt="기존 앵챗 로그 사진">`).join("")}${(log.images || []).length ? `<span>기존 사진 ${(log.images || []).length}장 보관 중 · 새 사진은 추가됩니다.</span>` : "아직 등록된 로그 사진이 없습니다."}</div>
+      <input type="hidden" class="dream-log-existing-urls" value="${esc(JSON.stringify(log.images || []))}">
+    </div>`).join("");
+}
+
 /* 프롬프트 렌더링 (CHARACTER / ACTION / RELATION 공용) */
 function renderPrompts(which) {
   const category = which;
@@ -2650,9 +2824,11 @@ function renderPrompts(which) {
       }
 
       const rel = category === "relation" ? getRelationDetail(x) : null;
+      const dreamLogs = category === "dream" ? getDreamLogs(x) : [];
+      const dreamSearchText = dreamLogs.map(log => `${log.date || ""} ${log.title || ""} ${log.text || ""}`).join(" ");
       const searchText = rel
         ? `${x.title ?? ""} ${rel.name1} ${rel.name2} ${rel.body1} ${rel.body2}`
-        : `${x.title ?? ""} ${getBody(x)}`;
+        : `${x.title ?? ""} ${getBody(x)} ${dreamSearchText}`;
       const matchesSearch = searchText.toLocaleLowerCase().includes(query);
       return matchesFilter && matchesSearch;
     })
@@ -2680,6 +2856,42 @@ function renderPrompts(which) {
         <div class="card-actions">
           <button class="copy" data-open-relation="${esc(x.id)}">✦ 두 사람 사진·프롬프트 열기</button>
           ${user ? `<div class="admin-actions"><button data-pin="${esc(x.id)}">${x.is_pinned ? "고정 해제" : "상단 고정"}</button><button data-edit="${esc(x.id)}">수정</button><button data-del="${esc(x.id)}">삭제</button></div>` : ""}
+        </div>
+      </article>`;
+    }
+
+    if (category === "log") {
+      const dateValue = x.created_at ? new Date(x.created_at) : null;
+      const dateLabel = dateValue && !Number.isNaN(dateValue.getTime())
+        ? dateValue.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" })
+        : "DATE NOT SET";
+      return `<article class="card log-card spotlight-card">
+        <div class="card-top"><span class="tag">✦ PERSONAL LOG</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
+        <div class="log-date">${dateLabel}</div>
+        ${x.image_url ? `<div class="preview-box" data-image="${esc(x.image_url)}"><div class="preview-backdrop" style="background-image:url('${esc(x.image_url)}')"></div><img class="preview" src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy"></div>` : ""}
+        <h3>${esc(x.title)}</h3>
+        <div class="content">${esc(getBody(x))}</div>
+        <div class="card-actions"><button class="copy" data-copy="${esc(x.id)}">▣ 기록 내용 복사</button>
+        ${user ? `<div class="admin-actions"><button data-pin="${esc(x.id)}">${x.is_pinned ? "고정 해제" : "상단 고정"}</button><button data-edit="${esc(x.id)}">수정</button><button data-del="${esc(x.id)}">삭제</button></div>` : ""}
+        </div>
+      </article>`;
+    }
+
+    if (category === "dream") {
+      const dream = getDreamDetail(x);
+      const logs = getDreamLogs(x);
+      const names = [dream.name1, dream.name2].filter(Boolean).join(" · ") || x.title;
+      const mainImg = dream.coupleImage || safeUrl(x.image_url) || dream.image1 || dream.image2;
+      const logCountLabel = `${logs.length} LOG${logs.length === 1 ? "" : "S"}`;
+      return `<article class="card dream-card spotlight-card">
+        <div class="card-top"><span class="tag">DREAM</span>${x.is_pinned ? '<span class="pin-label">✧ PINNED</span>' : ""}</div>
+        <div class="dream-photo dream-pair-trigger" data-open-dream="${esc(x.id)}" title="두 인물과 사진 아카이브 열기">${mainImg ? `<div class="preview-backdrop" style="background-image:url('${esc(mainImg)}')"></div><img src="${esc(mainImg)}" alt="${esc(names)}" loading="lazy">` : `<div class="dream-placeholder">☾ ✧</div>`}</div>
+        <div class="relation-photo-caption">✦ ${esc(names)}</div>
+        <h3>${esc(x.title)}</h3>
+        <div class="content">${esc(getBody(x))}</div>
+        <button class="copy" type="button" data-open-dream="${esc(x.id)}">✦ 두 사람 · 사진 아카이브 · 로그 보기 (${logCountLabel})</button>
+        <div class="card-actions"><button class="copy" data-copy="${esc(x.id)}">▣ 프롬프트 복사</button>
+        ${user ? `<div class="admin-actions"><button data-pin="${esc(x.id)}">${x.is_pinned ? "고정 해제" : "상단 고정"}</button><button data-edit="${esc(x.id)}">수정</button><button data-del="${esc(x.id)}">삭제</button></div>` : ""}
         </div>
       </article>`;
     }
@@ -2718,6 +2930,7 @@ function renderAll() {
   renderPrompts("persona");
   renderPrompts("action");
   renderPrompts("relation");
+  renderPrompts("dream");
   $("authBtn").textContent = user ? "로그아웃" : "관리자 로그인";
   $("settingsBtn").classList.toggle("hidden", !user);
   $("aboutQuickEditBtn").classList.toggle("hidden", !user);
@@ -2726,15 +2939,18 @@ function renderAll() {
 $("personaSearch").addEventListener("input", () => renderPrompts("persona"));
 $("actionSearch").addEventListener("input", () => renderPrompts("action"));
 $("relationSearch").addEventListener("input", () => renderPrompts("relation"));
+$("dreamSearch").addEventListener("input", () => renderPrompts("dream"));
 $("personaAdd").addEventListener("click", () => openEditor(null, "persona"));
 $("actionAdd").addEventListener("click", () => openEditor(null, "action"));
 $("relationAdd").addEventListener("click", () => openEditor(null, "relation"));
+$("dreamAdd").addEventListener("click", () => openEditor(null, "dream"));
 
 /* ==========================================================
    관계 2인 모달 & 캐릭터·관계 사진 아카이브 모달
 ========================================================== */
 let activeRelationModalData = null;
 let activeRelationItemId = null;
+let activePairCategory = "relation";
 let activeArchiveContext = null;
 
 function renderArchiveModalContent() {
@@ -2750,19 +2966,19 @@ function renderArchiveModalContent() {
     title = `${item.title || "CHARACTER"} · PHOTO ARCHIVE`;
     photos = getPersonaGallery(item);
     canDelete = Boolean(user);
-  } else if (ctx.mode === "relation_char") {
+  } else if (ctx.mode === "relation_char" || ctx.mode === "dream_char") {
     const item = items.find(x => String(x.id) === String(ctx.itemId));
     if (!item) return;
-    const rel = getRelationDetail(item);
+    const rel = ctx.mode === "dream_char" ? getDreamDetail(item) : getRelationDetail(item);
     const isFirst = String(ctx.charSlot) === "1";
     const charName = isFirst ? (rel.name1 || "첫 번째 캐릭터") : (rel.name2 || "두 번째 캐릭터");
     title = `${charName} · PHOTO ARCHIVE`;
     photos = [...new Set([isFirst ? rel.image1 : rel.image2, ...(isFirst ? rel.gallery1 || [] : rel.gallery2 || [])].filter(Boolean))];
     canDelete = Boolean(user);
-  } else if (ctx.mode === "relation_couple") {
+  } else if (ctx.mode === "relation_couple" || ctx.mode === "dream_couple") {
     const item = items.find(x => String(x.id) === String(ctx.itemId));
     if (!item) return;
-    const rel = getRelationDetail(item);
+    const rel = ctx.mode === "dream_couple" ? getDreamDetail(item) : getRelationDetail(item);
     title = `${item.title || "RELATION"} · PHOTO ARCHIVE`;
     photos = [...new Set([rel.coupleImage, ...(rel.coupleGallery || [])].filter(Boolean))];
     canDelete = Boolean(user);
@@ -2791,21 +3007,23 @@ function openPersonaArchive(itemId) {
   $("relationGalleryBack").classList.add("open");
 }
 
-function openRelationPairModal(itemId) {
+function openRelationPairModal(itemId, kind = "relation") {
   const item = items.find(x => String(x.id) === String(itemId));
   if (!item) return;
-  const rel = getRelationDetail(item);
+  activePairCategory = kind;
+  const rel = kind === "dream" ? getDreamDetail(item) : getRelationDetail(item);
   activeRelationModalData = rel;
   activeRelationItemId = String(item.id);
 
-  $("relationPairTitle").textContent = item.title || "관계 프롬프트";
+  $("relationPairTitle").textContent = item.title || (kind === "dream" ? "DREAM" : "관계 프롬프트");
+  $("relationPairBack").querySelector(".notice").textContent = kind === "dream" ? "드림 속 두 인물의 개별 사진과 이름, 소개를 각각 확인하고 사진 아카이브를 열 수 있습니다." : "두 캐릭터의 개별 사진과 이름, 프롬프트를 각각 확인하고 복사할 수 있습니다. (사진 클릭 시 캐릭터별 아카이브 열기)";
   $("relPairName1").textContent = rel.name1 || "첫 번째 캐릭터";
   $("relPairName2").textContent = rel.name2 || "두 번째 캐릭터";
   $("relPairBody1").textContent = rel.body1 || "(첫 번째 프롬프트 없음)";
   $("relPairBody2").textContent = rel.body2 || "(두 번째 프롬프트 없음)";
 
   const coupleCount = [...new Set([rel.coupleImage, ...(rel.coupleGallery || [])].filter(Boolean))].length;
-  $("relOpenCoupleArchiveBtn").textContent = `✦ 관계 전체 사진 아카이브 (${coupleCount})`;
+  $("relOpenCoupleArchiveBtn").textContent = `✦ ${kind === "dream" ? "두 사람" : "관계 전체"} 사진 아카이브 (${coupleCount})`;
 
   const photos1 = [...new Set([rel.image1, ...(rel.gallery1 || [])].filter(Boolean))];
   const photos2 = [...new Set([rel.image2, ...(rel.gallery2 || [])].filter(Boolean))];
@@ -2817,6 +3035,34 @@ function openRelationPairModal(itemId) {
     : `<div class="relation-slot-empty">두 번째 캐릭터 사진 없음</div>`;
   $("relPairThumb1").insertAdjacentHTML("beforeend", `<button class="copy" type="button" data-gallery-char="1">✧ 사진 아카이브 (${photos1.length})</button>`);
   $("relPairThumb2").insertAdjacentHTML("beforeend", `<button class="copy" type="button" data-gallery-char="2">✧ 사진 아카이브 (${photos2.length})</button>`);
+
+  const dreamInline = $("dreamInlineArchives");
+  dreamInline.classList.toggle("hidden", kind !== "dream");
+  if (kind === "dream") {
+    const galleryBlock = (label, photos, slot) => `
+      <section class="dream-inline-section">
+        <div class="dream-inline-heading"><h3>✧ ${label} 사진 아카이브</h3><span class="dream-log-count">${photos.length} PHOTOS</span></div>
+        <div class="dream-inline-gallery">${photos.length ? photos.map((url, i) => `<div class="relation-gallery-item"><img src="${esc(url)}" alt="${label} 사진 ${i+1}" data-image="${esc(url)}" loading="lazy"></div>`).join("") : `<div class="relation-gallery-empty">아직 등록된 사진이 없습니다.</div>`}</div>
+        ${user ? `<button type="button" class="copy" style="margin-top:10px" data-gallery-char="${slot}">＋ ${label} 사진 추가 / 관리</button>` : ""}
+      </section>`;
+    const personPhotos1 = [...new Set([rel.image1, ...(rel.gallery1 || [])].filter(Boolean))];
+    const personPhotos2 = [...new Set([rel.image2, ...(rel.gallery2 || [])].filter(Boolean))];
+    const couplePhotos = [...new Set([rel.coupleImage, ...(rel.coupleGallery || [])].filter(Boolean))];
+    const logs = getDreamLogs(item);
+    const logsMarkup = `<section class="dream-inline-section"><div class="dream-inline-heading"><h3>☾ DREAM LOGS</h3><span class="dream-log-count">${logs.length} RECORD${logs.length === 1 ? "" : "S"}</span></div>${logs.length ? logs.map((log, i) => `
+      <article class="dream-inline-log"><div class="dream-log-entry-head"><span class="dream-log-date">${esc(log.date || "DATE NOT SET")}</span><span class="dream-log-count">LOG ${String(i+1).padStart(2,"0")}</span></div>
+      ${log.title ? `<h4>${esc(log.title)}</h4>` : ""}${log.text ? `<p>${esc(log.text)}</p>` : ""}
+      ${(log.images || []).length ? `<div class="dream-log-gallery">${log.images.map((url,j) => `<img src="${esc(url)}" alt="앵챗 로그 ${i+1}-${j+1}" data-image="${esc(url)}" loading="lazy">`).join("")}</div>` : `<div class="notice">이 로그에는 첨부 사진이 없습니다.</div>`}</article>`).join("") : `<p class="notice">아직 저장된 로그가 없습니다.</p>`}</section>`;
+    dreamInline.innerHTML = `${galleryBlock(rel.name1 || "캐릭터 1", personPhotos1, 1)}${galleryBlock(rel.name2 || "캐릭터 2", personPhotos2, 2)}
+      <section class="dream-inline-section"><div class="dream-inline-heading"><h3>♡ 두 사람의 사진 아카이브</h3><span class="dream-log-count">${couplePhotos.length} PHOTOS</span></div><div class="dream-inline-gallery">${couplePhotos.length ? couplePhotos.map((url,i)=>`<div class="relation-gallery-item"><img src="${esc(url)}" alt="두 사람의 사진 ${i+1}" data-image="${esc(url)}" loading="lazy"></div>`).join("") : `<div class="relation-gallery-empty">함께 찍힌 사진이 아직 없습니다.</div>`}</div>${user ? `<button type="button" class="copy" style="margin-top:10px" id="dreamCoupleManageInline">＋ 두 사람 사진 추가 / 관리</button>` : ""}</section>${logsMarkup}`;
+    const manageCouple = $("dreamCoupleManageInline");
+    if (manageCouple) manageCouple.addEventListener("click", () => {
+      activeArchiveContext = { mode: "dream_couple", itemId: String(item.id) };
+      renderArchiveModalContent(); $("relationGalleryBack").classList.add("open");
+    });
+  } else {
+    dreamInline.innerHTML = "";
+  }
 
   $("relationPairBack").classList.add("open");
 }
@@ -2835,14 +3081,14 @@ $("relationPairBack").addEventListener("click", e => {
 
 $("relOpenCoupleArchiveBtn").addEventListener("click", () => {
   if (!activeRelationItemId) return;
-  activeArchiveContext = { mode: "relation_couple", itemId: activeRelationItemId };
+  activeArchiveContext = { mode: activePairCategory === "dream" ? "dream_couple" : "relation_couple", itemId: activeRelationItemId };
   renderArchiveModalContent();
   $("relationGalleryBack").classList.add("open");
 });
 
 function openRelationGallery(which) {
   if (!activeRelationItemId) return;
-  activeArchiveContext = { mode: "relation_char", itemId: activeRelationItemId, charSlot: String(which) };
+  activeArchiveContext = { mode: activePairCategory === "dream" ? "dream_char" : "relation_char", itemId: activeRelationItemId, charSlot: String(which) };
   renderArchiveModalContent();
   $("relationGalleryBack").classList.add("open");
 }
@@ -2884,8 +3130,9 @@ $("galleryQuickUploadBtn").addEventListener("click", async () => {
       personaGalleryMap[String(item.id)] = [...new Set([...baseList, ...uploadedUrls])];
       await persistSiteConfig();
       renderPrompts("persona");
-    } else if (ctx.mode === "relation_char" || ctx.mode === "relation_couple") {
-      const rel = getRelationDetail(item);
+    } else if (["relation_char", "relation_couple", "dream_char", "dream_couple"].includes(ctx.mode)) {
+      const isDreamArchive = ctx.mode.startsWith("dream_");
+      const rel = isDreamArchive ? getDreamDetail(item) : getRelationDetail(item);
       const nextMeta = {
         coupleImage: rel.coupleImage || "",
         coupleGallery: [...(rel.coupleGallery || [])],
@@ -2898,7 +3145,7 @@ $("galleryQuickUploadBtn").addEventListener("click", async () => {
         gallery1: [...(rel.gallery1 || [])],
         gallery2: [...(rel.gallery2 || [])]
       };
-      if (ctx.mode === "relation_couple") {
+      if (ctx.mode.endsWith("_couple")) {
         if (nextMeta.coupleImage && !nextMeta.coupleGallery.includes(nextMeta.coupleImage)) {
           nextMeta.coupleGallery.unshift(nextMeta.coupleImage);
         }
@@ -2914,22 +3161,24 @@ $("galleryQuickUploadBtn").addEventListener("click", async () => {
         }
         nextMeta.gallery2 = [...new Set([...nextMeta.gallery2, ...uploadedUrls])];
       }
-      relationMetaMap[String(item.id)] = nextMeta;
-      const updatedBody = JSON.stringify({
-        coupleImage: nextMeta.coupleImage,
-        coupleGallery: nextMeta.coupleGallery,
-        person1: { name: nextMeta.name1, body: nextMeta.body1, image: nextMeta.image1, gallery: nextMeta.gallery1 },
-        person2: { name: nextMeta.name2, body: nextMeta.body2, image: nextMeta.image2, gallery: nextMeta.gallery2 }
-      });
-      const { error } = await db.from("prompts").update({ body: updatedBody, prompt: updatedBody }).eq("id", item.id);
-      if (error) throw new Error("저장 실패: " + error.message);
-      item.body = updatedBody;
-      item.prompt = updatedBody;
+      if (isDreamArchive) dreamMetaMap[String(item.id)] = nextMeta; else relationMetaMap[String(item.id)] = nextMeta;
+      if (!isDreamArchive) {
+        const updatedBody = JSON.stringify({
+          coupleImage: nextMeta.coupleImage,
+          coupleGallery: nextMeta.coupleGallery,
+          person1: { name: nextMeta.name1, body: nextMeta.body1, image: nextMeta.image1, gallery: nextMeta.gallery1 },
+          person2: { name: nextMeta.name2, body: nextMeta.body2, image: nextMeta.image2, gallery: nextMeta.gallery2 }
+        });
+        const { error } = await db.from("prompts").update({ body: updatedBody, prompt: updatedBody }).eq("id", item.id);
+        if (error) throw new Error("저장 실패: " + error.message);
+        item.body = updatedBody;
+        item.prompt = updatedBody;
+      }
       await persistSiteConfig();
       if (activeRelationItemId === String(item.id)) {
-        openRelationPairModal(item.id);
+        openRelationPairModal(item.id, isDreamArchive ? "dream" : "relation");
       }
-      renderPrompts("relation");
+      renderPrompts(isDreamArchive ? "dream" : "relation");
     }
 
     renderArchiveModalContent();
@@ -2958,8 +3207,9 @@ $("relationGalleryGrid").addEventListener("click", async e => {
       personaGalleryMap[String(item.id)] = current;
       await persistSiteConfig();
       renderPrompts("persona");
-    } else if (ctx.mode === "relation_char" || ctx.mode === "relation_couple") {
-      const rel = getRelationDetail(item);
+    } else if (["relation_char", "relation_couple", "dream_char", "dream_couple"].includes(ctx.mode)) {
+      const isDreamArchive = ctx.mode.startsWith("dream_");
+      const rel = isDreamArchive ? getDreamDetail(item) : getRelationDetail(item);
       const nextMeta = {
         coupleImage: rel.coupleImage === targetUrl ? "" : (rel.coupleImage || ""),
         coupleGallery: (rel.coupleGallery || []).filter(u => u !== targetUrl),
@@ -2972,22 +3222,24 @@ $("relationGalleryGrid").addEventListener("click", async e => {
         gallery1: (rel.gallery1 || []).filter(u => u !== targetUrl),
         gallery2: (rel.gallery2 || []).filter(u => u !== targetUrl)
       };
-      relationMetaMap[String(item.id)] = nextMeta;
-      const updatedBody = JSON.stringify({
-        coupleImage: nextMeta.coupleImage,
-        coupleGallery: nextMeta.coupleGallery,
-        person1: { name: nextMeta.name1, body: nextMeta.body1, image: nextMeta.image1, gallery: nextMeta.gallery1 },
-        person2: { name: nextMeta.name2, body: nextMeta.body2, image: nextMeta.image2, gallery: nextMeta.gallery2 }
-      });
-      const { error } = await db.from("prompts").update({ body: updatedBody, prompt: updatedBody }).eq("id", item.id);
-      if (error) throw new Error("삭제 저장 실패: " + error.message);
-      item.body = updatedBody;
-      item.prompt = updatedBody;
+      if (isDreamArchive) dreamMetaMap[String(item.id)] = nextMeta; else relationMetaMap[String(item.id)] = nextMeta;
+      if (!isDreamArchive) {
+        const updatedBody = JSON.stringify({
+          coupleImage: nextMeta.coupleImage,
+          coupleGallery: nextMeta.coupleGallery,
+          person1: { name: nextMeta.name1, body: nextMeta.body1, image: nextMeta.image1, gallery: nextMeta.gallery1 },
+          person2: { name: nextMeta.name2, body: nextMeta.body2, image: nextMeta.image2, gallery: nextMeta.gallery2 }
+        });
+        const { error } = await db.from("prompts").update({ body: updatedBody, prompt: updatedBody }).eq("id", item.id);
+        if (error) throw new Error("삭제 저장 실패: " + error.message);
+        item.body = updatedBody;
+        item.prompt = updatedBody;
+      }
       await persistSiteConfig();
       if (activeRelationItemId === String(item.id)) {
-        openRelationPairModal(item.id);
+        openRelationPairModal(item.id, isDreamArchive ? "dream" : "relation");
       }
-      renderPrompts("relation");
+      renderPrompts(isDreamArchive ? "dream" : "relation");
     }
     renderArchiveModalContent();
   } catch (err) {
@@ -3055,6 +3307,8 @@ function applyLocalBackup() {
       if (parsed.personaGalleryMap && typeof parsed.personaGalleryMap === "object") personaGalleryMap = parsed.personaGalleryMap;
       if (parsed.actionStyleMap && typeof parsed.actionStyleMap === "object") actionStyleMap = parsed.actionStyleMap;
       if (parsed.relationMetaMap && typeof parsed.relationMetaMap === "object") relationMetaMap = parsed.relationMetaMap;
+      if (parsed.dreamLogMap && typeof parsed.dreamLogMap === "object") dreamLogMap = parsed.dreamLogMap;
+      if (parsed.dreamMetaMap && typeof parsed.dreamMetaMap === "object") dreamMetaMap = parsed.dreamMetaMap;
       if (parsed.peopleDecor && typeof parsed.peopleDecor === "object") {
         peopleDecor = {
           stars: Array.isArray(parsed.peopleDecor.stars) ? parsed.peopleDecor.stars : [],
@@ -3075,6 +3329,8 @@ function saveLocalBackup() {
       personaGalleryMap,
       actionStyleMap,
       relationMetaMap,
+      dreamLogMap,
+      dreamMetaMap,
       peopleDecor: { stars: peopleDecor.stars || [], theme: peopleDecor.theme || "midnight" }
     }));
   } catch {}
@@ -3119,6 +3375,8 @@ async function loadPrompts() {
       if (parsed.personaGalleryMap && typeof parsed.personaGalleryMap === "object") personaGalleryMap = parsed.personaGalleryMap;
       if (parsed.actionStyleMap && typeof parsed.actionStyleMap === "object") actionStyleMap = parsed.actionStyleMap;
       if (parsed.relationMetaMap && typeof parsed.relationMetaMap === "object") relationMetaMap = parsed.relationMetaMap;
+      if (parsed.dreamLogMap && typeof parsed.dreamLogMap === "object") dreamLogMap = parsed.dreamLogMap;
+      if (parsed.dreamMetaMap && typeof parsed.dreamMetaMap === "object") dreamMetaMap = parsed.dreamMetaMap;
       if (parsed.peopleDecor && typeof parsed.peopleDecor === "object") {
         peopleDecor = {
           stars: Array.isArray(parsed.peopleDecor.stars) ? parsed.peopleDecor.stars : [],
@@ -3145,6 +3403,8 @@ async function persistSiteConfig() {
     personaGalleryMap,
     actionStyleMap,
     relationMetaMap,
+    dreamLogMap,
+    dreamMetaMap,
     peopleDecor: { stars: peopleDecor.stars || [], theme: peopleDecor.theme || "midnight" }
   });
   const payload = {
@@ -3196,10 +3456,13 @@ function openEditor(item, category) {
   existingRelGallery2 = [];
 
   const isRelation = editingCategory === "relation";
+  const isDream = editingCategory === "dream";
   const newTitles = {
     persona: "새 캐릭터 프롬프트",
     action: "새 상황 프롬프트",
-    relation: "새 관계 설정 / 커플 & 2인 프롬프트"
+    relation: "새 관계 설정 / 커플 & 2인 프롬프트",
+    dream: "새 드림 기록",
+    log: "새 로그 기록"
   };
   $("modalTitle").textContent = item ? "프롬프트 수정" : (newTitles[editingCategory] || "프롬프트 작성");
   $("promptTitle").value = item?.title || "";
@@ -3219,6 +3482,27 @@ function openEditor(item, category) {
 
   $("standardPromptFields").classList.toggle("hidden", isRelation);
   $("relationPromptFields").classList.toggle("hidden", !isRelation);
+  $("dreamLogEditor").classList.toggle("hidden", !isDream);
+  $("dreamPairEditor").classList.toggle("hidden", !isDream);
+  dreamLogDraft = editingCategory === "dream" && item?.id ? JSON.parse(JSON.stringify(getDreamLogs(item))) : [];
+  if (editingCategory === "dream") {
+    renderDreamLogEditor(dreamLogDraft);
+    const dream = getDreamDetail(item || {});
+    existingDreamCoupleImage = dream.coupleImage || item?.image_url || null;
+    existingDreamCoupleGallery = [...(dream.coupleGallery || [])];
+    existingDreamImage1 = dream.image1 || null; existingDreamImage2 = dream.image2 || null;
+    existingDreamGallery1 = [...(dream.gallery1 || [])]; existingDreamGallery2 = [...(dream.gallery2 || [])];
+    $("dreamName1").value = dream.name1 === "첫 번째 캐릭터" ? "" : dream.name1;
+    $("dreamName2").value = dream.name2 === "두 번째 캐릭터" ? "" : dream.name2;
+    $("dreamBody1").value = dream.body1 || ""; $("dreamBody2").value = dream.body2 || "";
+    ["dreamCoupleImage","dreamCoupleGallery","dreamImage1","dreamImage2","dreamGallery1","dreamGallery2"].forEach(id => $(id).value = "");
+    $("dreamCoupleImageCurrent").textContent = existingDreamCoupleImage ? "기존 대표 사진이 연결되어 있습니다. 새 파일을 선택하면 교체됩니다." : "드림 목록에 표시될 대표 사진입니다.";
+    $("dreamCoupleGalleryCurrent").textContent = `기존 사진 ${existingDreamCoupleGallery.length}장 보관 중 · 새 사진은 추가됩니다.`;
+    $("dreamImage1Current").textContent = existingDreamImage1 ? "기존 개별 대표 사진이 연결되어 있습니다." : "첫 번째 인물의 대표 사진을 올려주세요.";
+    $("dreamImage2Current").textContent = existingDreamImage2 ? "기존 개별 대표 사진이 연결되어 있습니다." : "두 번째 인물의 대표 사진을 올려주세요.";
+    $("dreamGallery1Current").textContent = `기존 사진 ${existingDreamGallery1.length}장 보관 중 · 새 사진은 추가됩니다.`;
+    $("dreamGallery2Current").textContent = `기존 사진 ${existingDreamGallery2.length}장 보관 중 · 새 사진은 추가됩니다.`;
+  }
 
   if (isRelation) {
     const rel = getRelationDetail(item || {});
@@ -3267,6 +3551,7 @@ function openEditor(item, category) {
 }
 function closeEditor() {
   $("modalBack").classList.remove("open");
+  dreamLogDraft = [];
   editing = null;
   existingImage = null;
   existingPersonaGallery = [];
@@ -3275,6 +3560,29 @@ function closeEditor() {
   existingRelImage1 = null;
   existingRelImage2 = null;
 }
+$("dreamLogAddRow").addEventListener("click", () => {
+  const rows = Array.from(document.querySelectorAll("[data-dream-log-row]")).map(row => ({
+    id: "draft-" + Date.now() + Math.random(),
+    date: row.querySelector(".dream-log-date-input")?.value || "",
+    title: row.querySelector(".dream-log-title-input")?.value || "",
+    text: row.querySelector(".dream-log-text-input")?.value || "",
+    images: JSON.parse(row.querySelector(".dream-log-existing-urls")?.value || "[]")
+  }));
+  rows.push({ id: "draft-" + Date.now(), date: new Date().toISOString().slice(0,10), title: "", text: "", images: [] });
+  renderDreamLogEditor(rows);
+});
+$("dreamLogEditorRows").addEventListener("click", e => {
+  const btn = e.target.closest("[data-remove-dream-log]");
+  if (!btn) return;
+  const rows = Array.from(document.querySelectorAll("[data-dream-log-row]")).map(row => ({
+    id: "draft-" + Date.now() + Math.random(), date: row.querySelector(".dream-log-date-input")?.value || "",
+    title: row.querySelector(".dream-log-title-input")?.value || "", text: row.querySelector(".dream-log-text-input")?.value || "",
+    images: JSON.parse(row.querySelector(".dream-log-existing-urls")?.value || "[]")
+  }));
+  rows.splice(Number(btn.dataset.removeDreamLog), 1);
+  renderDreamLogEditor(rows);
+});
+
 $("cancel").addEventListener("click", closeEditor);
 $("modalBack").addEventListener("click", e => { if (e.target === $("modalBack")) closeEditor(); });
 
@@ -3389,6 +3697,40 @@ $("save").addEventListener("click", async () => {
   try {
     const file = $("promptImage").files[0];
     if (file) image_url = await uploadImageToStorage(file);
+    let dreamLogsToSave = null;
+    let dreamMetaToSave = null;
+    if (editingCategory === "dream") {
+      let coupleImage = existingDreamCoupleImage, image1 = existingDreamImage1, image2 = existingDreamImage2;
+      const coupleFile = $("dreamCoupleImage").files[0], file1 = $("dreamImage1").files[0], file2 = $("dreamImage2").files[0];
+      if (coupleFile) coupleImage = await uploadImageToStorage(coupleFile);
+      if (file1) image1 = await uploadImageToStorage(file1);
+      if (file2) image2 = await uploadImageToStorage(file2);
+      const coupleGallery = [...existingDreamCoupleGallery], gallery1 = [...existingDreamGallery1], gallery2 = [...existingDreamGallery2];
+      for (const f of Array.from($("dreamCoupleGallery").files || [])) coupleGallery.push(await uploadImageToStorage(f));
+      for (const f of Array.from($("dreamGallery1").files || [])) gallery1.push(await uploadImageToStorage(f));
+      for (const f of Array.from($("dreamGallery2").files || [])) gallery2.push(await uploadImageToStorage(f));
+      dreamMetaToSave = {
+        coupleImage: coupleImage || "", coupleGallery: [...new Set(coupleGallery)],
+        name1: $("dreamName1").value.trim() || "첫 번째 캐릭터", name2: $("dreamName2").value.trim() || "두 번째 캐릭터",
+        body1: $("dreamBody1").value.trim(), body2: $("dreamBody2").value.trim(),
+        image1: image1 || "", image2: image2 || "",
+        gallery1: [...new Set(gallery1)], gallery2: [...new Set(gallery2)]
+      };
+      image_url = coupleImage || image1 || image2 || image_url;
+
+      dreamLogsToSave = [];
+      const logRows = Array.from(document.querySelectorAll("[data-dream-log-row]"));
+      for (const row of logRows) {
+        const date = row.querySelector(".dream-log-date-input")?.value || "";
+        const logTitle = row.querySelector(".dream-log-title-input")?.value.trim() || "";
+        const logText = row.querySelector(".dream-log-text-input")?.value.trim() || "";
+        let images = [];
+        try { images = JSON.parse(row.querySelector(".dream-log-existing-urls")?.value || "[]"); } catch {}
+        const files = Array.from(row.querySelector(".dream-log-images")?.files || []);
+        for (const imageFile of files) images.push(await uploadImageToStorage(imageFile));
+        if (date || logTitle || logText || images.length) dreamLogsToSave.push({ id: "log-" + Date.now() + "-" + Math.random().toString(36).slice(2,7), date, title: logTitle, text: logText, images: [...new Set(images)] });
+      }
+    }
     const extraPersonaFiles = editingCategory === "persona" ? Array.from($("personaGalleryFiles").files || []) : [];
     const uploadedPersonaExtra = [];
     for (const f of extraPersonaFiles) {
@@ -3399,6 +3741,11 @@ $("save").addEventListener("click", async () => {
     const result = editing ? await db.from("prompts").update(payload).eq("id", editing) : await db.from("prompts").insert(payload).select("id").single();
     if (result.error) throw new Error("저장 실패: " + result.error.message);
     const savedId = editing || result.data?.id;
+    if (editingCategory === "dream" && savedId) {
+      dreamLogMap[String(savedId)] = dreamLogsToSave || [];
+      dreamMetaMap[String(savedId)] = dreamMetaToSave || {};
+      await persistSiteConfig();
+    }
     if (editingCategory === "persona" && savedId) {
       personaGenderMap[String(savedId)] = selectedTags;
       const mergedGallery = [...new Set([...existingPersonaGallery, ...uploadedPersonaExtra].filter(Boolean))];
@@ -3950,119 +4297,174 @@ function updateSelectedDecorStyle() {
 $("decorColorSelect").addEventListener("change", updateSelectedDecorStyle);
 $("decorSizeSelect").addEventListener("change", updateSelectedDecorStyle);
 $("removeDecorBtn").addEventListener("click", async () => {
-  if (!selectedDecorId) { alert("먼저 별이나 장식을 선택해 주세요."); return; }
+  if (!selectedDecorId) { alert("삭제할 별·달·행성을 먼저 선택해 주세요."); return; }
   peopleDecor.stars = (peopleDecor.stars || []).filter(d => String(d.id) !== String(selectedDecorId));
   selectedDecorId = null;
-  await persistSiteConfig(); renderPeople();
+  renderPeople();
+  try { await persistSiteConfig(); } catch (err) { alert(err.message); }
 });
 
-/* 장식(별·달·행성)만 자유롭게 드래그하여 배치 */
-let activeDrag = null;
-$("peopleGrid").addEventListener("pointerdown", e => {
-  if (!user || !peopleEditMode) return;
-  const decorNode = e.target.closest("[data-decor-id]");
-  if (!decorNode) return;
-  const rect = $("peopleGrid").getBoundingClientRect();
-  activeDrag = { node: decorNode, id: decorNode.dataset.decorId, rect };
-  decorNode.setPointerCapture?.(e.pointerId);
-  e.preventDefault();
-});
-$("peopleGrid").addEventListener("pointermove", e => {
-  if (!activeDrag) return;
-  const { node, id, rect } = activeDrag;
-  const x = Math.max(3, Math.min(97, ((e.clientX - rect.left) / rect.width) * 100));
-  const y = Math.max(4, Math.min(96, ((e.clientY - rect.top) / rect.height) * 100));
-  node.style.left = x + "%";
-  node.style.top = y + "%";
-  const decor = (peopleDecor.stars || []).find(d => String(d.id) === String(id));
-  if (decor) { decor.x = x; decor.y = y; }
-});
-async function finishPeopleDrag() {
-  if (!activeDrag) return;
-  activeDrag = null;
-  try { await persistSiteConfig(); } catch (err) { console.warn("꾸미기 자동 저장 실패", err); }
-  renderPeople();
-}
-$("peopleGrid").addEventListener("pointerup", finishPeopleDrag);
-$("peopleGrid").addEventListener("pointercancel", finishPeopleDrag);
-$("peopleGrid").addEventListener("click", e => {
-  const decorNode = e.target.closest("[data-decor-id]");
-  if (user && peopleEditMode && decorNode) {
-    selectedDecorId = decorNode.dataset.decorId;
-    const decor = (peopleDecor.stars || []).find(d => String(d.id) === String(selectedDecorId));
-    if (decor) {
-      $("decorColorSelect").value = decor.color || "#f5e5ac";
-      $("decorSizeSelect").value = String(decor.size || 24);
+/* 별·달·행성 드래그 이동 (프로필 카드는 그리드 틀에 고정) */
+(function initConstellationDrag() {
+  const stage = $("peopleGrid");
+  let active = null, moved = false;
+
+  stage.addEventListener("pointerdown", e => {
+    if (!peopleEditMode || !user) return;
+    const decorEl = e.target.closest("[data-decor-id]");
+    if (!decorEl) return;
+    e.preventDefault();
+    const rect = stage.getBoundingClientRect();
+    const id = decorEl.dataset.decorId;
+    const item = (peopleDecor.stars || []).find(s => String(s.id) === String(id));
+    if (!item) return;
+    selectedDecorId = item.id;
+    $("decorColorSelect").value = item.color || "#f5e5ac";
+    $("decorSizeSelect").value = String(item.size || 24);
+    stage.querySelectorAll("[data-decor-id]").forEach(el => el.classList.toggle("selected", String(el.dataset.decorId) === String(selectedDecorId)));
+    active = { el: decorEl, item, rect };
+    moved = false;
+    decorEl.setPointerCapture?.(e.pointerId);
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!active) return;
+    moved = true;
+    const x = Math.max(4, Math.min(96, ((e.clientX - active.rect.left) / active.rect.width) * 100));
+    const y = Math.max(4, Math.min(96, ((e.clientY - active.rect.top) / active.rect.height) * 100));
+    active.item.x = Number(x.toFixed(1));
+    active.item.y = Number(y.toFixed(1));
+    active.el.style.left = active.item.x + "%";
+    active.el.style.top = active.item.y + "%";
+  });
+
+  window.addEventListener("pointerup", async () => {
+    if (!active) return;
+    const didMove = moved;
+    active = null;
+    if (didMove) {
+      try { await persistSiteConfig(); } catch (err) { console.warn("위치 저장 참고:", err); }
     }
-    renderPeople();
-  }
-});
+  });
+})();
 
 /* ==========================================================
-   전역 클릭 핸들러 (아카이브, 관계 모달, 이미지 확대, 프롬프트 복사/수정/삭제/고정)
+   전역 클릭 위임 (복사, 라이트박스, 관계 2인 모달, 아카이브 모달, 카드 수정/삭제/고정)
 ========================================================== */
-document.addEventListener("click", async event => {
-  const personaArchiveEl = event.target.closest("[data-persona-archive]");
-  if (personaArchiveEl) {
-    openPersonaArchive(personaArchiveEl.dataset.personaArchive);
+document.addEventListener("click", async e => {
+  const galleryCharTrigger = e.target.closest("[data-gallery-char]");
+  if (galleryCharTrigger) {
+    openRelationGallery(galleryCharTrigger.dataset.galleryChar);
     return;
   }
-  const openRel = event.target.closest("[data-open-relation]");
-  if (openRel) {
-    openRelationPairModal(openRel.dataset.openRelation);
+
+  const personaArchiveTrigger = e.target.closest("[data-persona-archive]");
+  if (personaArchiveTrigger) {
+    openPersonaArchive(personaArchiveTrigger.dataset.personaArchive);
     return;
   }
-  const galleryTrigger = event.target.closest("[data-gallery-char]");
-  if (galleryTrigger) { openRelationGallery(galleryTrigger.dataset.galleryChar); return; }
-  const image = event.target.closest("[data-image]");
-  if (image) { $("lightboxImg").src = image.dataset.image; $("lightbox").classList.add("open"); return; }
-  const copy = event.target.closest("[data-copy]");
-  const edit = event.target.closest("[data-edit]");
-  const del = event.target.closest("[data-del]");
-  const pin = event.target.closest("[data-pin]");
+
+  const openRelationTrigger = e.target.closest("[data-open-relation]");
+  if (openRelationTrigger) {
+    openRelationPairModal(openRelationTrigger.dataset.openRelation, "relation");
+    return;
+  }
+
+  const openDreamTrigger = e.target.closest("[data-open-dream]");
+  if (openDreamTrigger) {
+    openRelationPairModal(openDreamTrigger.dataset.openDream, "dream");
+    return;
+  }
+
+  const imageBox = e.target.closest("[data-image]");
+  if (imageBox) {
+    $("lightboxImg").src = imageBox.dataset.image;
+    $("lightbox").classList.add("open");
+    return;
+  }
+
+  const button = e.target.closest("button");
+  if (!button) return;
+  const { copy, edit, del, pin } = button.dataset;
+
   if (copy) {
-    const item = items.find(x => String(x.id) === copy.dataset.copy);
+    const item = items.find(x => String(x.id) === String(copy));
     if (!item) return;
     const textToCopy = item.category === "relation" ? getRelationDetail(item).combinedCopy : getBody(item);
-    await copyTextWithFeedback(textToCopy, copy, "▣ 프롬프트 복사");
-    return;
+    await copyTextWithFeedback(textToCopy, button, "▣ 프롬프트 복사");
   }
-  if (edit) {
-    const item = items.find(x => String(x.id) === edit.dataset.edit);
-    if (item) openEditor(item, item.category);
-    return;
-  }
-  if (del) {
-    if (!user || !db) return;
-    if (!confirm("이 프롬프트를 삭제할까요?")) return;
-    const { error } = await db.from("prompts").delete().eq("id", del.dataset.del);
-    if (error) alert("삭제 실패: " + error.message);
-    else {
-      delete personaGenderMap[String(del.dataset.del)];
-      delete personaGalleryMap[String(del.dataset.del)];
-      delete actionStyleMap[String(del.dataset.del)];
-      delete relationMetaMap[String(del.dataset.del)];
-      await persistSiteConfig();
-      await loadPrompts();
-    }
-    return;
-  }
+
   if (pin) {
-    if (!user || !db) return;
-    const item = items.find(x => String(x.id) === pin.dataset.pin);
+    const item = items.find(x => String(x.id) === String(pin));
     if (!item) return;
-    const { error } = await db.from("prompts").update({ is_pinned: !item.is_pinned }).eq("id", item.id);
-    if (error) { alert("고정 변경 실패: " + error.message); return; }
-    item.is_pinned = !item.is_pinned; renderAll();
+    const { error } = await db.from("prompts").update({ is_pinned: !item.is_pinned }).eq("id", pin);
+    if (error) { alert("고정 상태를 바꾸지 못했습니다: " + error.message); return; }
+    await loadPrompts();
+  }
+
+  if (edit) {
+    const item = items.find(x => String(x.id) === String(edit));
+    if (item) openEditor(item, item.category);
+  }
+
+  if (del) {
+    if (!confirm("정말 삭제할까요?")) return;
+    const { error } = await db.from("prompts").delete().eq("id", del);
+    if (error) { alert("삭제에 실패했습니다: " + error.message); return; }
+    let changedConfig = false;
+    if (personaGenderMap[String(del)]) {
+      delete personaGenderMap[String(del)];
+      changedConfig = true;
+    }
+    if (personaGalleryMap[String(del)]) {
+      delete personaGalleryMap[String(del)];
+      changedConfig = true;
+    }
+    if (actionStyleMap[String(del)]) {
+      delete actionStyleMap[String(del)];
+      changedConfig = true;
+    }
+    if (relationMetaMap[String(del)]) {
+      delete relationMetaMap[String(del)];
+      changedConfig = true;
+    }
+    if (dreamLogMap[String(del)]) {
+      delete dreamLogMap[String(del)];
+      changedConfig = true;
+    }
+    if (dreamMetaMap[String(del)]) {
+      delete dreamMetaMap[String(del)];
+      changedConfig = true;
+    }
+    if (changedConfig) {
+      await persistSiteConfig().catch(() => {});
+    }
+    await loadPrompts();
   }
 });
-$("lightbox").addEventListener("click", () => { $("lightbox").classList.remove("open"); $("lightboxImg").src = ""; });
+
+$("lightbox").addEventListener("click", () => {
+  $("lightbox").classList.remove("open");
+  $("lightboxImg").removeAttribute("src");
+});
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeEditor();
+    closeSettings();
+    closeRelationPairModal();
+    $("relationGalleryBack").classList.remove("open");
+    activeArchiveContext = null;
+    $("authBack").classList.remove("open");
+    $("lightbox").classList.remove("open");
+    $("lightboxImg").removeAttribute("src");
+  }
+});
 
 /* 관리자 인증 */
 $("authBtn").addEventListener("click", async () => {
-  if (user && db) {
-    const { error } = await db.auth.signOut();
-    if (error) alert("로그아웃 실패: " + error.message);
+  if (!db) { alert("Supabase가 연결되어 있지 않습니다."); return; }
+  if (user) {
+    await db.auth.signOut();
     return;
   }
   $("authMsg").textContent = "";
@@ -4070,30 +4472,38 @@ $("authBtn").addEventListener("click", async () => {
 });
 $("authCancel").addEventListener("click", () => $("authBack").classList.remove("open"));
 $("authBack").addEventListener("click", e => { if (e.target === $("authBack")) $("authBack").classList.remove("open"); });
-$("login").addEventListener("click", async () => {
-  if (!db) { $("authMsg").textContent = "Supabase 연결 설정을 확인해 주세요."; return; }
-  const email = $("email").value.trim(), password = $("password").value;
-  if (!email || !password) { $("authMsg").textContent = "이메일과 비밀번호를 입력해 주세요."; return; }
-  const button = $("login"); button.disabled = true; button.textContent = "로그인 중...";
-  const { data, error } = await db.auth.signInWithPassword({ email, password });
-  button.disabled = false; button.textContent = "로그인";
-  if (error) { $("authMsg").textContent = "로그인 실패: " + error.message; return; }
-  user = data.user; $("authBack").classList.remove("open"); $("password").value = ""; renderAll();
-});
-$("password").addEventListener("keydown", e => { if (e.key === "Enter") $("login").click(); });
 
-if (db) {
-  db.auth.onAuthStateChange((_event, session) => { user = session?.user || null; renderAll(); });
-  db.auth.getSession().then(({ data, error }) => {
-    if (error) console.error("세션 확인 실패:", error);
-    user = data?.session?.user || null; renderAll();
-  }).catch(error => console.error("세션 초기화 실패:", error));
-} else {
-  $("authBtn").disabled = true;
-  $("authBtn").title = "Supabase 연결 설정을 확인해 주세요.";
+$("login").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) {
+    $("authMsg").textContent = "이메일과 비밀번호를 입력해 주세요.";
+    return;
+  }
+  $("authMsg").textContent = "로그인 중...";
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) {
+    $("authMsg").textContent = "로그인에 실패했습니다: " + error.message;
+    return;
+  }
+  $("password").value = "";
+  $("authBack").classList.remove("open");
+});
+
+/* 초기화 */
+async function init() {
+  if (db) {
+    const { data } = await db.auth.getSession();
+    user = data?.session?.user || null;
+    db.auth.onAuthStateChange((_event, session) => {
+      user = session?.user || null;
+      if (!user) peopleEditMode = false;
+      renderAll();
+    });
+  }
+  await loadPrompts();
 }
-renderAll();
-loadPrompts();
+init();
 </script>
 </body>
 </html>

@@ -681,6 +681,13 @@ h2{font-size:clamp(24px,4vw,34px);font-weight:400;letter-spacing:-.7px;margin:0;
 .admin-actions button{border:1px solid var(--line);background:rgba(18,35,60,.8);border-radius:9px;padding:8px 9px;font-size:10px;color:#adc5de}
 .admin-actions button:hover{border-color:#7cb7e8;color:#fff}
 
+
+/* 캐릭터별 사진 아카이브 */
+.relation-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.relation-gallery-item{border:1px solid rgba(218,184,112,.32);border-radius:13px;overflow:hidden;background:rgba(15,24,39,.88);cursor:zoom-in;aspect-ratio:4/5}
+.relation-gallery-item img{width:100%;height:100%;object-fit:contain;display:block;background:#071120}
+.relation-gallery-empty{grid-column:1/-1;padding:28px;text-align:center;color:#8faac6;font-size:12px;border:1px dashed rgba(218,184,112,.3);border-radius:12px}
+@media(max-width:520px){.relation-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 관계 2인 모달 스타일 */
 .relation-pair-grid{
   display:grid;
@@ -1594,7 +1601,10 @@ footer{color:#b6a57e}
         <input id="relName1" placeholder="첫 번째 캐릭터 이름" maxlength="80">
         <label class="notice" for="relImage1">첫 번째 캐릭터 개별 사진 (모달 내부 왼쪽 표시 · 최대 8MB)</label>
         <input id="relImage1" type="file" accept="image/*">
-        <div id="relImage1Current" class="notice">커플 사진을 눌렀을 때 첫 번째 캐릭터 사진으로 표시됩니다.</div>
+        <div id="relImage1Current" class="notice">대표 사진으로 표시됩니다.</div>
+        <label class="notice" for="relGallery1">첫 번째 캐릭터 추가 사진 아카이브 (여러 장 선택 가능)</label>
+        <input id="relGallery1" type="file" accept="image/*" multiple>
+        <div id="relGallery1Current" class="notice">추가 사진을 등록하면 캐릭터 사진을 눌러 모아볼 수 있습니다.</div>
         <textarea id="relBody1" class="pair-body" placeholder="첫 번째 캐릭터 프롬프트를 입력하세요"></textarea>
       </div>
 
@@ -1603,7 +1613,10 @@ footer{color:#b6a57e}
         <input id="relName2" placeholder="두 번째 캐릭터 이름" maxlength="80">
         <label class="notice" for="relImage2">두 번째 캐릭터 개별 사진 (모달 내부 오른쪽 표시 · 최대 8MB)</label>
         <input id="relImage2" type="file" accept="image/*">
-        <div id="relImage2Current" class="notice">커플 사진을 눌렀을 때 두 번째 캐릭터 사진으로 표시됩니다.</div>
+        <div id="relImage2Current" class="notice">대표 사진으로 표시됩니다.</div>
+        <label class="notice" for="relGallery2">두 번째 캐릭터 추가 사진 아카이브 (여러 장 선택 가능)</label>
+        <input id="relGallery2" type="file" accept="image/*" multiple>
+        <div id="relGallery2Current" class="notice">추가 사진을 등록하면 캐릭터 사진을 눌러 모아볼 수 있습니다.</div>
         <textarea id="relBody2" class="pair-body" placeholder="두 번째 캐릭터 프롬프트를 입력하세요"></textarea>
       </div>
     </div>
@@ -1612,6 +1625,17 @@ footer{color:#b6a57e}
       <button id="cancel" class="btn">취소</button>
       <button id="save" class="btn dark">저장하기</button>
     </div>
+  </div>
+</div>
+
+<!-- 캐릭터 사진 아카이브 모달 -->
+<div id="relationGalleryBack" class="modal-back">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="relationGalleryTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><h2 id="relationGalleryTitle">PHOTO ARCHIVE</h2><p id="relationGallerySub" class="notice">캐릭터와 관련된 사진 모음</p></div>
+      <button id="relationGalleryClose" class="btn sm">닫기 ✕</button>
+    </div>
+    <div id="relationGalleryGrid" class="relation-gallery-grid"></div>
   </div>
 </div>
 
@@ -2239,6 +2263,8 @@ let existingImage = null;
 let existingRelCoupleImage = null;
 let existingRelImage1 = null;
 let existingRelImage2 = null;
+let existingRelGallery1 = [];
+let existingRelGallery2 = [];
 let activeView = "home";
 
 /* 관리자 설정 편집 상태 */
@@ -2335,13 +2361,15 @@ function getRelationDetail(item) {
   const image2 = safeUrl(
     saved?.image2 ?? p2.image ?? parsedFromBody?.image2 ?? ""
   );
+  const gallery1 = (saved?.gallery1 ?? p1.gallery ?? parsedFromBody?.gallery1 ?? []).map(safeUrl).filter(Boolean);
+  const gallery2 = (saved?.gallery2 ?? p2.gallery ?? parsedFromBody?.gallery2 ?? []).map(safeUrl).filter(Boolean);
 
   const combinedCopy = [
     (name1 || "첫 번째 캐릭터") && body1 ? `[${name1 || "첫 번째 캐릭터"}]\n${body1}` : (body1 || name1),
     (name2 || "두 번째 캐릭터") && body2 ? `[${name2 || "두 번째 캐릭터"}]\n${body2}` : (body2 || name2)
   ].filter(Boolean).join("\n\n");
 
-  return { coupleImage, name1, name2, body1, body2, image1, image2, combinedCopy };
+  return { coupleImage, name1, name2, body1, body2, image1, image2, gallery1, gallery2, combinedCopy };
 }
 
 /* 뷰 전환 */
@@ -2629,13 +2657,16 @@ function openRelationPairModal(itemId) {
   $("relPairBody1").textContent = rel.body1 || "(첫 번째 프롬프트 없음)";
   $("relPairBody2").textContent = rel.body2 || "(두 번째 프롬프트 없음)";
 
-  $("relPairThumb1").innerHTML = rel.image1
-    ? `<img src="${esc(rel.image1)}" alt="${esc(rel.name1 || "첫 번째 캐릭터")}" data-image="${esc(rel.image1)}">`
-    : `<div class="relation-slot-empty">첫 번째 캐릭터 개별 사진 없음</div>`;
-
-  $("relPairThumb2").innerHTML = rel.image2
-    ? `<img src="${esc(rel.image2)}" alt="${esc(rel.name2 || "두 번째 캐릭터")}" data-image="${esc(rel.image2)}">`
-    : `<div class="relation-slot-empty">두 번째 캐릭터 개별 사진 없음</div>`;
+  const photos1 = [...new Set([rel.image1, ...(rel.gallery1 || [])].filter(Boolean))];
+  const photos2 = [...new Set([rel.image2, ...(rel.gallery2 || [])].filter(Boolean))];
+  $("relPairThumb1").innerHTML = photos1.length
+    ? `<img src="${esc(photos1[0])}" alt="${esc(rel.name1 || "첫 번째 캐릭터")}" data-gallery-char="1" style="cursor:pointer">`
+    : `<div class="relation-slot-empty">첫 번째 캐릭터 사진 없음</div>`;
+  $("relPairThumb2").innerHTML = photos2.length
+    ? `<img src="${esc(photos2[0])}" alt="${esc(rel.name2 || "두 번째 캐릭터")}" data-gallery-char="2" style="cursor:pointer">`
+    : `<div class="relation-slot-empty">두 번째 캐릭터 사진 없음</div>`;
+  $("relPairThumb1").insertAdjacentHTML("beforeend", `<button class="copy" type="button" data-gallery-char="1">✧ 사진 아카이브 (${photos1.length})</button>`);
+  $("relPairThumb2").insertAdjacentHTML("beforeend", `<button class="copy" type="button" data-gallery-char="2">✧ 사진 아카이브 (${photos2.length})</button>`);
 
   $("relationPairBack").classList.add("open");
 }
@@ -2650,6 +2681,22 @@ $("relationPairCloseTop").addEventListener("click", closeRelationPairModal);
 $("relationPairBack").addEventListener("click", e => {
   if (e.target === $("relationPairBack")) closeRelationPairModal();
 });
+
+function openRelationGallery(which) {
+  if (!activeRelationModalData) return;
+  const rel = activeRelationModalData;
+  const isFirst = String(which) === "1";
+  const name = isFirst ? (rel.name1 || "첫 번째 캐릭터") : (rel.name2 || "두 번째 캐릭터");
+  const photos = [...new Set([isFirst ? rel.image1 : rel.image2, ...(isFirst ? rel.gallery1 || [] : rel.gallery2 || [])].filter(Boolean))];
+  $("relationGalleryTitle").textContent = `${name} · PHOTO ARCHIVE`;
+  $("relationGallerySub").textContent = `${photos.length}장의 사진이 보관되어 있습니다. 사진을 누르면 크게 볼 수 있어요.`;
+  $("relationGalleryGrid").innerHTML = photos.length
+    ? photos.map((url, i) => `<div class="relation-gallery-item" data-image="${esc(url)}" title="사진 ${i + 1}"><img src="${esc(url)}" alt="${esc(name)} 사진 ${i + 1}" loading="lazy"></div>`).join("")
+    : `<div class="relation-gallery-empty">아직 등록된 사진이 없습니다.</div>`;
+  $("relationGalleryBack").classList.add("open");
+}
+$("relationGalleryClose").addEventListener("click", () => $("relationGalleryBack").classList.remove("open"));
+$("relationGalleryBack").addEventListener("click", e => { if (e.target === $("relationGalleryBack")) $("relationGalleryBack").classList.remove("open"); });
 
 async function copyTextWithFeedback(text, btnEl, defaultLabel) {
   if (!text) {
@@ -2842,6 +2889,8 @@ function openEditor(item, category) {
   existingRelCoupleImage = null;
   existingRelImage1 = null;
   existingRelImage2 = null;
+  existingRelGallery1 = [];
+  existingRelGallery2 = [];
 
   const isRelation = editingCategory === "relation";
   const newTitles = {
@@ -2872,8 +2921,14 @@ function openEditor(item, category) {
     existingRelCoupleImage = rel.coupleImage || item?.image_url || null;
     existingRelImage1 = rel.image1 || null;
     existingRelImage2 = rel.image2 || null;
+    existingRelGallery1 = [...(rel.gallery1 || [])];
+    existingRelGallery2 = [...(rel.gallery2 || [])];
 
     $("relCoupleImage").value = "";
+    $("relGallery1").value = "";
+    $("relGallery2").value = "";
+    $("relGallery1Current").textContent = `기존 아카이브 사진 ${existingRelGallery1.length}장 보관 중 · 새 사진은 추가됩니다.`;
+    $("relGallery2Current").textContent = `기존 아카이브 사진 ${existingRelGallery2.length}장 보관 중 · 새 사진은 추가됩니다.`;
     $("relCoupleImageCurrent").textContent = existingRelCoupleImage
       ? "기존 커플 대표 사진이 연결되어 있습니다. 새 파일을 선택하면 교체됩니다."
       : "관계 탭 목록에서 보여줄 커플 대표 사진을 올려주세요.";
@@ -2939,10 +2994,16 @@ $("save").addEventListener("click", async () => {
       const coupleFile = $("relCoupleImage").files[0];
       const file1 = $("relImage1").files[0];
       const file2 = $("relImage2").files[0];
+      const galleryFiles1 = Array.from($("relGallery1").files || []);
+      const galleryFiles2 = Array.from($("relGallery2").files || []);
 
       if (coupleFile) coupleImg = await uploadImageToStorage(coupleFile);
       if (file1) img1 = await uploadImageToStorage(file1);
       if (file2) img2 = await uploadImageToStorage(file2);
+      const gallery1 = [...existingRelGallery1];
+      const gallery2 = [...existingRelGallery2];
+      for (const file of galleryFiles1) gallery1.push(await uploadImageToStorage(file));
+      for (const file of galleryFiles2) gallery2.push(await uploadImageToStorage(file));
 
       image_url = coupleImg || img1 || img2 || null;
       relMetaToSave = {
@@ -2952,12 +3013,14 @@ $("save").addEventListener("click", async () => {
         body1,
         body2,
         image1: img1 || "",
-        image2: img2 || ""
+        image2: img2 || "",
+        gallery1: [...new Set(gallery1)],
+        gallery2: [...new Set(gallery2)]
       };
       body = JSON.stringify({
         coupleImage: coupleImg || "",
-        person1: { name: relMetaToSave.name1, body: body1, image: img1 || "" },
-        person2: { name: relMetaToSave.name2, body: body2, image: img2 || "" }
+        person1: { name: relMetaToSave.name1, body: body1, image: img1 || "", gallery: relMetaToSave.gallery1 },
+        person2: { name: relMetaToSave.name2, body: body2, image: img2 || "", gallery: relMetaToSave.gallery2 }
       });
 
       const payload = { title, body, prompt: body, category: editingCategory, image_url };
@@ -3615,6 +3678,8 @@ document.addEventListener("click", async event => {
     openRelationPairModal(openRel.dataset.openRelation);
     return;
   }
+  const galleryTrigger = event.target.closest("[data-gallery-char]");
+  if (galleryTrigger) { openRelationGallery(galleryTrigger.dataset.galleryChar); return; }
   const image = event.target.closest("[data-image]");
   if (image) { $("lightboxImg").src = image.dataset.image; $("lightbox").classList.add("open"); return; }
   const copy = event.target.closest("[data-copy]");
